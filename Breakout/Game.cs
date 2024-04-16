@@ -15,11 +15,9 @@ using DIKUArcade.Timers;
 
 public class Game : DIKUGame, IGameEventProcessor {
     private Player player;
-    private EntityContainer<Block> blocks;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
         this.player = new Player();
-        this.blocks = new EntityContainer<Block>();
 
         this.window.SetKeyEventHandler(KeyHandler);
         EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent });
@@ -29,7 +27,6 @@ public class Game : DIKUGame, IGameEventProcessor {
 
     public override void Render() {
         this.player.RenderEntity();
-        this.blocks.RenderEntities();
     }
 
     public override void Update() {
