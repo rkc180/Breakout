@@ -14,7 +14,7 @@ using DIKUArcade.Physics;
 using DIKUArcade.Timers;
 
 public static class EventBus {
-    private static GameEventBus eventBus;
+    private static GameEventBus? eventBus;
 
     public static GameEventBus GetBus() {
         return EventBus.eventBus ?? (EventBus.eventBus = new GameEventBus());

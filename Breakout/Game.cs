@@ -13,24 +13,90 @@ using DIKUArcade.Math;
 using DIKUArcade.Physics;
 using DIKUArcade.Timers;
 
-public class Game : DIKUGame {
-    
+public class Game : DIKUGame, IGameEventProcessor {
+    private Player player;
+    private EntityContainer<Block> blocks;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
+        this.player = new Player();
+        this.blocks = new EntityContainer<Block>();
+
         this.window.SetKeyEventHandler(KeyHandler);
+        EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent });
+        EventBus.GetBus().Subscribe(GameEventType.WindowEvent, this);
+        EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
     }
 
     public override void Render() {
-        
+        this.player.RenderEntity();
+        this.blocks.RenderEntities();
     }
 
     public override void Update() {
-        
+        EventBus.GetBus().ProcessEventsSequentially();
+        this.player.Move();
     }
 
     private void KeyHandler(KeyboardAction action, KeyboardKey key) {
+        switch (action) {
+            case KeyboardAction.KeyPress:
+                this.KeyPress(key);
+                break;
+            case KeyboardAction.KeyRelease:
+                this.KeyRelease(key);
+                break;
+        }
+    }
+
+    private void KeyPress(KeyboardKey key) {
         switch (key) {
-            
+            case KeyboardKey.Escape:
+                EventBus.GetBus().RegisterEvent(new GameEvent {
+                    EventType = GameEventType.WindowEvent,
+                    Message = "CLOSE_WINDOW",
+                });
+                break;
+            case KeyboardKey.Left:
+                EventBus.GetBus().RegisterEvent(new GameEvent {
+                    EventType = GameEventType.PlayerEvent,
+                    Message = "MOVE_LEFT"
+                });
+                break;
+            case KeyboardKey.Right:
+                EventBus.GetBus().RegisterEvent(new GameEvent {
+                    EventType = GameEventType.PlayerEvent,
+                    Message = "MOVE_RIGHT"
+                });
+                break;
+        }
+    }
+
+    private void KeyRelease(KeyboardKey key) {
+        switch (key) {
+            case KeyboardKey.Left:
+                EventBus.GetBus().RegisterEvent(new GameEvent {
+                    EventType = GameEventType.PlayerEvent,
+                    Message = "STOP_MOVE_LEFT"
+                });
+                break;
+            case KeyboardKey.Right:
+                EventBus.GetBus().RegisterEvent(new GameEvent {
+                    EventType = GameEventType.PlayerEvent,
+                    Message = "STOP_MOVE_RIGHT"
+                });
+                break;
+        }
+    }
+
+    public void ProcessEvent(GameEvent gameEvent) {
+        switch (gameEvent.EventType) {
+            case GameEventType.WindowEvent:
+                switch (gameEvent.Message) {
+                    case "CLOSE_WINDOW":
+                        window.CloseWindow();
+                        break;
+                }
+                break;
         }
     }
 }
