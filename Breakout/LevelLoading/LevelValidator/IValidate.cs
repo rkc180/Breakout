@@ -1,6 +1,6 @@
 namespace Breakout.LevelLoading.LevelValidator;
 
-public interface IValidate<T>
+public interface IValidate
 {
-    public bool Validate(T obj);
+    bool Validate(IEnumerable<string> obj);
 }

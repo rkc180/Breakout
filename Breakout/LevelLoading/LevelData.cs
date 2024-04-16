@@ -2,9 +2,9 @@ namespace Breakout.LevelLoading;
 
 public class LevelData {
     
-    IEnumerable<string> MapData { get; }
-    Dictionary<string, string> MetaData { get; }
-    Dictionary<char, string> LegendData { get; }
+    public IEnumerable<string> MapData { get; private set; }
+    public Dictionary<string, string> MetaData { get; private set; }
+    public Dictionary<char, string> LegendData { get; private set; }
     
     public LevelData(IEnumerable<string> mapData, Dictionary<string, string> metaData, Dictionary<char, string> legendData) {
         this.MapData = mapData;

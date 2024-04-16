@@ -11,7 +11,7 @@ public class LevelParser: ILevelParser {
         this.levelMetaDataParser = new LevelMetaDataParser();
     }
 
-    public LevelDara ParseLevel(IEnumerable<string> data) {
+    public LevelData ParseLevel(IEnumerable<string> data) {
         IEnumerable<string> mapData = this.levelMapParser.ParseMap(data);
         Dictionary<string,string> metaData = this.levelMetaDataParser.ParseMetaData(data);
         Dictionary<char, string> legendData = this.levelLegendParser.ParseLegend(data);
