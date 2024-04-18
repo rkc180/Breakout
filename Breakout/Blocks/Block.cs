@@ -8,26 +8,28 @@ public class Block : Entity, IGameEventProcessor {
     public char Value {
         get;
     }
-    protected int health;
+    public int Health {
+        get; protected set;
+    }
     public bool PowerUp {
         get; private set;
     }
 
     public Block(StationaryShape shape, IBaseImage image, char value) : base(shape, image) {
-        this.health = 6;
+        this.Health = 6;
         this.Value = value;
         this.PowerUp = false;
     }
 
     public Block(StationaryShape shape, IBaseImage image, char value, bool powerUp) : base(shape, image) {
-        this.health = 6;
+        this.Health = 6;
         this.Value = value;
         this.PowerUp = PowerUp;
     }
 
     public virtual void IsHit() {
-        health -= 2;
-        if (health <= 0) {
+        Health -= 2;
+        if (Health <= 0) {
             base.DeleteEntity();
         }
     }

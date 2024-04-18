@@ -20,7 +20,7 @@ public class Game : DIKUGame, IGameEventProcessor {
     private EntityContainer<Entity> mapBlocks;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
-        this.player = new Player();
+        this.player = new Player(new Image(Path.Combine("Assets", "Images", "player.png")));
         this.levelLoader = new LevelLoader();
 
         this.window.SetKeyEventHandler(KeyHandler);

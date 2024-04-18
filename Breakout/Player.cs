@@ -18,9 +18,8 @@ public class Player : Entity, IGameEventProcessor {
     private float moveRight;
     private const float MOVEMENT_SPEED = 0.01f;
 
-    public Player() : base(
-        new DynamicShape(new Vec2F(0.40f, 0.1f), new Vec2F(0.2f, 0.04f)),
-        new Image(Path.Combine("Assets", "Images", "player.png"))) {
+    public Player(IBaseImage image) : base(
+        new DynamicShape(new Vec2F(0.40f, 0.1f), new Vec2F(0.2f, 0.04f)), image) {
         this.moveLeft = 0.0f;
         this.moveRight = 0.0f;
     }

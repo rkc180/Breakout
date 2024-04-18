@@ -7,8 +7,8 @@ public class HardenedBlock : Block {
     public HardenedBlock(StationaryShape shape, IBaseImage image, char value) : base(shape, image, value) { }
 
     public override void IsHit() {
-        health--;
-        if (health <= 0) {
+        Health--;
+        if (Health <= 0) {
             base.DeleteEntity();
         }
     }
