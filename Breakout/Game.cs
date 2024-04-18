@@ -12,21 +12,27 @@ using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.Physics;
 using DIKUArcade.Timers;
+using Breakout.LevelLoading.LevelLoader;
 
 public class Game : DIKUGame, IGameEventProcessor {
     private Player player;
+    private LevelLoader levelLoader;
+    private EntityContainer<Entity> mapBlocks;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
         this.player = new Player();
+        this.levelLoader = new LevelLoader();
 
         this.window.SetKeyEventHandler(KeyHandler);
         EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent });
         EventBus.GetBus().Subscribe(GameEventType.WindowEvent, this);
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
+        this.mapBlocks = this.levelLoader.LoadLevel("level3.txt");
     }
 
     public override void Render() {
         this.player.RenderEntity();
+        this.mapBlocks.RenderEntities();
     }
 
     public override void Update() {

@@ -9,7 +9,7 @@ public class LevelLoader : ILevelLoader {
 
     private ILevelReader levelReader;
     private ILevelParser levelParser;
-    private ILevelCreator levelCreator;
+    private ILevelCreator<LevelData> levelCreator;
 
     public LevelLoader() {
         this.levelReader = new LevelReader();
@@ -20,7 +20,6 @@ public class LevelLoader : ILevelLoader {
     public EntityContainer<Entity> LoadLevel(string fileName) {
         IEnumerable<string> data = this.levelReader.ReadLevel(fileName);
         LevelData newData = this.levelParser.ParseLevel(data);
-        EntityContainer<Entity> level = this.levelCreator.CreateLevel(newData);
-        return level;
+        return this.levelCreator.CreateLevel(newData);
     }
 }

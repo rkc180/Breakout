@@ -11,19 +11,9 @@ public class LevelMapParser : ILevelMapParser {
     }
 
     public IEnumerable<string> ParseMap(IEnumerable<string> data) {
-        bool inMapData = false;
-        List<string> mapData = new List<string>();
-
-        foreach (string line in data) {
-            if (line.ToLower().Contains("map:")) { inMapData = true; continue; }
-            if (line.ToLower().Contains("map/")) break;
-            if (inMapData) {
-                mapData.Add(line);
-            }
+        if (!validatorMap.Validate(data)) {
+            data = new List<string>();
         }
-        if (!validatorMap.Validate(mapData)) {
-            mapData = new List<string>();
-        }
-        return mapData;
+        return data;
     }
 }
