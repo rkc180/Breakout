@@ -2,25 +2,30 @@ namespace Breakout.Blocks;
 
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
+using DIKUArcade.Events;
 
-public class Block : Entity {
-    public char Value { get; }
+public class Block : Entity, IGameEventProcessor {
+    public char Value {
+        get;
+    }
     protected int health;
-    public bool PowerUp { get; private set; }
-    
+    public bool PowerUp {
+        get; private set;
+    }
+
     public Block(StationaryShape shape, IBaseImage image, char value) : base(shape, image) {
         this.health = 6;
         this.Value = value;
         this.PowerUp = false;
     }
 
-    public Block(StationaryShape shape, IBaseImage image, char value, bool PowerUp) : base(shape, image) {
+    public Block(StationaryShape shape, IBaseImage image, char value, bool powerUp) : base(shape, image) {
         this.health = 6;
         this.Value = value;
         this.PowerUp = PowerUp;
     }
-    
-    public virtual void isHit() {
+
+    public virtual void IsHit() {
         health -= 2;
         if (health <= 0) {
             base.DeleteEntity();
@@ -29,5 +34,17 @@ public class Block : Entity {
 
     public void AddPowerUp() {
         this.PowerUp = true;
+    }
+
+    public void ProcessEvent(GameEvent gameEvent) {
+        switch (gameEvent.EventType) {
+            case GameEventType.InputEvent:
+                switch (gameEvent.Message) {
+                    case "TAKE_DAMAGE":
+                        this.IsHit();
+                        break;
+                }
+                break;
+        }
     }
 }
