@@ -4,3 +4,5 @@
 .ionide/
 
 .DS_Store
+
+format-report.json

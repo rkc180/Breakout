@@ -1,9 +1,9 @@
 namespace Breakout.LevelLoading.LevelLoader;
 
-using DIKUArcade.Entities;
-using Breakout.LevelLoading.LevelReader;
-using Breakout.LevelLoading.LevelParser;
 using Breakout.LevelLoading.LevelCreator;
+using Breakout.LevelLoading.LevelParser;
+using Breakout.LevelLoading.LevelReader;
+using DIKUArcade.Entities;
 
 public class LevelLoader : ILevelLoader {
 

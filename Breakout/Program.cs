@@ -1,9 +1,9 @@
 ﻿namespace Breakout;
 using System;
-using DIKUArcade.GUI;
-using Breakout.LevelLoading.LevelReader;
-using Breakout.LevelLoading.LevelParser;
 using Breakout.LevelLoading;
+using Breakout.LevelLoading.LevelParser;
+using Breakout.LevelLoading.LevelReader;
+using DIKUArcade.GUI;
 
 
 class Program {
@@ -12,7 +12,7 @@ class Program {
         var game = new Game(windowArgs);
         game.Run();
 
-        
+
         // LevelReader reader = new LevelReader();
         // LevelParser parser = new LevelParser();
         // IEnumerable<string> data = reader.ReadLevel("level1.txt");
@@ -27,6 +27,6 @@ class Program {
         // }
         // Console.WriteLine(" ");
         // foreach (var lines in levelData.LegendData){
-            
+
     }
 }
