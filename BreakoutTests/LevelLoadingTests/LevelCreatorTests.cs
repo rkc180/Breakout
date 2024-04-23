@@ -1,11 +1,12 @@
 namespace BreakoutTests.LevelLoadingTests;
 
+using Breakout.Blocks;
 using Breakout.LevelLoading;
 using Breakout.LevelLoading.LevelCreator;
-using Breakout.Blocks;
 using DIKUArcade.Entities;
-using DIKUArcade.Math;
 using DIKUArcade.GUI;
+using DIKUArcade.Math;
+using NuGet.Frameworks;
 
 public class LevelCreatorTests {
     private LevelCreator levelCreator;
@@ -17,10 +18,11 @@ public class LevelCreatorTests {
     [SetUp]
     public void Setup() {
         Window.CreateOpenGLContext();
+        string imagePath = "../../../Breakout/Assets/Images/";
         this.levelCreator = new LevelCreator();
-        mapData = new List<string> { "-uhn" };
-        metaData = new Dictionary<string, string> { { "Hardened", "h" }, { "Unbreakable", "u" }, { "Normal", "n" }, {"PowerUp", "h"} };
-        legendData = new Dictionary<string, string> { {"u", "unbreakable.png"}, {"h", "hard.png"}, {"n", "normal.png"} };
+        this.mapData = new List<string> { "-uhn" };
+        this.metaData = new Dictionary<string, string> { { "Hardened", "h" }, { "Unbreakable", "u" }, { "PowerUp", "h" } };
+        this.legendData = new Dictionary<string, string> { { "u", imagePath + "green-block.png" }, { "h", imagePath + "green-block.png" }, { "n", imagePath + "green-block.png" } };
         this.validLevelData = new LevelData(mapData, metaData, legendData);
     }
 
@@ -32,21 +34,29 @@ public class LevelCreatorTests {
     [Test]
     public void TestValidLevelData() {
         EntityContainer<Entity> entities = levelCreator.CreateLevel(validLevelData);
-        IEnumerator<Block> entitiesEnumerator = (IEnumerator<Block>)entities.GetEnumerator();
         Assert.That(entities.CountEntities(), Is.EqualTo(3));
-        
-        entitiesEnumerator.Reset();
-        entitiesEnumerator.MoveNext();
-        Assert.That(entitiesEnumerator.Current, Is.InstanceOf<UnbreakableBlock>());
-        Assert.That(entitiesEnumerator.Current.Shape.Position, Is.EqualTo(new Vec2F(0.25f, 1.0f)));
-        
-        entitiesEnumerator.MoveNext();
-        Assert.That(entitiesEnumerator.Current, Is.InstanceOf<HardenedBlock>());
-        Assert.That(entitiesEnumerator.Current.Shape.Position, Is.EqualTo(new Vec2F(0.50f, 1.0f)));
-        Assert.That(entitiesEnumerator.Current.PowerUp, Is.True);
-        
-        entitiesEnumerator.MoveNext();
-        Assert.That(entitiesEnumerator.Current, Is.InstanceOf<Block>());
-        Assert.That(entitiesEnumerator.Current.Shape.Position, Is.EqualTo(new Vec2F(0.75f, 1.0f)));
+        int i = 0;
+        foreach (Block block in entities) {
+            if (i == 0) {
+                Assert.Multiple(() => {
+                    Assert.That(block, Is.InstanceOf<UnbreakableBlock>());
+                    Assert.That(block.Shape.Position.GetHashCode(), Is.EqualTo(new Vec2F(0.25f, 1.0f).GetHashCode()));
+                });
+            }
+            if (i == 1) {
+                Assert.Multiple(() => {
+                    Assert.That(block, Is.InstanceOf<HardenedBlock>());
+                    Assert.That(block.Shape.Position.GetHashCode(), Is.EqualTo(new Vec2F(0.5f, 1.0f).GetHashCode()));
+                    Assert.That(block.PowerUp, Is.True);
+                });
+            }
+            if (i == 2) {
+                Assert.Multiple(() => {
+                    Assert.That(block, Is.InstanceOf<Block>());
+                    Assert.That(block.Shape.Position.GetHashCode(), Is.EqualTo(new Vec2F(0.75f, 1.0f).GetHashCode()));
+                });
+            }
+            i++;
+        }
     }
 }

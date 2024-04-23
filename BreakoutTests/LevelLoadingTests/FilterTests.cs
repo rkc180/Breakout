@@ -15,7 +15,7 @@ public class FilterTests {
     public void Setup() {
         filter = new Filter();
         this.emptyData = new List<string>();
-        this.validData = new List<string> {"map:", "k-k", "map/"};
+        this.validData = new List<string> { "map:", "k-k", "map/" };
         this.invalidData = new List<string> { "map:", "kbk", "fof", "map" };
     }
 
@@ -26,7 +26,7 @@ public class FilterTests {
 
     [Test]
     public void TestValidData() {
-        Assert.That(filter.GetDataByKey(validData, "map"), Is.EqualTo(new List<string> {"k-k"}));
+        Assert.That(filter.GetDataByKey(validData, "map"), Is.EqualTo(new List<string> { "k-k" }));
     }
 
     [Test]

@@ -16,7 +16,7 @@ public class ValidatorMetaDataTests {
         };
         Assert.That(validatorMetaData.Validate(data), Is.True);
     }
-    
+
     [Test]
     public void TestNoKey() {
         List<string> data = new List<string> {

@@ -8,7 +8,7 @@ public class LevelReaderTests {
     private List<string> validData;
 
     // Empty or invalid files are handled without crashing the program.
-    
+
     // The data read from the file is stored as expected in data structures. 
     // For example, create the data structure as you would expect it to be and prove that it is as such when read from the file.
 

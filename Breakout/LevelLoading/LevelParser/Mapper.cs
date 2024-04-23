@@ -9,8 +9,7 @@ public class Mapper : IMapper {
         Dictionary<string, string> dict = new Dictionary<string, string>();
         if (validator.GetType() == typeof(ValidatorLegend)) {
             keyToSplit = ") ";
-        }
-        else if (validator.GetType() == typeof(ValidatorMetaData)) {
+        } else if (validator.GetType() == typeof(ValidatorMetaData)) {
             keyToSplit = ": ";
         }
         if (validator.Validate(data) && keyToSplit != null) {

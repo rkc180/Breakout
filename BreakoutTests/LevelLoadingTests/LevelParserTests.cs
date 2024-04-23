@@ -20,7 +20,7 @@ public class LevelParserTests {
             "meta:",
             "LEVEL: 1",
             "meta/",
-            
+
             "legend:",
             "k) 1.png",
             "legend/"
@@ -33,7 +33,7 @@ public class LevelParserTests {
             "meta:",
             "LEVEL: 1",
             "meta/",
-            
+
             "legend:",
             "k) 1.png",
             "legend/"
@@ -51,7 +51,7 @@ public class LevelParserTests {
     }
 
     [Test]
-    public void TestValidData () {
+    public void TestValidData() {
         LevelData parsedLevel = parser.ParseLevel(validData);
         Assert.That(parsedLevel.MapData, Is.EqualTo(validLevelData.MapData));
         Assert.That(parsedLevel.MetaData, Is.EqualTo(validLevelData.MetaData));
@@ -59,7 +59,7 @@ public class LevelParserTests {
     }
 
     [Test]
-    public void TestInvalidMapData () {
+    public void TestInvalidMapData() {
         LevelData parsedLevel = parser.ParseLevel(invalidData);
         Assert.That(parsedLevel.MapData, Is.EqualTo(new List<string>()));
         Assert.That(parsedLevel.MetaData, Is.EqualTo(validLevelData.MetaData));

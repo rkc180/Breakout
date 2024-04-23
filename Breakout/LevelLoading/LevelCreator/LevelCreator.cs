@@ -36,9 +36,9 @@ public class LevelCreator : ILevelCreator<LevelData> {
                 Image image = new Image(FileIO.GetProjectPath() + "/Assets/Images/" + data.LegendData[value.ToString()]);
                 Vec2F extent = new Vec2F(1.0f / (float) mapWidth, -1.0f / (float) mapHeight);
 
-                if (data.MetaData.ContainsKey("Hardened") && data.MetaData["Hardened"].Equals(value)) {
+                if (data.MetaData.ContainsKey("Hardened") && data.MetaData["Hardened"].Equals(value.ToString())) {
                     map.AddEntity(new HardenedBlock(new StationaryShape(pos, extent), image, value));
-                } else if (data.MetaData.ContainsKey("Unbreakable") && data.MetaData["Unbreakable"].Equals(value)) {
+                } else if (data.MetaData.ContainsKey("Unbreakable") && data.MetaData["Unbreakable"].Equals(value.ToString())) {
                     map.AddEntity(new UnbreakableBlock(new StationaryShape(pos, extent), image, value));
                 } else {
                     map.AddEntity(new Block(new StationaryShape(pos, extent), image, value));
@@ -50,7 +50,7 @@ public class LevelCreator : ILevelCreator<LevelData> {
         Console.WriteLine("Level created");
 
         foreach (Block block in map) {
-            if (data.MetaData.ContainsKey("PowerUp") && data.MetaData["PowerUp"].Equals(block.Value)) {
+            if (data.MetaData.ContainsKey("PowerUp") && data.MetaData["PowerUp"].Equals(block.Value.ToString())) {
                 block.AddPowerUp();
             }
         }

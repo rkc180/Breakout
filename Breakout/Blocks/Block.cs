@@ -1,8 +1,8 @@
 namespace Breakout.Blocks;
 
 using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
 using DIKUArcade.Events;
+using DIKUArcade.Graphics;
 
 public class Block : Entity, IGameEventProcessor {
     public char Value {

@@ -16,7 +16,7 @@ public class ValidatorMapTests {
 
     [Test]
     public void TestValidMap() {
-        Assert.That(validatorMap.Validate(new List<string> {"---", "---"}), Is.True);
+        Assert.That(validatorMap.Validate(new List<string> { "---", "---" }), Is.True);
     }
 
     [Test]
@@ -26,16 +26,16 @@ public class ValidatorMapTests {
 
     [Test]
     public void TestContainsSpace() {
-        Assert.That(validatorMap.Validate(new List<string> {" - "}), Is.False);
+        Assert.That(validatorMap.Validate(new List<string> { " - " }), Is.False);
     }
 
     [Test]
     public void TestNotSameWidth() {
-        Assert.That(validatorMap.Validate(new List<string> {"---", "--"}), Is.False);
+        Assert.That(validatorMap.Validate(new List<string> { "---", "--" }), Is.False);
     }
 
     [Test]
     public void TestWidthLessThanOne() {
-        Assert.That(validatorMap.Validate(new List<string> {""}), Is.False);
+        Assert.That(validatorMap.Validate(new List<string> { "" }), Is.False);
     }
 }

@@ -18,7 +18,10 @@ public class Filter : IFilter {
                 foundData.Add(line);
             }
         }
-        if (inData == false) { return foundData; }
-        else { return new List<string>(); }
+        if (inData == false) {
+            return foundData;
+        } else {
+            return new List<string>();
+        }
     }
 }

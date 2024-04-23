@@ -2,10 +2,10 @@ namespace BreakoutTests.EntityTests;
 
 using Breakout;
 using Breakout.Blocks;
-using DIKUArcade.GUI;
-using DIKUArcade.Graphics;
-using DIKUArcade.Events;
 using DIKUArcade.Entities;
+using DIKUArcade.Events;
+using DIKUArcade.Graphics;
+using DIKUArcade.GUI;
 using DIKUArcade.Math;
 
 public class BlockTests {
@@ -64,12 +64,12 @@ public class BlockTests {
     [Test]
     public void TestBlockIsDestroyed() {
         Assert.That(this.block.Health, Is.EqualTo(6));
-        for(int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++) {
             block.ProcessEvent(new GameEvent {
                 EventType = GameEventType.InputEvent,
                 Message = "TAKE_DAMAGE"
             });
-        
+
         }
         Assert.That(this.block.Health, Is.EqualTo(0));
         Assert.That(this.block.IsDeleted(), Is.EqualTo(true));
@@ -78,12 +78,12 @@ public class BlockTests {
     [Test]
     public void TestHardenedBlockIsDestroyed() {
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(6));
-        for(int i = 0; i < 6; i++) {
+        for (int i = 0; i < 6; i++) {
             hardenedBlock.ProcessEvent(new GameEvent {
                 EventType = GameEventType.InputEvent,
                 Message = "TAKE_DAMAGE"
             });
-        
+
         }
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(0));
         Assert.That(this.hardenedBlock.IsDeleted(), Is.EqualTo(true));

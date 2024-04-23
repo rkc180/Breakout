@@ -1,0 +1,15 @@
+map:
+-uhn
+map/
+
+meta:
+Hardened: h
+Unbreakable: u
+PowerUp: h
+meta/
+
+legend:
+u) ../../../Breakout/Assets/Images/green-block.png
+h) ../../../Breakout/Assets/Images/green-block.png
+n) ../../../Breakout/Assets/Images/green-block.png
+legend/

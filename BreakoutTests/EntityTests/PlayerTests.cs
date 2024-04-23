@@ -1,10 +1,10 @@
 namespace BreakoutTests.EntityTests;
 
 using Breakout;
-using DIKUArcade.GUI;
-using DIKUArcade.Graphics;
-using DIKUArcade.Events;
 using DIKUArcade.Entities;
+using DIKUArcade.Events;
+using DIKUArcade.Graphics;
+using DIKUArcade.GUI;
 
 public class PlayerTests {
     private Player player;
@@ -16,7 +16,7 @@ public class PlayerTests {
 
     [Test]
     public void TestStartingPosition() {
-        Assert.That(player.Shape.Position.X + (player.Shape.Extent.X)/2.0f, Is.EqualTo(0.5f));
+        Assert.That(player.Shape.Position.X + player.Shape.Extent.X / 2.0f, Is.EqualTo(0.5f));
         Assert.That(player.Shape.Position.Y + player.Shape.Extent.Y, Is.LessThan(0.5f));
     }
 
@@ -59,7 +59,7 @@ public class PlayerTests {
     [Test]
     public void TestRightOutsideBounds() {
         Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.4f));
-        
+
         this.player.ProcessEvent(new GameEvent {
             EventType = GameEventType.PlayerEvent,
             Message = "MOVE_RIGHT"
@@ -75,7 +75,7 @@ public class PlayerTests {
     [Test]
     public void TestLeftOutsideBounds() {
         Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.4f));
-        
+
         this.player.ProcessEvent(new GameEvent {
             EventType = GameEventType.PlayerEvent,
             Message = "MOVE_LEFT"
@@ -90,7 +90,7 @@ public class PlayerTests {
 
     [Test]
     public void TestMoveAndStopLeft() {
-        Assert.That(player.Shape.Position.X + (player.Shape.Extent.X)/2.0f, Is.EqualTo(0.5f));
+        Assert.That(player.Shape.Position.X + player.Shape.Extent.X / 2.0f, Is.EqualTo(0.5f));
 
         this.player.ProcessEvent(new GameEvent {
             EventType = GameEventType.PlayerEvent,
@@ -108,7 +108,7 @@ public class PlayerTests {
 
     [Test]
     public void TestMoveAndStopRight() {
-        Assert.That(player.Shape.Position.X + (player.Shape.Extent.X)/2.0f, Is.EqualTo(0.5f));
+        Assert.That(player.Shape.Position.X + player.Shape.Extent.X / 2.0f, Is.EqualTo(0.5f));
 
         this.player.ProcessEvent(new GameEvent {
             EventType = GameEventType.PlayerEvent,
