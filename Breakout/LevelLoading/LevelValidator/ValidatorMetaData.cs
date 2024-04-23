@@ -11,6 +11,10 @@ public class ValidatorMetaData : IValidate<IEnumerable<string>> {
                 Console.WriteLine("(ValidatorMetaData) MetaData starts with ':' or ends with ': '");
                 return false;
             }
+            if(!char.IsUpper(line[0])) {
+                Console.WriteLine("(ValidatorMetaData) MetaData does not start with an uppercase letter");
+                return false;
+            }
         }
         return true;
     }

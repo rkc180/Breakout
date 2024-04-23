@@ -1,6 +1,6 @@
-namespace BreakoutTests;
+namespace BreakoutTests.LevelLoadingTests;
 
-public class Test {
+public class LevelLoaderTests {
 
     [SetUp]
     public void Setup() {

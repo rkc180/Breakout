@@ -49,7 +49,6 @@ public class LevelCreator : ILevelCreator<LevelData> {
         Console.WriteLine("Blocks in map: " + map.CountEntities());
         Console.WriteLine("Level created");
 
-        // Loop til PowerUp
         foreach (Block block in map) {
             if (data.MetaData.ContainsKey("PowerUp") && data.MetaData["PowerUp"].Equals(block.Value)) {
                 block.AddPowerUp();

@@ -10,12 +10,15 @@ public class Filter : IFilter {
                 inData = true;
                 continue;
             }
-            if (line.ToLower().Contains(keyToFind + "/"))
+            if (line.ToLower().Contains(keyToFind + "/")) {
+                inData = false;
                 break;
+            }
             if (inData) {
                 foundData.Add(line);
             }
         }
-        return foundData;
+        if (inData == false) { return foundData; }
+        else { return new List<string>(); }
     }
 }

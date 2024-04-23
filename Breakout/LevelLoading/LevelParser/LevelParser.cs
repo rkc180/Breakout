@@ -23,8 +23,8 @@ public class LevelParser : ILevelParser {
         IEnumerable<string> legendData = filter.GetDataByKey(data, "legend");
 
         IEnumerable<string> validatedMapData = validatorMap.Validate(mapData) ? mapData : new List<string>();
-        Dictionary<string, string> validatedMetaData = mapper.MapDataToDict(metaData, ": ", this.validatorMetaData);
-        Dictionary<string, string> validatedLegendData = mapper.MapDataToDict(legendData, ") ", this.validatorLegend);
+        Dictionary<string, string> validatedMetaData = mapper.MapDataToDict(metaData, this.validatorMetaData);
+        Dictionary<string, string> validatedLegendData = mapper.MapDataToDict(legendData, this.validatorLegend);
 
         LevelData levelData = new LevelData(validatedMapData, validatedMetaData, validatedLegendData);
         return levelData;
