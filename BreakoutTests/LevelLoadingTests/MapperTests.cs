@@ -18,6 +18,11 @@ public class MapperTests {
     }
 
     [Test]
+    public void TestInvalidValidator() {
+        Assert.That(mapper.MapDataToDict(validLegendData, new ValidatorMap()), Is.Empty);
+    }
+
+    [Test]
     public void TestEmptyLegendData() {
         Assert.That(mapper.MapDataToDict(new List<string>(), legendValidator), Is.Empty);
     }

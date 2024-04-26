@@ -6,7 +6,6 @@ using Breakout.LevelLoading.LevelCreator;
 using DIKUArcade.Entities;
 using DIKUArcade.GUI;
 using DIKUArcade.Math;
-using NuGet.Frameworks;
 
 public class LevelCreatorTests {
     private LevelCreator levelCreator;

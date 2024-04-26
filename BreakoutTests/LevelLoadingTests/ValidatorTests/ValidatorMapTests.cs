@@ -10,10 +10,6 @@ public class ValidatorMapTests {
         this.validatorMap = new ValidatorMap();
     }
 
-    // Skal være højere og bredere end 0
-    // Må ikke indeholde et space
-    // bredden skal være det samme for alle linjer
-
     [Test]
     public void TestValidMap() {
         Assert.That(validatorMap.Validate(new List<string> { "---", "---" }), Is.True);

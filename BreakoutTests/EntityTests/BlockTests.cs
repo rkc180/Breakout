@@ -1,11 +1,9 @@
 namespace BreakoutTests.EntityTests;
 
-using Breakout;
 using Breakout.Blocks;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 using DIKUArcade.Math;
 
 public class BlockTests {

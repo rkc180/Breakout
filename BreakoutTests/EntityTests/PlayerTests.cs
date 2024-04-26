@@ -4,7 +4,6 @@ using Breakout;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 
 public class PlayerTests {
     private Player player;
@@ -16,8 +15,10 @@ public class PlayerTests {
 
     [Test]
     public void TestStartingPosition() {
-        Assert.That(player.Shape.Position.X + player.Shape.Extent.X / 2.0f, Is.EqualTo(0.5f));
-        Assert.That(player.Shape.Position.Y + player.Shape.Extent.Y, Is.LessThan(0.5f));
+        Assert.Multiple(() => {
+            Assert.That(player.Shape.Position.X + player.Shape.Extent.X / 2.0f, Is.EqualTo(0.5f));
+            Assert.That(player.Shape.Position.Y + player.Shape.Extent.Y, Is.LessThan(0.5f));
+        });
     }
 
     [Test]

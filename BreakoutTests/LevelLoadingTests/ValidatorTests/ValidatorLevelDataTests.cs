@@ -9,11 +9,6 @@ public class ValidatorLevelDataTests {
     private LevelData invalidData;
     private LevelData emptyData;
 
-    //if (data.MapData.Count() == 0 || data.MetaData.Count() == 0 || data.LegendData.Count() == 0)
-    //if (!data.LegendData.ContainsKey(c.ToString()))
-
-    //if (c == '-') - For at få C1 = 100%
-
     [SetUp]
     public void Setup() {
         this.validatorLevelData = new ValidatorLevelData();

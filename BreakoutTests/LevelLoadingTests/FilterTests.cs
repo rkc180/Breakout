@@ -8,9 +8,6 @@ public class FilterTests {
     private List<string> validData;
     private List<string> invalidData;
 
-    // Tom liste hvis invalid key eller ikke starter med ":" OG ikke slutter med "/"
-    // Stort eller lille bogstav er ligegyldigt.
-
     [SetUp]
     public void Setup() {
         filter = new Filter();
