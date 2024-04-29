@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Breakout.LevelLoading.LevelLoader;
+using Breakout.States;
 using DIKUArcade;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
@@ -15,80 +16,26 @@ using DIKUArcade.Physics;
 using DIKUArcade.Timers;
 
 public class Game : DIKUGame, IGameEventProcessor {
-    private Player player;
-    private LevelLoader levelLoader;
-    private EntityContainer<Entity> mapBlocks;
+    private StateMachine stateMachine;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
-        this.player = new Player(new Image(Path.Combine("Assets", "Images", "player.png")));
-        this.levelLoader = new LevelLoader();
-
         this.window.SetKeyEventHandler(KeyHandler);
-        EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent });
+        EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent, GameEventType.GameStateEvent });
         EventBus.GetBus().Subscribe(GameEventType.WindowEvent, this);
-        EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
-        this.mapBlocks = this.levelLoader.LoadLevel("level3.txt");
+        this.stateMachine = new StateMachine();
     }
 
     public override void Render() {
-        this.player.RenderEntity();
-        this.mapBlocks.RenderEntities();
+        this.stateMachine.ActiveState.RenderState();
     }
 
     public override void Update() {
         EventBus.GetBus().ProcessEventsSequentially();
-        this.player.Move();
+        this.stateMachine.ActiveState.UpdateState();
     }
 
     private void KeyHandler(KeyboardAction action, KeyboardKey key) {
-        switch (action) {
-            case KeyboardAction.KeyPress:
-                this.KeyPress(key);
-                break;
-            case KeyboardAction.KeyRelease:
-                this.KeyRelease(key);
-                break;
-        }
-    }
-
-    private void KeyPress(KeyboardKey key) {
-        switch (key) {
-            case KeyboardKey.Escape:
-                EventBus.GetBus().RegisterEvent(new GameEvent {
-                    EventType = GameEventType.WindowEvent,
-                    Message = "CLOSE_WINDOW",
-                });
-                break;
-            case KeyboardKey.Left:
-                EventBus.GetBus().RegisterEvent(new GameEvent {
-                    EventType = GameEventType.PlayerEvent,
-                    Message = "MOVE_LEFT"
-                });
-                break;
-            case KeyboardKey.Right:
-                EventBus.GetBus().RegisterEvent(new GameEvent {
-                    EventType = GameEventType.PlayerEvent,
-                    Message = "MOVE_RIGHT"
-                });
-                break;
-        }
-    }
-
-    private void KeyRelease(KeyboardKey key) {
-        switch (key) {
-            case KeyboardKey.Left:
-                EventBus.GetBus().RegisterEvent(new GameEvent {
-                    EventType = GameEventType.PlayerEvent,
-                    Message = "STOP_MOVE_LEFT"
-                });
-                break;
-            case KeyboardKey.Right:
-                EventBus.GetBus().RegisterEvent(new GameEvent {
-                    EventType = GameEventType.PlayerEvent,
-                    Message = "STOP_MOVE_RIGHT"
-                });
-                break;
-        }
+        this.stateMachine.ActiveState.HandleKeyEvent(action, key);
     }
 
     public void ProcessEvent(GameEvent gameEvent) {
