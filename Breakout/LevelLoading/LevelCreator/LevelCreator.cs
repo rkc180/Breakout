@@ -9,9 +9,11 @@ using DIKUArcade.Utilities;
 
 public class LevelCreator : ILevelCreator<LevelData> {
     private IValidate<LevelData> levelDataValidator;
+    private IBlockFactory blockFactory;
 
     public LevelCreator() {
         this.levelDataValidator = new ValidatorLevelData();
+        this.blockFactory = new BlockFactory();
     }
 
     public EntityContainer<Entity> CreateLevel(LevelData data) {
@@ -32,18 +34,12 @@ public class LevelCreator : ILevelCreator<LevelData> {
                 if (value == '-')
                     continue;
 
-                Vec2F pos = new Vec2F((float) j / (float) mapWidth, 1.0f - (float) i / (float) mapHeight);
-                Image image = new Image(FileIO.GetProjectPath() + "/Assets/Images/" + data.LegendData[value.ToString()]);
-                Vec2F extent = new Vec2F(1.0f / (float) mapWidth, -1.0f / (float) mapHeight);
 
-                if (data.MetaData.ContainsKey("Hardened") && data.MetaData["Hardened"].Equals(value.ToString())) {
-                    map.AddEntity(new HardenedBlock(new StationaryShape(pos, extent), image, value));
-                } else if (data.MetaData.ContainsKey("Unbreakable") && data.MetaData["Unbreakable"].Equals(value.ToString())) {
-                    map.AddEntity(new UnbreakableBlock(new StationaryShape(pos, extent), image, value));
-                } else {
-                    map.AddEntity(new Block(new StationaryShape(pos, extent), image, value));
-                }
+                Vec2F pos = new Vec2F((float) j / (float) mapWidth, 1.0f - (float) i / (float) mapHeight - 1.0f / mapHeight);
+                string image = FileIO.GetProjectPath() + "/Assets/Images/" + data.LegendData[value.ToString()];
+                Vec2F extent = new Vec2F(1.0f / (float) mapWidth, 1.0f / (float) mapHeight);
 
+                map.AddEntity(blockFactory.CreateBlock(pos, extent, image, value, data.MetaData));
             }
         }
         Console.WriteLine("Blocks in map: " + map.CountEntities());

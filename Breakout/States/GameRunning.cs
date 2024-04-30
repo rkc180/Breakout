@@ -12,21 +12,31 @@ using DIKUArcade.Math;
 using DIKUArcade.Physics;
 using DIKUArcade.State;
 using DIKUArcade.Timers;
-using Breakout.LevelLoading.LevelLoader;
+using Breakout.LevelLoading;
+using Breakout.Balls;
+using Breakout.Blocks;
 
 public class GameRunning : IGameState {
     private static GameRunning instance = null!;
     private Entity backGroundImage = null!;
-
     private Player player = null!;
-    private LevelLoader levelLoader =null!;
-    private EntityContainer<Entity> mapBlocks = null!;
+    private ILevel level = null!;
+    private EntityContainer<Ball> balls = null!;
+    private IGameLogic gameLogic = null!;
 
     public static GameRunning GetInstance() {
         if (GameRunning.instance == null) {
             GameRunning.instance = new GameRunning();
             GameRunning.instance.ResetState();
         }
+        EventBus.GetBus().RegisterEvent(new GameEvent {
+            EventType = GameEventType.PlayerEvent,
+            Message = "STOP_MOVE_LEFT"
+        });
+        EventBus.GetBus().RegisterEvent(new GameEvent {
+            EventType = GameEventType.PlayerEvent,
+            Message = "STOP_MOVE_RIGHT"
+        });
         return GameRunning.instance;
     }
 
@@ -36,19 +46,22 @@ public class GameRunning : IGameState {
             new Image("Assets/Images/SpaceBackground.png")
         );
         this.player = new Player(new Image(Path.Combine("Assets", "Images", "player.png")));
-        this.levelLoader = new LevelLoader();
-        this.mapBlocks = this.levelLoader.LoadLevel("level1.txt");
+        this.balls = new EntityContainer<Ball>();
+        this.balls.AddEntity(new Ball(new Image("Assets/Images/ball.png")));
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
+        this.level = new Level();
+        this.gameLogic = new GameLogic();
     }
 
     public void UpdateState() {
-        this.player.Move();
+        gameLogic.Update(ref this.player, ref this.balls, this.level);
     }
 
     public void RenderState() {
         this.backGroundImage.RenderEntity();
         this.player.RenderEntity();
-        this.mapBlocks.RenderEntities();
+        this.level.Render();
+        this.balls.RenderEntities();
     }
 
     public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {

@@ -14,21 +14,24 @@ public class Block : Entity, IGameEventProcessor {
     public bool PowerUp {
         get; private set;
     }
+    protected string imagePath;
 
-    public Block(StationaryShape shape, IBaseImage image, char value) : base(shape, image) {
-        this.Health = 6;
+    public Block(StationaryShape shape, string imagePath, char value) : base(shape, new Image(imagePath)) {
+        this.Health = 2;
         this.Value = value;
         this.PowerUp = false;
+        this.imagePath = imagePath;
     }
 
-    public Block(StationaryShape shape, IBaseImage image, char value, bool powerUp) : base(shape, image) {
+    public Block(StationaryShape shape, string imagePath, char value, bool powerUp) : base(shape, new Image(imagePath)) {
         this.Health = 6;
         this.Value = value;
         this.PowerUp = PowerUp;
+        this.imagePath = imagePath;
     }
 
     public virtual void IsHit() {
-        Health -= 2;
+        Health--;
         if (Health <= 0) {
             base.DeleteEntity();
         }

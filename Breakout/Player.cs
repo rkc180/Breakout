@@ -16,7 +16,7 @@ using DIKUArcade.Timers;
 public class Player : Entity, IGameEventProcessor {
     private float moveLeft;
     private float moveRight;
-    private const float MOVEMENT_SPEED = 0.01f;
+    private const float MOVEMENT_SPEED = 0.04f;
 
     public Player(IBaseImage image) : base(
         new DynamicShape(new Vec2F(0.40f, 0.1f), new Vec2F(0.2f, 0.04f)), image) {
