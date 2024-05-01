@@ -17,4 +17,9 @@ public class LevelData {
         this.MetaData = metaData;
         this.LegendData = legendData;
     }
+    public LevelData() {
+        this.MapData = new List<string>();
+        this.MetaData = new Dictionary<string, string>();
+        this.LegendData = new Dictionary<string, string>();
+    }
 }

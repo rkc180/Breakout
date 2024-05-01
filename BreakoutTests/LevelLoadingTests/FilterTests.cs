@@ -3,10 +3,10 @@ namespace BreakoutTests.LevelLoadingTests;
 using Breakout.LevelLoading.LevelParser;
 
 public class FilterTests {
-    private IFilter filter;
-    private List<string> emptyData;
-    private List<string> validData;
-    private List<string> invalidData;
+    private IFilter filter = null!;
+    private List<string> emptyData = null!;
+    private List<string> validData = null!;
+    private List<string> invalidData = null!;
 
     [SetUp]
     public void Setup() {

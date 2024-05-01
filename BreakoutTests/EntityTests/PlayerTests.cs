@@ -6,7 +6,7 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 
 public class PlayerTests {
-    private Player player;
+    private Player player = null!;
 
     [SetUp]
     public void Setup() {

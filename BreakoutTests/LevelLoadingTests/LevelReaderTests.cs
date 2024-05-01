@@ -4,8 +4,8 @@ using Breakout.LevelLoading.LevelReader;
 using DIKUArcade.Utilities;
 
 public class LevelReaderTests {
-    private ILevelReader levelReader;
-    private List<string> validData;
+    private ILevelReader levelReader = null!;
+    private List<string> validData = null!;
 
     [SetUp]
     public void Setup() {

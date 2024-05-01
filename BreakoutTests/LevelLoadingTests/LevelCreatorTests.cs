@@ -8,11 +8,11 @@ using DIKUArcade.GUI;
 using DIKUArcade.Math;
 
 public class LevelCreatorTests {
-    private LevelCreator levelCreator;
-    private LevelData validLevelData;
-    private List<string> mapData;
-    private Dictionary<string, string> metaData;
-    private Dictionary<string, string> legendData;
+    private LevelCreator levelCreator = null!;
+    private LevelData validLevelData = null!;
+    private List<string> mapData = null!;
+    private Dictionary<string, string> metaData = null!;
+    private Dictionary<string, string> legendData = null!;
 
     [SetUp]
     public void Setup() {
@@ -26,12 +26,12 @@ public class LevelCreatorTests {
     }
 
     [Test]
-    public void TestInvalidLevelData() {
-        Assert.That(levelCreator.CreateLevel(new LevelData(new List<string>(), metaData, legendData)), Is.EqualTo(new EntityContainer<Entity>()));
+    public void TestInvalidLevelCreation() {
+        Assert.That(levelCreator.CreateLevel(new LevelData()), Is.EqualTo(new EntityContainer<Entity>()));
     }
 
     [Test]
-    public void TestValidLevelData() {
+    public void TestValidLevelCreation() {
         EntityContainer<Entity> entities = levelCreator.CreateLevel(validLevelData);
         Assert.That(entities.CountEntities(), Is.EqualTo(3));
         int i = 0;

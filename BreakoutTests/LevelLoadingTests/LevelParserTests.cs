@@ -4,10 +4,10 @@ using Breakout.LevelLoading;
 using Breakout.LevelLoading.LevelParser;
 
 public class LevelParserTests {
-    private ILevelParser parser;
-    private List<string> validData;
-    private List<string> invalidData;
-    private LevelData validLevelData;
+    private ILevelParser parser = null!;
+    private List<string> validData = null!;
+    private List<string> invalidData = null!;
+    private LevelData validLevelData = null!;
 
     [SetUp]
     public void Setup() {
@@ -51,18 +51,22 @@ public class LevelParserTests {
     }
 
     [Test]
-    public void TestValidData() {
+    public void TestParsingValidData() {
         LevelData parsedLevel = parser.ParseLevel(validData);
-        Assert.That(parsedLevel.MapData, Is.EqualTo(validLevelData.MapData));
-        Assert.That(parsedLevel.MetaData, Is.EqualTo(validLevelData.MetaData));
-        Assert.That(parsedLevel.LegendData, Is.EqualTo(validLevelData.LegendData));
+        Assert.Multiple(() => {
+            Assert.That(parsedLevel.MapData, Is.EqualTo(validLevelData.MapData));
+            Assert.That(parsedLevel.MetaData, Is.EqualTo(validLevelData.MetaData));
+            Assert.That(parsedLevel.LegendData, Is.EqualTo(validLevelData.LegendData));
+        });
     }
 
     [Test]
-    public void TestInvalidMapData() {
+    public void TestParsingInvalidMapData() {
         LevelData parsedLevel = parser.ParseLevel(invalidData);
-        Assert.That(parsedLevel.MapData, Is.EqualTo(new List<string>()));
-        Assert.That(parsedLevel.MetaData, Is.EqualTo(validLevelData.MetaData));
-        Assert.That(parsedLevel.LegendData, Is.EqualTo(validLevelData.LegendData));
+        Assert.Multiple(() => {
+            Assert.That(parsedLevel.MapData, Is.EqualTo(new List<string>()));
+            Assert.That(parsedLevel.MetaData, Is.EqualTo(new Dictionary<string, string>()));
+            Assert.That(parsedLevel.LegendData, Is.EqualTo(new Dictionary<string, string>()));
+        });
     }
 }

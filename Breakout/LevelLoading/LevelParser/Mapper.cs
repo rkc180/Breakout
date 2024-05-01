@@ -1,7 +1,7 @@
 namespace Breakout.LevelLoading.LevelParser;
 
 public class Mapper : IMapper {
-    public Dictionary<string, string> MapDataToDict(IEnumerable<string> data, string keyToSplit, Validator validator) {
+    public Dictionary<string, string> MapDataToDict(IEnumerable<string> data, string keyToSplit, ValidatorDelegate validator) {
         Dictionary<string, string> dict = new();
         if (keyToSplit != null) {
             foreach (string line in data) {

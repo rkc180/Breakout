@@ -7,9 +7,9 @@ using DIKUArcade.GUI;
 using DIKUArcade.Math;
 
 public class BlockTests {
-    private Block block;
-    private UnbreakableBlock unbreakBlock;
-    private HardenedBlock hardenedBlock;
+    private Block block = null!;
+    private UnbreakableBlock unbreakBlock = null!;
+    private HardenedBlock hardenedBlock = null!;
 
     [SetUp]
     public void Setup() {

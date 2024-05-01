@@ -1,27 +1,22 @@
 namespace Breakout.LevelLoading.LevelCreator;
 
 using Breakout.Blocks;
-using Breakout.LevelLoading.LevelValidator;
 using DIKUArcade.Entities;
 using DIKUArcade.Math;
 using DIKUArcade.Utilities;
 
 public class LevelCreator : ILevelCreator<LevelData> {
-    private readonly IValidate<LevelData> levelDataValidator;
     private readonly IBlockFactory blockFactory;
 
     public LevelCreator() {
-        this.levelDataValidator = new ValidatorLevelData();
         this.blockFactory = new BlockFactory();
     }
 
     public EntityContainer<Entity> CreateLevel(LevelData data) {
         EntityContainer<Entity> map = new();
-
-        if (!levelDataValidator.Validate(data)) {
+        if (!data.MapData.Any() || !data.MetaData.Any() || !data.LegendData.Any()) {
             return map;
         }
-
         List<string> mapData = new(data.MapData);
         int mapHeight = data.MapData.Count();
         int mapWidth = mapData[0].Length;

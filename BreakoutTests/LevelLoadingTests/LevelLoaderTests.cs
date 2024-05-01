@@ -4,8 +4,8 @@ using Breakout.LevelLoading.LevelLoader;
 using DIKUArcade.Entities;
 
 public class LevelLoaderTests {
-    private LevelLoader levelLoader;
-    private string filePath;
+    private LevelLoader levelLoader = null!;
+    private string filePath = null!;
 
     [SetUp]
     public void Setup() {

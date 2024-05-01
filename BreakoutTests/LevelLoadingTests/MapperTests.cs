@@ -1,39 +1,31 @@
 namespace BreakoutTests.LevelLoadingTests;
 
 using Breakout.LevelLoading.LevelParser;
-using Breakout.LevelLoading.LevelValidator;
 
 public class MapperTests {
-    private ValidatorLegend legendValidator;
-    private ValidatorMetaData metaDataValidator;
-    private IMapper mapper;
+    private IValidator validator = null!;
+    private IMapper mapper = null!;
 
-    private List<string> validLegendData = new List<string> { "#) 1.png", "l) 2.png" };
+    private readonly List<string> validLegendData = new() { "#) 1.png", "l) 2.png" };
 
     [SetUp]
     public void Setup() {
-        this.legendValidator = new ValidatorLegend();
-        this.metaDataValidator = new ValidatorMetaData();
+        this.validator = new Validator();
         this.mapper = new Mapper();
     }
 
     [Test]
-    public void TestInvalidValidator() {
-        Assert.That(mapper.MapDataToDict(validLegendData, new ValidatorMap()), Is.Empty);
-    }
-
-    [Test]
     public void TestEmptyLegendData() {
-        Assert.That(mapper.MapDataToDict(new List<string>(), legendValidator), Is.Empty);
+        Assert.That(mapper.MapDataToDict(new List<string>(), ") ", data => validator.ValidateLegendData(data)), Is.Empty);
     }
 
     [Test]
     public void TestEmptyMetaData() {
-        Assert.That(mapper.MapDataToDict(new List<string>(), metaDataValidator), Is.Empty);
+        Assert.That(mapper.MapDataToDict(new List<string>(), ": ", data => validator.ValidateMetaData(data)), Is.Empty);
     }
 
     [Test]
     public void TestValidLegendData() {
-        Assert.That(mapper.MapDataToDict(validLegendData, legendValidator), Is.EqualTo(new Dictionary<string, string> { { "#", "1.png" }, { "l", "2.png" } }));
+        Assert.That(mapper.MapDataToDict(validLegendData, ") ", data => validator.ValidateLegendData(data)), Is.EqualTo(new Dictionary<string, string> { { "#", "1.png" }, { "l", "2.png" } }));
     }
 }
