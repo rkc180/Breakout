@@ -30,6 +30,13 @@ public class Block : Entity, IGameEventProcessor {
         this.imagePath = imagePath;
     }
 
+    public Block(StationaryShape shape, IBaseImage image, char value) : base(shape, image) {
+        this.Health = 2;
+        this.Value = value;
+        this.PowerUp = false;
+        this.imagePath = "";
+    }
+
     public virtual void IsHit() {
         Health--;
         if (Health <= 0) {

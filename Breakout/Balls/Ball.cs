@@ -7,7 +7,7 @@ using DIKUArcade.Math;
 public class Ball : Entity {
     private static readonly float ballSpeed = 0.03f;
 
-    public Ball(IBaseImage image) : base(new DynamicShape(new Vec2F(0.44f, 0.1f), new Vec2F(0.04f, 0.04f), new Vec2F(0.0f, ballSpeed)), image) { }
+    public Ball(IBaseImage image) : base(new DynamicShape(new Vec2F(0.48f, 0.15f), new Vec2F(0.04f, 0.04f), new Vec2F(0.0f, ballSpeed)), image) { }
 
     public void CollideX() {
         DynamicShape shape = this.Shape.AsDynamicShape();

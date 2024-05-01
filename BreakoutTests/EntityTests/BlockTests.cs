@@ -3,6 +3,7 @@ namespace BreakoutTests.EntityTests;
 using Breakout.Blocks;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
+using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Math;
 
@@ -13,10 +14,9 @@ public class BlockTests {
 
     [SetUp]
     public void Setup() {
-        Window.CreateOpenGLContext();
-        this.block = new Block(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), "../Breakout/Assets/Images/grey-block.png", 'k');
-        this.unbreakBlock = new UnbreakableBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), "../Breakout/Assets/Images/grey-block.png", 'c');
-        this.hardenedBlock = new HardenedBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), "../Breakout/Assets/Images/grey-block.png", 'h');
+        this.block = new Block(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'k');
+        this.unbreakBlock = new UnbreakableBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'c');
+        this.hardenedBlock = new HardenedBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'h');
     }
 
     [Test]
@@ -48,6 +48,22 @@ public class BlockTests {
             Message = "TAKE_DAMAGE"
         });
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(3));
+    }
+
+    [Test]
+    public void TestHardenedSwitchesImage() {
+        IBaseImage image = hardenedBlock.Image;
+        Assert.That(this.hardenedBlock.Health, Is.EqualTo(4));
+        hardenedBlock.ProcessEvent(new GameEvent {
+            EventType = GameEventType.InputEvent,
+            Message = "TAKE_DAMAGE"
+        });
+        hardenedBlock.ProcessEvent(new GameEvent {
+            EventType = GameEventType.InputEvent,
+            Message = "TAKE_DAMAGE"
+        });
+        Assert.That(this.hardenedBlock.Health, Is.EqualTo(2));
+        Assert.That(hardenedBlock.Image, Is.Not.EqualTo(image));
     }
 
     [Test]
