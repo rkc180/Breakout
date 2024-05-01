@@ -1,7 +1,7 @@
 namespace Breakout.LevelLoading.LevelParser;
 
-using Breakout.LevelLoading.LevelValidator;
+public delegate bool Validator(string data);
 
 public interface IMapper {
-    Dictionary<string, string> MapDataToDict(IEnumerable<string> data, IValidate<IEnumerable<string>> validator);
+    Dictionary<string, string> MapDataToDict(IEnumerable<string> data, string keyToSplit, Validator validator);
 }

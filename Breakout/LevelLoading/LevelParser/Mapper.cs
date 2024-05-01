@@ -1,19 +1,13 @@
 namespace Breakout.LevelLoading.LevelParser;
 
-using Breakout.LevelLoading.LevelValidator;
-
 public class Mapper : IMapper {
-
-    public Dictionary<string, string> MapDataToDict(IEnumerable<string> data, IValidate<IEnumerable<string>> validator) {
-        string? keyToSplit = null;
+    public Dictionary<string, string> MapDataToDict(IEnumerable<string> data, string keyToSplit, Validator validator) {
         Dictionary<string, string> dict = new();
-        if (validator.GetType() == typeof(ValidatorLegend)) {
-            keyToSplit = ") ";
-        } else if (validator.GetType() == typeof(ValidatorMetaData)) {
-            keyToSplit = ": ";
-        }
-        if (validator.Validate(data) && keyToSplit != null) {
+        if (keyToSplit != null) {
             foreach (string line in data) {
+                if (!validator(line)) {
+                    return new Dictionary<string, string>();
+                }
                 string[] parts = line.Split(keyToSplit);
                 dict.Add(parts[0], parts[1]);
             }
