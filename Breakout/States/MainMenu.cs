@@ -1,24 +1,18 @@
 namespace Breakout.States;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using DIKUArcade;
+
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
-using DIKUArcade.Physics;
 using DIKUArcade.State;
-using DIKUArcade.Timers;
 
 public class MainMenu : IGameState {
     private static MainMenu instance = null!;
     private Entity backGroundImage = null!;
     private Text[] menuButtons = null!;
     private int activeMenuButton;
-    private const int maxMenuButtons = 2;
+    private const int MAXMENUBUTTONS = 2;
 
     public static MainMenu GetInstance() {
         if (MainMenu.instance == null) {
@@ -33,14 +27,15 @@ public class MainMenu : IGameState {
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
             new Image("Assets/Images/BreakoutTitleScreen.png")
         );
-        menuButtons = new Text[maxMenuButtons] { // Add menubuttons
-            new Text("New Game", new Vec2F(0.36f, 0.1f), new Vec2F(0.4f, 0.5f)),
-            new Text("Quit", new Vec2F(0.43f, 0.0f), new Vec2F(0.4f, 0.5f))
+        menuButtons = new Text[MAXMENUBUTTONS] { // Add menubuttons
+            new("New Game", new Vec2F(0.36f, 0.1f), new Vec2F(0.4f, 0.5f)),
+            new("Quit", new Vec2F(0.43f, 0.0f), new Vec2F(0.4f, 0.5f))
         };
         activeMenuButton = 0;
     }
 
-    public void UpdateState() {}
+    public void UpdateState() {
+    }
 
     public void RenderState() {
         backGroundImage.RenderEntity();
@@ -79,14 +74,15 @@ public class MainMenu : IGameState {
                 }
                 break;
             case KeyboardKey.Enter:
-                this.ActivateButton(activeMenuButton);
+                ActivateButton(activeMenuButton);
                 break;
         }
     }
 
-    public void KeyRelease(KeyboardKey key) {}
+    public static void KeyRelease(KeyboardKey key) {
+    }
 
-    public void ActivateButton(int activeButton) {
+    public static void ActivateButton(int activeButton) {
         switch (activeButton) {
             case 0: // New Game
                 EventBus.GetBus().RegisterEvent(new GameEvent {

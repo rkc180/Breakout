@@ -7,9 +7,9 @@ using DIKUArcade.Entities;
 
 public class LevelLoader : ILevelLoader {
 
-    private ILevelReader levelReader;
-    private ILevelParser levelParser;
-    private ILevelCreator<LevelData> levelCreator;
+    private readonly ILevelReader levelReader;
+    private readonly ILevelParser levelParser;
+    private readonly ILevelCreator<LevelData> levelCreator;
 
     public LevelLoader() {
         this.levelReader = new LevelReader();

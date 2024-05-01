@@ -2,7 +2,7 @@ namespace Breakout.LevelLoading.LevelValidator;
 
 public class ValidatorLevelData : IValidate<LevelData> {
     public bool Validate(LevelData data) {
-        if (data.MapData.Count() == 0 || data.MetaData.Count() == 0 || data.LegendData.Count() == 0) {
+        if (!data.MapData.Any() || !data.MetaData.Any() || !data.LegendData.Any()) {
             Console.WriteLine("(ValidatorLevelData) Some data is empty");
             return false;
         }

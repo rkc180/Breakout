@@ -26,7 +26,7 @@ public class Block : Entity, IGameEventProcessor {
     public Block(StationaryShape shape, string imagePath, char value, bool powerUp) : base(shape, new Image(imagePath)) {
         this.Health = 6;
         this.Value = value;
-        this.PowerUp = PowerUp;
+        this.PowerUp = powerUp;
         this.imagePath = imagePath;
     }
 

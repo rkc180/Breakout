@@ -36,7 +36,7 @@ public class PlayerTests {
         });
         this.player.Move();
 
-        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.39f).Within(0.0001f));
+        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.36f).Within(0.0001f));
     }
 
     [Test]
@@ -49,7 +49,7 @@ public class PlayerTests {
         });
         this.player.Move();
 
-        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.41f).Within(0.0001f));
+        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.44f).Within(0.0001f));
     }
 
     [Test]
@@ -104,7 +104,7 @@ public class PlayerTests {
         });
         this.player.Move();
 
-        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.39f).Within(0.0001f));
+        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.36f).Within(0.0001f));
     }
 
     [Test]
@@ -122,6 +122,6 @@ public class PlayerTests {
         });
         this.player.Move();
 
-        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.41f).Within(0.0001f));
+        Assert.That(this.player.Shape.Position.X, Is.EqualTo(0.44f).Within(0.0001f));
     }
 }

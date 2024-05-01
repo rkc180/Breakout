@@ -6,7 +6,7 @@ public class Mapper : IMapper {
 
     public Dictionary<string, string> MapDataToDict(IEnumerable<string> data, IValidate<IEnumerable<string>> validator) {
         string? keyToSplit = null;
-        Dictionary<string, string> dict = new Dictionary<string, string>();
+        Dictionary<string, string> dict = new();
         if (validator.GetType() == typeof(ValidatorLegend)) {
             keyToSplit = ") ";
         } else if (validator.GetType() == typeof(ValidatorMetaData)) {

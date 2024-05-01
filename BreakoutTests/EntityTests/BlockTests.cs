@@ -3,7 +3,7 @@ namespace BreakoutTests.EntityTests;
 using Breakout.Blocks;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
-using DIKUArcade.Graphics;
+using DIKUArcade.GUI;
 using DIKUArcade.Math;
 
 public class BlockTests {
@@ -13,9 +13,10 @@ public class BlockTests {
 
     [SetUp]
     public void Setup() {
-        this.block = new Block(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'k');
-        this.unbreakBlock = new UnbreakableBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'c');
-        this.hardenedBlock = new HardenedBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'h');
+        Window.CreateOpenGLContext();
+        this.block = new Block(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), "../Breakout/Assets/Images/grey-block.png", 'k');
+        this.unbreakBlock = new UnbreakableBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), "../Breakout/Assets/Images/grey-block.png", 'c');
+        this.hardenedBlock = new HardenedBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), "../Breakout/Assets/Images/grey-block.png", 'h');
     }
 
     [Test]
@@ -26,43 +27,43 @@ public class BlockTests {
     [Test]
     public void TestHasProperties() {
         Assert.That(this.block.Value, Is.EqualTo('k'));
-        Assert.That(this.block.Health, Is.EqualTo(6));
+        Assert.That(this.block.Health, Is.EqualTo(2));
     }
 
     [Test]
     public void TestHealthDecrement() {
-        Assert.That(this.block.Health, Is.EqualTo(6));
+        Assert.That(this.block.Health, Is.EqualTo(2));
         block.ProcessEvent(new GameEvent {
             EventType = GameEventType.InputEvent,
             Message = "TAKE_DAMAGE"
         });
-        Assert.That(this.block.Health, Is.EqualTo(4));
+        Assert.That(this.block.Health, Is.EqualTo(1));
     }
 
     [Test]
     public void TestHealthDecrementHardened() {
-        Assert.That(this.hardenedBlock.Health, Is.EqualTo(6));
+        Assert.That(this.hardenedBlock.Health, Is.EqualTo(4));
         hardenedBlock.ProcessEvent(new GameEvent {
             EventType = GameEventType.InputEvent,
             Message = "TAKE_DAMAGE"
         });
-        Assert.That(this.hardenedBlock.Health, Is.EqualTo(5));
+        Assert.That(this.hardenedBlock.Health, Is.EqualTo(3));
     }
 
     [Test]
     public void TestHealthDecrementUnbreakable() {
-        Assert.That(this.unbreakBlock.Health, Is.EqualTo(6));
+        Assert.That(this.unbreakBlock.Health, Is.EqualTo(2));
         unbreakBlock.ProcessEvent(new GameEvent {
             EventType = GameEventType.InputEvent,
             Message = "TAKE_DAMAGE"
         });
-        Assert.That(this.unbreakBlock.Health, Is.EqualTo(6));
+        Assert.That(this.unbreakBlock.Health, Is.EqualTo(2));
     }
 
     [Test]
     public void TestBlockIsDestroyed() {
-        Assert.That(this.block.Health, Is.EqualTo(6));
-        for (int i = 0; i < 3; i++) {
+        Assert.That(this.block.Health, Is.EqualTo(2));
+        for (int i = 0; i < 2; i++) {
             block.ProcessEvent(new GameEvent {
                 EventType = GameEventType.InputEvent,
                 Message = "TAKE_DAMAGE"
@@ -75,8 +76,8 @@ public class BlockTests {
 
     [Test]
     public void TestHardenedBlockIsDestroyed() {
-        Assert.That(this.hardenedBlock.Health, Is.EqualTo(6));
-        for (int i = 0; i < 6; i++) {
+        Assert.That(this.hardenedBlock.Health, Is.EqualTo(4));
+        for (int i = 0; i < 4; i++) {
             hardenedBlock.ProcessEvent(new GameEvent {
                 EventType = GameEventType.InputEvent,
                 Message = "TAKE_DAMAGE"

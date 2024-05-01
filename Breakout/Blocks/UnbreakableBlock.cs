@@ -1,7 +1,6 @@
 namespace Breakout.Blocks;
 
 using DIKUArcade.Entities;
-using DIKUArcade.Graphics;
 
 public class UnbreakableBlock : Block {
 

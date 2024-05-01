@@ -3,11 +3,11 @@ namespace Breakout.LevelLoading.LevelParser;
 using Breakout.LevelLoading.LevelValidator;
 
 public class LevelParser : ILevelParser {
-    private ValidatorMap validatorMap;
-    private ValidatorMetaData validatorMetaData;
-    private ValidatorLegend validatorLegend;
-    private IMapper mapper;
-    private IFilter filter;
+    private readonly ValidatorMap validatorMap;
+    private readonly ValidatorMetaData validatorMetaData;
+    private readonly ValidatorLegend validatorLegend;
+    private readonly IMapper mapper;
+    private readonly IFilter filter;
 
     public LevelParser() {
         this.validatorMap = new ValidatorMap();
@@ -26,7 +26,7 @@ public class LevelParser : ILevelParser {
         Dictionary<string, string> validatedMetaData = mapper.MapDataToDict(metaData, this.validatorMetaData);
         Dictionary<string, string> validatedLegendData = mapper.MapDataToDict(legendData, this.validatorLegend);
 
-        LevelData levelData = new LevelData(validatedMapData, validatedMetaData, validatedLegendData);
+        LevelData levelData = new(validatedMapData, validatedMetaData, validatedLegendData);
         return levelData;
     }
 }

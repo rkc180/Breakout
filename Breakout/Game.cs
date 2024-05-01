@@ -1,22 +1,14 @@
 namespace Breakout;
 
-using System;
 using System.Collections.Generic;
-using System.IO;
-using Breakout.LevelLoading.LevelLoader;
 using Breakout.States;
 using DIKUArcade;
-using DIKUArcade.Entities;
 using DIKUArcade.Events;
-using DIKUArcade.Graphics;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
-using DIKUArcade.Math;
-using DIKUArcade.Physics;
-using DIKUArcade.Timers;
 
 public class Game : DIKUGame, IGameEventProcessor {
-    private StateMachine stateMachine;
+    private readonly StateMachine stateMachine;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
         this.window.SetKeyEventHandler(KeyHandler);

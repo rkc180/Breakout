@@ -1,20 +1,13 @@
 namespace Breakout.States;
-using System;
-using System.Collections.Generic;
 using System.IO;
-using DIKUArcade;
+using Breakout.Balls;
+using Breakout.LevelLoading;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
-using DIKUArcade.Physics;
 using DIKUArcade.State;
-using DIKUArcade.Timers;
-using Breakout.LevelLoading;
-using Breakout.Balls;
-using Breakout.Blocks;
 
 public class GameRunning : IGameState {
     private static GameRunning instance = null!;

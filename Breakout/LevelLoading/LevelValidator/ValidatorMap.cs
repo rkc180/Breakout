@@ -12,7 +12,7 @@ public class ValidatorMap : IValidate<IEnumerable<string>> {
                 Console.WriteLine("(ValidatorMap) Map width has to be atleast 1");
                 return false;
             }
-            if (line.Contains(" ")) {
+            if (line.Contains(' ')) {
                 Console.WriteLine("(ValidatorMap) Space is not a valid character");
                 return false;
             }
@@ -21,7 +21,7 @@ public class ValidatorMap : IValidate<IEnumerable<string>> {
                 return false;
             }
         }
-        if (data.Count() == 0) {
+        if (!data.Any()) {
             Console.WriteLine("(ValidatorMap) Map height has to be atleast 1");
             return false;
         }

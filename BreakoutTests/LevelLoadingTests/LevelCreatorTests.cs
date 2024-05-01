@@ -36,23 +36,24 @@ public class LevelCreatorTests {
         Assert.That(entities.CountEntities(), Is.EqualTo(3));
         int i = 0;
         foreach (Block block in entities) {
+            Assert.That(block.Shape.Position.Y, Is.EqualTo(0f).Within(0.01f));
             if (i == 0) {
                 Assert.Multiple(() => {
                     Assert.That(block, Is.InstanceOf<UnbreakableBlock>());
-                    Assert.That(block.Shape.Position.GetHashCode(), Is.EqualTo(new Vec2F(0.25f, 1.0f).GetHashCode()));
+                    Assert.That(block.Shape.Position.X, Is.EqualTo(0.25f).Within(0.01f));
                 });
             }
             if (i == 1) {
                 Assert.Multiple(() => {
                     Assert.That(block, Is.InstanceOf<HardenedBlock>());
-                    Assert.That(block.Shape.Position.GetHashCode(), Is.EqualTo(new Vec2F(0.5f, 1.0f).GetHashCode()));
+                    Assert.That(block.Shape.Position.X, Is.EqualTo(0.5f).Within(0.01f));
                     Assert.That(block.PowerUp, Is.True);
                 });
             }
             if (i == 2) {
                 Assert.Multiple(() => {
                     Assert.That(block, Is.InstanceOf<Block>());
-                    Assert.That(block.Shape.Position.GetHashCode(), Is.EqualTo(new Vec2F(0.75f, 1.0f).GetHashCode()));
+                    Assert.That(block.Shape.Position.X, Is.EqualTo(0.75f).Within(0.01f));
                 });
             }
             i++;

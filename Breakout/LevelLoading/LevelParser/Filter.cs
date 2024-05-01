@@ -3,7 +3,7 @@ namespace Breakout.LevelLoading.LevelParser;
 public class Filter : IFilter {
     public IEnumerable<string> GetDataByKey(IEnumerable<string> data, string keyToFind) {
         bool inData = false;
-        List<string> foundData = new List<string>();
+        List<string> foundData = new();
 
         foreach (string line in data) {
             if (line.ToLower().Contains(keyToFind + ":")) {
