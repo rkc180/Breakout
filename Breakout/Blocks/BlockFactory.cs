@@ -1,7 +1,7 @@
 namespace Breakout.Blocks;
 
-using DIKUArcade.Math;
 using DIKUArcade.Entities;
+using DIKUArcade.Math;
 
 public class BlockFactory : IBlockFactory {
     public Block CreateBlock(Vec2F pos, Vec2F extent, string imagePath, char value, Dictionary<string, string> metaData) {

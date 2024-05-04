@@ -1,10 +1,5 @@
 namespace BreakoutTests.StateTests;
 
-using Breakout.States;
-using DIKUArcade.Events;
-using DIKUArcade.GUI;
-using DIKUArcade.State;
-
 public class StateMachineTest {
     StateMachine stateMachine = null!;
 

@@ -1,8 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using Breakout.LevelLoading;
-using Breakout.LevelLoading.LevelParser;
-
 public class LevelParserTests {
     private ILevelParser parser = null!;
     private List<string> validData = null!;

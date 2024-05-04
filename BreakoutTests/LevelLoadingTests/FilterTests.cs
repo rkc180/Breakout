@@ -1,7 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using Breakout.LevelLoading.LevelParser;
-
 public class FilterTests {
     private IFilter filter = null!;
     private List<string> emptyData = null!;

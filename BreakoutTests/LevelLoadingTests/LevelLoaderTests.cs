@@ -1,8 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using Breakout.LevelLoading.LevelLoader;
-using DIKUArcade.Entities;
-
 public class LevelLoaderTests {
     private LevelLoader levelLoader = null!;
     private string filePath = null!;

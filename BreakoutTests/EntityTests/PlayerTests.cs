@@ -1,10 +1,5 @@
 namespace BreakoutTests.EntityTests;
 
-using Breakout;
-using DIKUArcade.Entities;
-using DIKUArcade.Events;
-using DIKUArcade.Graphics;
-
 public class PlayerTests {
     private Player player = null!;
 

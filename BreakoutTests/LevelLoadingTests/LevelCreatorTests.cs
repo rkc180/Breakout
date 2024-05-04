@@ -1,11 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using Breakout.Blocks;
-using Breakout.LevelLoading;
-using Breakout.LevelLoading.LevelCreator;
-using DIKUArcade.Entities;
-using DIKUArcade.GUI;
-
 public class LevelCreatorTests {
     private LevelCreator levelCreator = null!;
     private LevelData validLevelData = null!;

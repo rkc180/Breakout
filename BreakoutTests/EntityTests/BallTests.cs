@@ -1,11 +1,5 @@
 namespace Breakout.EntityTests;
 
-using Breakout.Balls;
-using Breakout.Blocks;
-using DIKUArcade.Graphics;
-using DIKUArcade.GUI;
-using DIKUArcade.Math;
-
 public class BallTests {
     private Ball ball1 = null!;
     private Ball ball2 = null!;

@@ -1,8 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using Breakout.LevelLoading.LevelReader;
-using DIKUArcade.Utilities;
-
 public class LevelReaderTests {
     private ILevelReader levelReader = null!;
     private List<string> validData = null!;

@@ -1,7 +1,5 @@
 namespace BreakoutTests.LevelLoadingTests;
 
-using Breakout.LevelLoading.LevelParser;
-
 public class MapperTests {
     private IValidator validator = null!;
     private IMapper mapper = null!;
