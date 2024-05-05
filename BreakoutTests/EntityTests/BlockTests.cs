@@ -19,7 +19,7 @@ public class BlockTests {
 
     [Test]
     public void TestHasProperties() {
-        Assert.That(this.block.Value, Is.EqualTo('k'));
+        Assert.That(this.block.Value, Is.EqualTo(1));
         Assert.That(this.block.Health, Is.EqualTo(2));
     }
 
