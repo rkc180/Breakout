@@ -39,7 +39,7 @@ public class LevelCreator : ILevelCreator<LevelData> {
         Console.WriteLine("Level created");
 
         foreach (Block block in map) {
-            if (data.MetaData.ContainsKey("PowerUp") && data.MetaData["PowerUp"].Equals(block.Value.ToString())) {
+            if (data.MetaData.ContainsKey("PowerUp") && data.MetaData["PowerUp"].Equals(block.Char.ToString())) {
                 block.AddPowerUp();
             }
         }

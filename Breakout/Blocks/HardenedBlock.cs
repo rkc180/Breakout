@@ -9,6 +9,7 @@ public class HardenedBlock : Block {
 
     public HardenedBlock(StationaryShape shape, string imagePath, char value) : base(shape, imagePath, value) {
         this.Health *= 2;
+        base.Value *= 2;
         this.maxHealth = this.Health;
         this.damagedImage = new Image(imagePath.Replace(".png", "") + "-damaged.png");
     }

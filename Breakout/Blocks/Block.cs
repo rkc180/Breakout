@@ -5,7 +5,7 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 
 public class Block : Entity, IGameEventProcessor {
-    public char Value {
+    public char Char {
         get;
     }
     public int Health {
@@ -15,26 +15,30 @@ public class Block : Entity, IGameEventProcessor {
         get; private set;
     }
     protected string imagePath;
+    public int Value { protected set; get; }
 
-    public Block(StationaryShape shape, string imagePath, char value) : base(shape, new Image(imagePath)) {
+    public Block(StationaryShape shape, string imagePath, char character) : base(shape, new Image(imagePath)) {
         this.Health = 2;
-        this.Value = value;
+        this.Char = character;
         this.PowerUp = false;
         this.imagePath = imagePath;
+        this.Value = 1;
     }
 
-    public Block(StationaryShape shape, string imagePath, char value, bool powerUp) : base(shape, new Image(imagePath)) {
+    public Block(StationaryShape shape, string imagePath, char character, bool powerUp) : base(shape, new Image(imagePath)) {
         this.Health = 6;
-        this.Value = value;
+        this.Char = character;
         this.PowerUp = powerUp;
         this.imagePath = imagePath;
+        this.Value = 1;
     }
 
-    public Block(StationaryShape shape, IBaseImage image, char value) : base(shape, image) {
+    public Block(StationaryShape shape, IBaseImage image, char character) : base(shape, image) {
         this.Health = 2;
-        this.Value = value;
+        this.Char = character;
         this.PowerUp = false;
         this.imagePath = "";
+        this.Value = 1;
     }
 
     public virtual void IsHit() {
