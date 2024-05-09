@@ -7,7 +7,6 @@ global using Breakout.LevelLoading.LevelLoader;
 global using Breakout.LevelLoading.LevelParser;
 global using Breakout.LevelLoading.LevelReader;
 global using Breakout.States;
-global using Breakout.States.StateSwitching;
 global using DIKUArcade.Entities;
 global using DIKUArcade.Events;
 global using DIKUArcade.Graphics;
