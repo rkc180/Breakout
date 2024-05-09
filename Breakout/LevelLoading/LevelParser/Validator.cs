@@ -3,26 +3,33 @@ namespace Breakout.LevelLoading.LevelParser;
 public class Validator : IValidator {
     public bool ValidateMapData(IEnumerable<string> data) {
         int? width = null;
-        foreach (string line in data) {
-            if (width == null) {
-                width = line.Length;
-            }
 
-            if (line.Length == 0) {
-                Console.WriteLine("(ValidatorMap) Map width has to be atleast 1");
-                return false;
-            }
-            if (line.Contains(' ')) {
-                Console.WriteLine("(ValidatorMap) Space is not a valid character");
-                return false;
-            }
-            if (line.Length != width) {
-                Console.WriteLine("(ValidatorMap) Map width has to be the same for all lines");
+        foreach (string line in data) {
+            width ??= line.Length;
+
+            if (!IsValidMapLine(line, width)) {
                 return false;
             }
         }
+
         if (!data.Any()) {
             Console.WriteLine("(ValidatorMap) Map height has to be atleast 1");
+            return false;
+        }
+        return true;
+    }
+
+    private static bool IsValidMapLine(string line, int? width) {
+        if (line.Length == 0) {
+            Console.WriteLine("(ValidatorMap) Map width has to be atleast 1");
+            return false;
+        }
+        if (line.Contains(' ')) {
+            Console.WriteLine("(ValidatorMap) Space is not a valid character");
+            return false;
+        }
+        if (line.Length != width) {
+            Console.WriteLine("(ValidatorMap) Map width has to be the same for all lines");
             return false;
         }
         return true;
