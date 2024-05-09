@@ -15,7 +15,9 @@ public class Block : Entity, IGameEventProcessor {
         get; private set;
     }
     protected string imagePath;
-    public int Value { protected set; get; }
+    public int Value {
+        protected set; get;
+    }
 
     public Block(StationaryShape shape, string imagePath, char character) : base(shape, new Image(imagePath)) {
         this.Health = 2;
