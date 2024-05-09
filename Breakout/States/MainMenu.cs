@@ -7,7 +7,7 @@ using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
 
-public class MainMenu : IGameState {
+public class MainMenu : State {
     private static MainMenu instance = null!;
     private Entity backGroundImage = null!;
     private Text[] menuButtons = null!;
@@ -22,7 +22,7 @@ public class MainMenu : IGameState {
         return MainMenu.instance;
     }
 
-    public void ResetState() {
+    public override void ResetState() {
         backGroundImage = new Entity( // Add background
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
             new Image("Assets/Images/BreakoutTitleScreen.png")
@@ -34,10 +34,10 @@ public class MainMenu : IGameState {
         activeMenuButton = 0;
     }
 
-    public void UpdateState() {
+    public override void UpdateState() {
     }
 
-    public void RenderState() {
+    public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
             button.RenderText();
@@ -46,7 +46,7 @@ public class MainMenu : IGameState {
         menuButtons[activeMenuButton].SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
     }
 
-    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
+    public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
                 KeyPress(key);

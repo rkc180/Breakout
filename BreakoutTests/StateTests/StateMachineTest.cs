@@ -7,6 +7,9 @@ public class StateMachineTest {
     public void Setup() {
         Window.CreateOpenGLContext();
         stateMachine = new StateMachine();
+        stateMachine.AddState(GameStateType.MainMenu, MainMenu.GetInstance());
+        stateMachine.AddState(GameStateType.GameRunning, GameRunning.GetInstance());
+        stateMachine.AddState(GameStateType.GamePaused, GamePaused.GetInstance());
     }
 
     private static void SwitchState(StateMachine stateMachine, string state) {

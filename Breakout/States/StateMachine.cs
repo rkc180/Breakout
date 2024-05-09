@@ -1,24 +1,26 @@
 namespace Breakout.States;
 
-using Breakout.States.StateSwitching;
 using DIKUArcade.Events;
 using DIKUArcade.State;
 
 public class StateMachine : IGameEventProcessor {
-    private readonly IStateSwitcher stateSwitcher;
-    public IGameState ActiveState {
+    private Dictionary<GameStateType, State> stateMap;
+    public State ActiveState {
         get; private set;
     }
 
     public StateMachine() {
         EventBus.GetBus().Subscribe(GameEventType.GameStateEvent, this);
+        this.stateMap = new();
         ActiveState = MainMenu.GetInstance();
-        this.stateSwitcher = new StateSwitcher();
-
     }
 
     private void SwitchState(GameStateType stateType) {
-        this.ActiveState = stateSwitcher.Switch(this.ActiveState, stateType);
+        this.ActiveState = ActiveState.SwitchState(stateMap[stateType]);
+    }
+
+    public void AddState(GameStateType stateType, State state) {
+        stateMap.Add(stateType, state);
     }
 
     public void ProcessEvent(GameEvent gameEvent) {
