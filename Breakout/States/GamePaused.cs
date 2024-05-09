@@ -7,7 +7,7 @@ using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
 
-public class GamePaused : IGameState {
+public class GamePaused : State {
     private static GamePaused instance = null!;
     private Entity backGroundImage = null!;
     private Text[] menuButtons = null!;
@@ -24,7 +24,7 @@ public class GamePaused : IGameState {
         return GamePaused.instance;
     }
 
-    public void ResetState() {
+    public override void ResetState() {
         backGroundImage = new Entity(
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
             new Image("Assets/Images/SpaceBackground.png")
@@ -38,10 +38,10 @@ public class GamePaused : IGameState {
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 
-    public void UpdateState() {
+    public override void UpdateState() {
     }
 
-    public void RenderState() {
+    public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
             button.RenderText();
@@ -51,7 +51,7 @@ public class GamePaused : IGameState {
         menuButtons[activeMenuButton].SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
     }
 
-    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
+    public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
                 this.KeyPress(key);
@@ -104,5 +104,12 @@ public class GamePaused : IGameState {
                 });
                 break;
         }
+    }
+
+    public override State SwitchState(State stateToSwtichTo) {
+        if (stateToSwtichTo is not GameRunning) {
+            stateToSwtichTo.ResetState();
+        }
+        return stateToSwtichTo;
     }
 }

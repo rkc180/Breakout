@@ -9,7 +9,7 @@ using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
 
-public class GameRunning : IGameState {
+public class GameRunning : State {
     private static GameRunning instance = null!;
     private Entity backGroundImage = null!;
     private Player player = null!;
@@ -33,7 +33,7 @@ public class GameRunning : IGameState {
         return GameRunning.instance;
     }
 
-    public void ResetState() {
+    public override void ResetState() {
         backGroundImage = new Entity(
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
             new Image("Assets/Images/SpaceBackground.png")
@@ -46,18 +46,18 @@ public class GameRunning : IGameState {
         this.gameLogic = new GameLogic();
     }
 
-    public void UpdateState() {
+    public override void UpdateState() {
         gameLogic.Update(ref this.player, ref this.balls, this.level);
     }
 
-    public void RenderState() {
+    public override void RenderState() {
         this.backGroundImage.RenderEntity();
         this.player.RenderEntity();
         this.level.Render();
         this.balls.RenderEntities();
     }
 
-    public void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
+    public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
                 this.KeyPress(key);
