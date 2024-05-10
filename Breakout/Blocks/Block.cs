@@ -4,7 +4,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 
-public class Block : Entity, IGameEventProcessor {
+public class Block : Entity {
     public char Char {
         get;
     }
@@ -52,17 +52,5 @@ public class Block : Entity, IGameEventProcessor {
 
     public void AddPowerUp() {
         this.PowerUp = true;
-    }
-
-    public void ProcessEvent(GameEvent gameEvent) {
-        switch (gameEvent.EventType) {
-            case GameEventType.InputEvent:
-                switch (gameEvent.Message) {
-                    case "TAKE_DAMAGE":
-                        this.IsHit();
-                        break;
-                }
-                break;
-        }
     }
 }

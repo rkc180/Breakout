@@ -26,20 +26,14 @@ public class BlockTests {
     [Test]
     public void TestHealthDecrement() {
         Assert.That(this.block.Health, Is.EqualTo(2));
-        block.ProcessEvent(new GameEvent {
-            EventType = GameEventType.InputEvent,
-            Message = "TAKE_DAMAGE"
-        });
+        block.IsHit();
         Assert.That(this.block.Health, Is.EqualTo(1));
     }
 
     [Test]
     public void TestHealthDecrementHardened() {
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(4));
-        hardenedBlock.ProcessEvent(new GameEvent {
-            EventType = GameEventType.InputEvent,
-            Message = "TAKE_DAMAGE"
-        });
+        hardenedBlock.IsHit();
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(3));
     }
 
@@ -47,14 +41,8 @@ public class BlockTests {
     public void TestHardenedSwitchesImage() {
         IBaseImage image = hardenedBlock.Image;
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(4));
-        hardenedBlock.ProcessEvent(new GameEvent {
-            EventType = GameEventType.InputEvent,
-            Message = "TAKE_DAMAGE"
-        });
-        hardenedBlock.ProcessEvent(new GameEvent {
-            EventType = GameEventType.InputEvent,
-            Message = "TAKE_DAMAGE"
-        });
+        hardenedBlock.IsHit();
+        hardenedBlock.IsHit();
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(2));
         Assert.That(hardenedBlock.Image, Is.Not.EqualTo(image));
     }
@@ -62,10 +50,7 @@ public class BlockTests {
     [Test]
     public void TestHealthDecrementUnbreakable() {
         Assert.That(this.unbreakBlock.Health, Is.EqualTo(2));
-        unbreakBlock.ProcessEvent(new GameEvent {
-            EventType = GameEventType.InputEvent,
-            Message = "TAKE_DAMAGE"
-        });
+        unbreakBlock.IsHit();
         Assert.That(this.unbreakBlock.Health, Is.EqualTo(2));
     }
 
@@ -73,10 +58,7 @@ public class BlockTests {
     public void TestBlockIsDestroyed() {
         Assert.That(this.block.Health, Is.EqualTo(2));
         for (int i = 0; i < 2; i++) {
-            block.ProcessEvent(new GameEvent {
-                EventType = GameEventType.InputEvent,
-                Message = "TAKE_DAMAGE"
-            });
+            block.IsHit();
 
         }
         Assert.That(this.block.Health, Is.EqualTo(0));
@@ -87,10 +69,7 @@ public class BlockTests {
     public void TestHardenedBlockIsDestroyed() {
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(4));
         for (int i = 0; i < 4; i++) {
-            hardenedBlock.ProcessEvent(new GameEvent {
-                EventType = GameEventType.InputEvent,
-                Message = "TAKE_DAMAGE"
-            });
+            hardenedBlock.IsHit();
 
         }
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(0));
