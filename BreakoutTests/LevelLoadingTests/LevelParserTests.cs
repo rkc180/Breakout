@@ -28,7 +28,7 @@ public class LevelParserTests {
             "map/",
 
             "meta:",
-            "LEVEL: 1",
+            "LEVEL:1",
             "meta/",
 
             "legend:",

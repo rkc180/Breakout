@@ -96,10 +96,13 @@ public class GameLogicTests {
     }
 
     [Test]
-    public void LevelIsDoneWhenNoBlocksLeftInMap() {
-        Assert.That(this.level.MapEntities.CountEntities(), Is.EqualTo(1));
+    public void LevelIsDoneWhenNoKillableBlocksLeftInMap() {
+        this.level.MapEntities.AddEntity(new UnbreakableBlock(new StationaryShape(0.1f, 0.1f, 0.1f, 0.1f), new NoImage(), 'a'));
+        Assert.That(this.level.MapEntities.CountEntities(), Is.EqualTo(2));
 
         foreach (Block block in this.level.MapEntities) {
+            if (block is UnbreakableBlock)
+                continue;
             while (block.Health > 0) {
                 block.IsHit();
             }
@@ -108,5 +111,26 @@ public class GameLogicTests {
         this.gameLogic.Update(ref player, ref balls, level);
         Assert.That(this.level.MapEntities.CountEntities(), Is.GreaterThan(1));
         Assert.That(player, Is.Not.EqualTo(oldPlayer));
+    }
+
+    [Test]
+    public void SwitchToMainMenuWhenCompleted() {
+        foreach (Block block in this.level.MapEntities) {
+            if (block is not UnbreakableBlock) {
+                while (block.Health > 0) {
+                    block.IsHit();
+                }
+            }
+        }
+        this.gameLogic.Update(ref player, ref balls, level);
+        foreach (Block block in this.level.MapEntities) {
+            if (block is not UnbreakableBlock) {
+                while (block.Health > 0) {
+                    block.IsHit();
+                }
+            }
+        }
+        this.gameLogic.Update(ref player, ref balls, level);
+        Assert.That(this.level.MapEntities.CountEntities(), Is.EqualTo(0));
     }
 }

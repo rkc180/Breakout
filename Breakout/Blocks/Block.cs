@@ -27,14 +27,6 @@ public class Block : Entity {
         this.Value = 1;
     }
 
-    public Block(StationaryShape shape, string imagePath, char character, bool powerUp) : base(shape, new Image(imagePath)) {
-        this.Health = 6;
-        this.Char = character;
-        this.PowerUp = powerUp;
-        this.imagePath = imagePath;
-        this.Value = 1;
-    }
-
     public Block(StationaryShape shape, IBaseImage image, char character) : base(shape, image) {
         this.Health = 2;
         this.Char = character;
