@@ -83,6 +83,20 @@ public class Validator : IValidator {
                 }
             }
         }
+        foreach (KeyValuePair<string, string> line in data.MetaData) {
+            bool parseAble = double.TryParse(line.Value, out double time);
+            if (line.Key != "Time")
+                continue;
+
+            if (!parseAble) {
+                Console.WriteLine("(ValidatorLevelData) Time is not a valid number");
+                return false;
+            }
+            if (parseAble && time <= 0) {
+                Console.WriteLine("(ValidatorLevelData) Time is not positve");
+                return false;
+            }
+        }
         return true;
     }
 }

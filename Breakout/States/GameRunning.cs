@@ -52,7 +52,7 @@ public class GameRunning : State {
 
     public override void RenderState() {
         this.backGroundImage.RenderEntity();
-        this.player.RenderEntity();
+        this.player.Render();
         this.level.Render();
         this.balls.RenderEntities();
     }

@@ -13,6 +13,14 @@ public class GameLogic : IGameLogic {
     public void Update(ref Player player, ref EntityContainer<Ball> balls, ILevel level) {
         player.Move();
         IterateBalls(player, balls, level);
+        if (balls.CountEntities() == 0 && player.Health > 0) {
+            balls.AddEntity(new Ball(new Image("Assets/Images/ball.png")));
+            player.DecrementHealth();
+        }
+        if (level.IsTimeOver() || player.Health == 0) {
+            GameOver();
+            return;
+        }
         if (level.IsLevelDone()) {
             ResetLevel(ref player, ref balls);
             level.NextLevel();
@@ -20,20 +28,20 @@ public class GameLogic : IGameLogic {
     }
 
     private static void ResetLevel(ref Player player, ref EntityContainer<Ball> balls) {
-        player = new Player(new Image(Path.Combine("Assets", "Images", "player.png")));
         balls = new EntityContainer<Ball>();
         balls.AddEntity(new Ball(new Image("Assets/Images/ball.png")));
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, player);
     }
 
+    private static void GameOver() {
+        EventBus.GetBus().RegisterEvent(new GameEvent {
+            EventType = GameEventType.GameStateEvent,
+            Message = "CHANGE_STATE",
+            StringArg1 = "MAIN_MENU"
+        });
+    }
+
     private static void IterateBalls(Player player, EntityContainer<Ball> balls, ILevel level) {
-        if (balls.CountEntities() == 0) {
-            EventBus.GetBus().RegisterEvent(new GameEvent {
-                EventType = GameEventType.GameStateEvent,
-                Message = "CHANGE_STATE",
-                StringArg1 = "MAIN_MENU"
-            });
-        }
         balls.Iterate(ball => {
             ball.Move();
             PlayerCollision(ball, player);

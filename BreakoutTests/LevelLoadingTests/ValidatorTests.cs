@@ -80,5 +80,26 @@ public class ValidatorTests {
         new Dictionary<string, string> { { "k", "test.png" } });
         Assert.That(validator.ValidateLevelData(invalidData), Is.False);
     }
+
+    private static readonly object[] invalidTimeTestInputs =
+    {
+        new object[] {new Dictionary<string, string>() { { "Time", "-1" } }}, // Invalid negative
+        new object[] {new Dictionary<string, string>() { { "Time", "a" } }} // Invalid non-numeric
+    };
+
+    [TestCaseSource(nameof(invalidTimeTestInputs))]
+    public void TestInvalidTime(Dictionary<string, string> metaData) {
+        LevelData data = new(new List<string>() { "-k-" }, metaData, new Dictionary<string, string>() { { "k", "test.png" } });
+        Assert.That(validator.ValidateLevelData(data), Is.False);
+    }
+
+
+    [Test]
+    public void TestValidTime() {
+        LevelData data = new(new List<string>() { "-k-" }, new Dictionary<string, string>() { { "Time", "30" } }, new Dictionary<string, string>() { { "k", "test.png" } });
+        Assert.That(validator.ValidateLevelData(data), Is.True);
+    }
+
+
     #endregion
 }

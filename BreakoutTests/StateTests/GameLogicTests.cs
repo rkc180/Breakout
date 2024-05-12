@@ -83,16 +83,18 @@ public class GameLogicTests {
     }
 
     [Test]
-    public void WhenNoBallsIsLeftSwitchToMainMenu() {
+    public void WhenNoBallsIsLeftDecrementHealth() {
         this.ball.Shape.AsDynamicShape().Position = new Vec2F(0.1f, 0.1f);
         this.ball.Shape.AsDynamicShape().Direction = new Vec2F(0.0f, -1.0f);
 
         for (int i = 0; i < 20; i++) {
             this.gameLogic.Update(ref this.player, ref this.balls, level);
         }
-
         Assert.That(this.ball.IsDeleted(), Is.True);
-        Assert.That(this.balls.CountEntities(), Is.EqualTo(0));
+        Assert.That(this.player.Health, Is.EqualTo(2));
+        foreach (Ball ball in balls) {
+            Assert.That(this.ball, Is.Not.EqualTo(ball));
+        }
     }
 
     [Test]
@@ -107,10 +109,8 @@ public class GameLogicTests {
                 block.IsHit();
             }
         }
-        Player oldPlayer = player;
         this.gameLogic.Update(ref player, ref balls, level);
         Assert.That(this.level.MapEntities.CountEntities(), Is.GreaterThan(1));
-        Assert.That(player, Is.Not.EqualTo(oldPlayer));
     }
 
     [Test]

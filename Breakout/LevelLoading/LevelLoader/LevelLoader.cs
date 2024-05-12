@@ -22,4 +22,9 @@ public class LevelLoader : ILevelLoader {
         LevelData newData = this.levelParser.ParseLevel(data);
         return this.levelCreator.CreateLevel(newData);
     }
+
+    public LevelData LoadLevelData(string fileName) {
+        IEnumerable<string> data = this.levelReader.ReadLevel(fileName);
+        return this.levelParser.ParseLevel(data);
+    }
 }

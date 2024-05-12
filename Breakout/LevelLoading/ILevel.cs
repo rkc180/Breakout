@@ -14,4 +14,5 @@ public interface ILevel {
     void Render();
     void NextLevel();
     bool IsLevelDone();
+    bool IsTimeOver();
 }
