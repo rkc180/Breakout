@@ -133,4 +133,20 @@ public class GameLogicTests {
         this.gameLogic.Update(ref player, ref balls, level);
         Assert.That(this.level.MapEntities.CountEntities(), Is.EqualTo(0));
     }
+
+    [Test]
+    public void TestGameOverWhenPlayerHealthIsZero() {
+        while (player.Health > 0) {
+            this.player.DecrementHealth();
+        }
+        this.gameLogic.Update(ref player, ref balls, level);
+        Assert.That(this.gameLogic.IsGameOver, Is.True);
+    }
+
+    [Test]
+    public void TestBallIsSpawnedWhenNoneLeft() {
+        this.balls.ClearContainer();
+        this.gameLogic.Update(ref player, ref balls, level);
+        Assert.That(this.balls.CountEntities(), Is.EqualTo(1));
+    }
 }

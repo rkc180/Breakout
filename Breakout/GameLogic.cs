@@ -10,6 +10,9 @@ using DIKUArcade.Physics;
 
 
 public class GameLogic : IGameLogic {
+    public bool IsGameOver {
+        get; private set;
+    }
     public void Update(ref Player player, ref EntityContainer<Ball> balls, ILevel level) {
         player.Move();
         IterateBalls(player, balls, level);
@@ -33,12 +36,13 @@ public class GameLogic : IGameLogic {
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, player);
     }
 
-    private static void GameOver() {
+    private void GameOver() {
         EventBus.GetBus().RegisterEvent(new GameEvent {
             EventType = GameEventType.GameStateEvent,
             Message = "CHANGE_STATE",
             StringArg1 = "MAIN_MENU"
         });
+        IsGameOver = true;
     }
 
     private static void IterateBalls(Player player, EntityContainer<Ball> balls, ILevel level) {
