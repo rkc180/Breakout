@@ -1,15 +1,18 @@
 namespace Breakout.LevelLoading.LevelCreator;
 
 using Breakout.Blocks;
+using Breakout.PowerUps;
 using DIKUArcade.Entities;
 using DIKUArcade.Math;
 using DIKUArcade.Utilities;
 
 public class LevelCreator : ILevelCreator<LevelData> {
     private readonly IBlockFactory blockFactory;
+    private readonly IPowerUpFactory powerUpFactory;
 
     public LevelCreator() {
         this.blockFactory = new BlockFactory();
+        this.powerUpFactory = new PowerUpFactory();
     }
 
     public EntityContainer<Entity> CreateLevel(LevelData data) {
@@ -37,12 +40,6 @@ public class LevelCreator : ILevelCreator<LevelData> {
         }
         Console.WriteLine("Blocks in map: " + map.CountEntities());
         Console.WriteLine("Level created");
-
-        foreach (Block block in map) {
-            if (data.MetaData.ContainsKey("PowerUp") && data.MetaData["PowerUp"].Equals(block.Char.ToString())) {
-                block.AddPowerUp();
-            }
-        }
         return map;
     }
 }

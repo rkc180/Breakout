@@ -28,6 +28,12 @@ public class Player : Entity, IGameEventProcessor {
         }
     }
 
+    public void IncrementHealth() {
+        if (this.Health < MAX_HEALTH) {
+            this.Health++;
+        }
+    }
+
     public void Render() {
         this.RenderEntity();
         Image filledHeart = new(Path.Combine("Assets", "Images", "heart_filled.png"));

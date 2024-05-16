@@ -10,7 +10,7 @@ Map:
 -000----000-
 -%%%%%%%%%%-
 -%%%%%%%%%%-
-------------
+-2222222222-
 ------------
 ------------
 ------------
@@ -37,5 +37,6 @@ Legend:
 %) blue-block.png
 0) grey-block.png
 1) orange-block.png
+2) green-block.png
 a) purple-block.png
 Legend/

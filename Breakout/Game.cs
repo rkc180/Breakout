@@ -1,6 +1,7 @@
 namespace Breakout;
 
 using System.Collections.Generic;
+using Breakout.Balls;
 using Breakout.States;
 using DIKUArcade;
 using DIKUArcade.Events;
@@ -12,12 +13,14 @@ public class Game : DIKUGame, IGameEventProcessor {
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
         this.window.SetKeyEventHandler(KeyHandler);
-        EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent, GameEventType.GameStateEvent });
+        EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent, GameEventType.GameStateEvent, GameEventType.TimedEvent });
         EventBus.GetBus().Subscribe(GameEventType.WindowEvent, this);
         this.stateMachine = new StateMachine();
         this.stateMachine.AddState(GameStateType.MainMenu, MainMenu.GetInstance());
         this.stateMachine.AddState(GameStateType.GameRunning, GameRunning.GetInstance());
         this.stateMachine.AddState(GameStateType.GamePaused, GamePaused.GetInstance());
+        this.stateMachine.AddState(GameStateType.GameLost, GameLost.GetInstance());
+        this.stateMachine.AddState(GameStateType.GameWon, GameWon.GetInstance());
     }
 
     public override void Render() {

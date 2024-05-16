@@ -6,6 +6,7 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
+using DIKUArcade.Timers;
 
 public class GamePaused : State {
     private static GamePaused instance = null!;
@@ -110,6 +111,7 @@ public class GamePaused : State {
         if (stateToSwtichTo is not GameRunning) {
             stateToSwtichTo.ResetState();
         }
+        StaticTimer.ResumeTimer();
         return stateToSwtichTo;
     }
 }

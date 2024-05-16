@@ -1,6 +1,7 @@
 namespace Breakout.LevelLoading;
 
 using Breakout.Blocks;
+using Breakout.PowerUps;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -10,6 +11,7 @@ using DIKUArcade.Utilities;
 
 public class Level : ILevel {
     public EntityContainer<Entity> MapEntities { get; private set; } = null!;
+    public EntityContainer<PowerUp> PowerUpEntities { get; private set; } = null!;
     private LevelData levelData = null!;
     private int? timeInLevel;
     private readonly LevelLoader.ILevelLoader levelLoader;
@@ -19,12 +21,19 @@ public class Level : ILevel {
 
     public Level() {
         this.levelLoader = new LevelLoader.LevelLoader();
+        this.MapEntities = new EntityContainer<Entity>();
+        this.PowerUpEntities = new EntityContainer<PowerUp>();
         this.currentLvl = 0;
         this.NextLevel();
     }
 
+    public void AddTime() {
+        timeInLevel += 10;
+    }
+
     public void Render() {
         MapEntities.RenderEntities();
+        PowerUpEntities.RenderEntities();
         textLevel?.SetText($"Time Left: {timeInLevel - (int) StaticTimer.GetElapsedSeconds()}");
         textLevel?.RenderText();
     }
@@ -48,6 +57,7 @@ public class Level : ILevel {
         }
     }
 
+
     public void NextLevel() {
         string file = "level" + $"{currentLvl + 1}" + ".txt";
         if (File.Exists(Path.Combine(FileIO.GetProjectPath(), "Assets/Levels", file))) {
@@ -67,7 +77,7 @@ public class Level : ILevel {
             EventBus.GetBus().RegisterEvent(new GameEvent {
                 EventType = GameEventType.GameStateEvent,
                 Message = "CHANGE_STATE",
-                StringArg1 = "MAIN_MENU"
+                StringArg1 = "GAME_WON"
             });
         }
     }
