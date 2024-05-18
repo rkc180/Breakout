@@ -1,6 +1,5 @@
 namespace Breakout.Blocks;
 
-using Breakout.PowerUps;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;

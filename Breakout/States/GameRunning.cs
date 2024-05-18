@@ -1,7 +1,8 @@
 namespace Breakout.States;
 using System.IO;
 using Breakout.Balls;
-using Breakout.LevelLoading;
+using Breakout.GameLogic;
+using Breakout.Level;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -40,11 +41,9 @@ public class GameRunning : State {
             new Image("Assets/Images/SpaceBackground.png")
         );
         this.player = new Player(new Image(Path.Combine("Assets", "Images", "player.png")));
-        Ball.ResetBallSpeed();
         this.balls = new EntityContainer<Ball>();
         Ball ball = new(new Image("Assets/Images/ball.png"));
         this.balls.AddEntity(ball);
-        EventBus.GetBus().Subscribe(GameEventType.TimedEvent, ball);
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
         this.level = new Level();
         this.gameLogic = new GameLogic();

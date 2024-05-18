@@ -1,11 +1,11 @@
 namespace Breakout.Blocks;
 
-using Breakout.PowerUps;
+using Breakout.SpecialEffects;
 using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
-public class PowerUpBlock : Block {
+public class PowerUpBlock : Block, ISpecialEffect<PowerUp> {
     public PowerUpType PowerUpType {
         get;
     }
@@ -13,14 +13,14 @@ public class PowerUpBlock : Block {
         get;
     }
 
-    public PowerUpBlock(StationaryShape shape, string imagePath, char value, PowerUpType powerUpType, string PowerUpImagePath) : base(shape, imagePath, value) {
+    public PowerUpBlock(StationaryShape shape, string imagePath, char value, PowerUpType powerUpType, string powerUpImagePath) : base(shape, imagePath, value) {
         this.PowerUpType = powerUpType;
-        this.PowerUpImagePath = PowerUpImagePath;
+        this.PowerUpImagePath = powerUpImagePath;
     }
 
-    public PowerUpBlock(StationaryShape shape, IBaseImage image, char value, PowerUpType powerUpType, string PowerUpImagePath) : base(shape, image, value) {
+    public PowerUpBlock(StationaryShape shape, IBaseImage image, char value, PowerUpType powerUpType, string powerUpImagePath) : base(shape, image, value) {
         this.PowerUpType = powerUpType;
-        this.PowerUpImagePath = PowerUpImagePath;
+        this.PowerUpImagePath = powerUpImagePath;
     }
 
     public override void IsHit() {
@@ -31,7 +31,7 @@ public class PowerUpBlock : Block {
         }
     }
 
-    public PowerUp SpawnPowerUp() {
+    public PowerUp SpawnSpecialEffect() {
         return new PowerUp(this.Shape.Position, PowerUpType, PowerUpImagePath);
     }
 }

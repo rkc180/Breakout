@@ -1,6 +1,7 @@
 namespace Breakout;
 
 using System;
+using System.Net.Security;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -14,9 +15,11 @@ public class Player : Entity, IGameEventProcessor {
     }
     private const int MAX_HEALTH = 3;
     private const float MOVEMENT_SPEED = 0.04f;
+    private const float PLAYER_WIDTH = 0.2f;
+    private float movementSpeed = MOVEMENT_SPEED;
 
     public Player(IBaseImage image) : base(
-        new DynamicShape(new Vec2F(0.40f, 0.1f), new Vec2F(0.2f, 0.04f)), image) {
+        new DynamicShape(new Vec2F(0.40f, 0.1f), new Vec2F(PLAYER_WIDTH, 0.04f)), image) {
         this.moveLeft = 0.0f;
         this.moveRight = 0.0f;
         this.Health = MAX_HEALTH;
@@ -59,7 +62,7 @@ public class Player : Entity, IGameEventProcessor {
 
     private void SetMoveLeft(bool val) {
         if (val) {
-            this.moveLeft = -MOVEMENT_SPEED;
+            this.moveLeft = -movementSpeed;
         } else {
             this.moveLeft = 0.0f;
         }
@@ -68,7 +71,7 @@ public class Player : Entity, IGameEventProcessor {
 
     private void SetMoveRight(bool val) {
         if (val) {
-            this.moveRight = MOVEMENT_SPEED;
+            this.moveRight = movementSpeed;
         } else {
             this.moveRight = 0.0f;
         }
@@ -94,6 +97,30 @@ public class Player : Entity, IGameEventProcessor {
                         break;
                     case "STOP_MOVE_RIGHT":
                         this.SetMoveRight(false);
+                        break;
+                    case "DOUBLE_PLAYER_SPEED":
+                        if (movementSpeed == MOVEMENT_SPEED) {
+                            movementSpeed += 0.02f;
+                        }
+                        break;
+                    case "HALF_PLAYER_SPEED":
+                        if (movementSpeed == MOVEMENT_SPEED) {
+                            movementSpeed -= 0.02f;
+                        }
+                        break;
+                    case "RESET_PLAYER_SPEED":
+                        movementSpeed = MOVEMENT_SPEED;
+                        break;
+                    case "START_WIDE_PLAYER":
+                        if (this.Shape.Extent.X == PLAYER_WIDTH) {
+                            float newWidth = this.Shape.Extent.X * 2.0f;
+                            this.Shape.Extent.X = newWidth;
+                            this.Shape.Position.X = this.Shape.Position.X - (newWidth - this.Shape.Extent.X) / 2.0f;
+                        }
+                        break;
+                    case "STOP_WIDE_PLAYER":
+                        this.Shape.Extent.X = PLAYER_WIDTH;
+                        this.Shape.Position.X = this.Shape.Position.X + PLAYER_WIDTH / 2.0f;
                         break;
                 }
                 break;

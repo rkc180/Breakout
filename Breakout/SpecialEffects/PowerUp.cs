@@ -1,0 +1,13 @@
+namespace Breakout.SpecialEffects;
+
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using DIKUArcade.Math;
+
+public class PowerUp : Entity {
+    public PowerUpType powerUpType;
+
+    public PowerUp(Vec2F position, PowerUpType powerUpType, string powerUpImage) : base(new DynamicShape(position, new Vec2F(0.05f, 0.05f), new Vec2F(0.0f, -0.01f)), new Image("Assets/Images/" + powerUpImage + ".png")) {
+        this.powerUpType = powerUpType;
+    }
+}

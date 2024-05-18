@@ -5,14 +5,15 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
-public class Ball : Entity, IGameEventProcessor {
+public class Ball : Entity {
     public static float ballSpeed = 0.02f;
 
-    public static void ResetBallSpeed() {
-        ballSpeed = 0.02f;
-    }
-
     public Ball(IBaseImage image) : base(new DynamicShape(new Vec2F(0.5f, 0.15f), new Vec2F(0.04f, 0.04f), new Vec2F(0.0f, ballSpeed)), image) { }
+
+    public Ball(IBaseImage image, Vec2F pos, Vec2F dir) : base(new DynamicShape(pos, new Vec2F(0.04f, 0.04f)), image) {
+        Vec2F direction = ballSpeed / VecLength(dir) * dir;
+        base.Shape.AsDynamicShape().Direction = direction;
+    }
 
     public void CollideX() {
         DynamicShape shape = this.Shape.AsDynamicShape();
@@ -50,19 +51,5 @@ public class Ball : Entity, IGameEventProcessor {
 
     private static float VecLength(Vec2F vec) {
         return (float) Math.Sqrt(Math.Pow(vec.X, 2) + Math.Pow(vec.Y, 2));
-    }
-
-    public void ProcessEvent(GameEvent gameEvent) {
-        if (gameEvent.EventType == GameEventType.TimedEvent) {
-            switch (gameEvent.Message) {
-                case "DOUBLE_BALL_SPEED":
-                    ballSpeed *= 2.0f;
-                    Console.WriteLine(ballSpeed);
-                    break;
-                case "HALF_BALL_SPEED":
-                    ballSpeed /= 2.0f;
-                    break;
-            }
-        }
     }
 }

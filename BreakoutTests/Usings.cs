@@ -1,11 +1,11 @@
 global using Breakout;
 global using Breakout.Balls;
 global using Breakout.Blocks;
-global using Breakout.LevelLoading;
-global using Breakout.LevelLoading.LevelCreator;
-global using Breakout.LevelLoading.LevelLoader;
-global using Breakout.LevelLoading.LevelParser;
-global using Breakout.LevelLoading.LevelReader;
+global using Breakout.Level;
+global using Breakout.Level.LevelCreator;
+global using Breakout.Level.LevelLoader;
+global using Breakout.Level.LevelParser;
+global using Breakout.Level.LevelReader;
 global using Breakout.States;
 global using DIKUArcade.Entities;
 global using DIKUArcade.Events;
