@@ -7,6 +7,7 @@ global using Breakout.Level.LevelCreator;
 global using Breakout.Level.LevelLoader;
 global using Breakout.Level.LevelParser;
 global using Breakout.Level.LevelReader;
+global using Breakout.SpecialEffects;
 global using Breakout.States;
 global using DIKUArcade.Entities;
 global using DIKUArcade.Events;

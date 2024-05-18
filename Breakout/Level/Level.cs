@@ -13,7 +13,9 @@ public class Level : ILevel {
     public EntityContainer<Entity> MapEntities { get; private set; } = null!;
     public EntityContainer<Entity> SpecialEffectEntities { get; private set; } = null!;
     private LevelData levelData = null!;
-    private int? timeInLevel;
+    public int? TimeInLevel {
+        get; private set;
+    }
     private readonly LevelLoader.ILevelLoader levelLoader;
     private Text? textLevel;
     private int currentLvl;
@@ -28,17 +30,17 @@ public class Level : ILevel {
     }
 
     public void AddTime() {
-        timeInLevel += 10;
+        TimeInLevel += 10;
     }
 
     public void RemoveTime() {
-        timeInLevel -= 10;
+        TimeInLevel -= 10;
     }
 
     public void Render() {
         MapEntities.RenderEntities();
         SpecialEffectEntities.RenderEntities();
-        textLevel?.SetText($"Time Left: {timeInLevel - (int) StaticTimer.GetElapsedSeconds()}");
+        textLevel?.SetText($"Time Left: {TimeInLevel - (int) StaticTimer.GetElapsedSeconds()}");
         textLevel?.RenderText();
     }
 
@@ -54,8 +56,8 @@ public class Level : ILevel {
     }
 
     public bool IsTimeOver() {
-        if (timeInLevel != null) {
-            return StaticTimer.GetElapsedSeconds() >= timeInLevel;
+        if (TimeInLevel != null) {
+            return StaticTimer.GetElapsedSeconds() >= TimeInLevel;
         } else {
             return false;
         }
@@ -68,11 +70,11 @@ public class Level : ILevel {
             MapEntities = levelLoader.LoadLevel(file);
             levelData = levelLoader.LoadLevelData(file);
 
-            timeInLevel = levelData.MetaData.TryGetValue("Time", out string? time) ? int.Parse(time) : null;
+            TimeInLevel = levelData.MetaData.TryGetValue("Time", out string? time) ? int.Parse(time) : null;
             textLevel = null;
 
-            if (timeInLevel != null) {
-                textLevel = new($"Time Left: {timeInLevel}", new Vec2F(0.0f, -0.33f), new Vec2F(0.4f, 0.4f));
+            if (TimeInLevel != null) {
+                textLevel = new($"Time Left: {TimeInLevel}", new Vec2F(0.0f, -0.33f), new Vec2F(0.4f, 0.4f));
                 textLevel.SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
             }
             currentLvl++;

@@ -1,4 +1,4 @@
-namespace BreakoutTests.EntityTests;
+namespace BreakoutTests.EntityTests.BlockTests;
 
 public class BlockTests {
     private Block block = null!;
