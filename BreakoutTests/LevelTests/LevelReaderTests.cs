@@ -12,18 +12,18 @@ public class LevelReaderTests {
 
     [Test]
     public void TestReadingValidFile() {
-        string filePath = Path.Combine(FileIO.GetProjectPath(), "LevelLoadingTests/valid.txt");
+        string filePath = Path.Combine(FileIO.GetProjectPath(), "LevelTests/valid.txt");
         Assert.That(File.Exists(filePath), Is.True);
 
-        IEnumerable<string> data = levelReader.ReadLevel("../../../BreakoutTests/LevelLoadingTests/valid.txt");
+        IEnumerable<string> data = levelReader.ReadLevel("../../../BreakoutTests/LevelTests/valid.txt");
         Assert.That(data, Is.EqualTo(validData));
     }
 
     [Test]
     public void TestEmptyFile() {
-        string filePath = Path.Combine(FileIO.GetProjectPath(), "LevelLoadingTests/empty.txt");
+        string filePath = Path.Combine(FileIO.GetProjectPath(), "LevelTests/empty.txt");
         Assert.That(File.Exists(filePath), Is.True);
-        Assert.That(levelReader.ReadLevel("../../../BreakoutTests/LevelLoadingTests/empty.txt"), Is.Empty);
+        Assert.That(levelReader.ReadLevel("../../../BreakoutTests/LevelTests/empty.txt"), Is.Empty);
     }
 
     [Test]

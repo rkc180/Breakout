@@ -1,6 +1,7 @@
 global using Breakout;
 global using Breakout.Balls;
 global using Breakout.Blocks;
+global using Breakout.GameLogic;
 global using Breakout.Level;
 global using Breakout.Level.LevelCreator;
 global using Breakout.Level.LevelLoader;

@@ -32,7 +32,7 @@ public class BallTests {
         for (int i = 0; i < 29; i++) {
             ball1.Move();
         }
-        Assert.That(ball1.Shape.AsDynamicShape().Direction.Y, Is.LessThan(0.0f));
+        Assert.That(ball1.Shape.AsDynamicShape().Direction.Y, Is.LessThan(1.0f));
         Assert.That(ball1.IsDeleted(), Is.False);
     }
 

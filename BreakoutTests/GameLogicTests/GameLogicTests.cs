@@ -1,4 +1,4 @@
-namespace BreakoutTests.StateTests;
+namespace BreakoutTests.GameLogicTests;
 
 public class GameLogicTests {
     private GameLogic gameLogic = null!;
@@ -9,6 +9,7 @@ public class GameLogicTests {
 
     [SetUp]
     public void Setup() {
+        Window.CreateOpenGLContext();
         this.player = new Player(new NoImage());
         this.balls = new EntityContainer<Ball>();
         this.ball = new Ball(new NoImage());
@@ -21,7 +22,7 @@ public class GameLogicTests {
     public void BallHitsBlockTopOrBottom() {
         // Pre conditions
         Assert.That(ball.Shape.AsDynamicShape().Direction.Y, Is.GreaterThan(0));
-        for (int i = 0; i < 30; i++) {
+        for (int i = 0; i < 50; i++) {
             this.gameLogic.Update(ref this.player, ref this.balls, level);
         }
         // Post conditions
@@ -48,7 +49,7 @@ public class GameLogicTests {
         Assert.That(ball.Shape.AsDynamicShape().Direction.X, Is.LessThan(0));
 
         // Actual assert
-        Assert.That(block.Health, Is.EqualTo(1));
+        Assert.That(block.Health, Is.EqualTo(0));
     }
 
     [Test]

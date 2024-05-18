@@ -8,7 +8,7 @@ public class StateTransformer {
             "MAIN_MENU" => GameStateType.MainMenu,
             "GAME_LOST" => GameStateType.GameLost,
             "GAME_WON" => GameStateType.GameWon,
-            _ => throw new ArgumentException("Argument is not a valid string"),
+            _ => throw new ArgumentException("Invalid GameStateType")
         };
     }
 
@@ -19,7 +19,7 @@ public class StateTransformer {
             GameStateType.MainMenu => "MAIN_MENU",
             GameStateType.GameLost => "GAME_LOST",
             GameStateType.GameWon => "GAME_WON",
-            _ => throw new ArgumentException("Argument is not a valid GameStateType"),
+            _ => throw new ArgumentException("Invalid GameStateType")
         };
     }
 }

@@ -38,6 +38,6 @@ public class StateTransformerTests {
 
     [Test]
     public void TestTransformFromInvalidState() {
-        Assert.Throws<ArgumentException>(() => StateTransformer.TransformStateToString((GameStateType) 3));
+        Assert.Throws<ArgumentException>(() => StateTransformer.TransformStateToString((GameStateType) (-1)));
     }
 }

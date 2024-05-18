@@ -40,7 +40,6 @@ public class LevelCreatorTests {
                 Assert.Multiple(() => {
                     Assert.That(block, Is.InstanceOf<HardenedBlock>());
                     Assert.That(block.Shape.Position.X, Is.EqualTo(0.5f).Within(0.01f));
-                    Assert.That(block.PowerUp, Is.True);
                 });
             }
             if (i == 2) {

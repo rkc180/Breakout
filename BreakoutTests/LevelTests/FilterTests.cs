@@ -1,4 +1,4 @@
-namespace BreakoutTests.LevelLoadingTests;
+namespace BreakoutTests.LevelTests;
 
 public class FilterTests {
     private IFilter filter = null!;
