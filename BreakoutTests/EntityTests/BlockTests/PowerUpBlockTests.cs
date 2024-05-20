@@ -6,7 +6,7 @@ public class PowerUpBlockTests {
     [SetUp]
     public void Setup() {
         Window.CreateOpenGLContext();
-        this.powerUpBlock = new PowerUpBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'p', PowerUpType.ClockUp, "ball");
+        this.powerUpBlock = new PowerUpBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), PowerUpType.ClockUp, "ball");
     }
 
     [Test]

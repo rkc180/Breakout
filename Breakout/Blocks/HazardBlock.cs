@@ -13,12 +13,12 @@ public class HazardBlock : Block, ISpecialEffect<Hazard> {
         get;
     }
 
-    public HazardBlock(StationaryShape shape, string imagePath, char value, HazardType hazardType, string hazardImagePath) : base(shape, imagePath, value) {
+    public HazardBlock(StationaryShape shape, string imagePath, HazardType hazardType, string hazardImagePath) : base(shape, imagePath) {
         this.HazardType = hazardType;
         this.HazardImagePath = hazardImagePath;
     }
 
-    public HazardBlock(StationaryShape shape, IBaseImage image, char value, HazardType hazardType, string hazardImagePath) : base(shape, image, value) {
+    public HazardBlock(StationaryShape shape, IBaseImage image, HazardType hazardType, string hazardImagePath) : base(shape, image) {
         this.HazardType = hazardType;
         this.HazardImagePath = hazardImagePath;
     }

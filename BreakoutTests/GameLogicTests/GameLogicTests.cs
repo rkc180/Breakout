@@ -36,7 +36,7 @@ public class GameLogicTests {
 
     [Test]
     public void BallHitsBlockOnSide() {
-        Block block = new(new StationaryShape(0.3f, 0.3f, 0.1f, 0.1f), new NoImage(), 'a');
+        Block block = new(new StationaryShape(0.3f, 0.3f, 0.1f, 0.1f), new NoImage());
         this.ball.Shape.AsDynamicShape().Position = new Vec2F(0.2f, 0.3f);
         this.ball.Shape.AsDynamicShape().ChangeDirection(new Vec2F(1.0f, 0.0f));
         level.MapEntities.AddEntity(block);
@@ -100,7 +100,7 @@ public class GameLogicTests {
 
     [Test]
     public void LevelIsDoneWhenNoKillableBlocksLeftInMap() {
-        this.level.MapEntities.AddEntity(new UnbreakableBlock(new StationaryShape(0.1f, 0.1f, 0.1f, 0.1f), new NoImage(), 'a'));
+        this.level.MapEntities.AddEntity(new UnbreakableBlock(new StationaryShape(0.1f, 0.1f, 0.1f, 0.1f), new NoImage()));
         Assert.That(this.level.MapEntities.CountEntities(), Is.EqualTo(2));
 
         foreach (Block block in this.level.MapEntities) {

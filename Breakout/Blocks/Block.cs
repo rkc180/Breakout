@@ -6,9 +6,6 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
 public class Block : Entity {
-    public char Char {
-        get;
-    }
     public int Health {
         get; protected set;
     }
@@ -17,16 +14,14 @@ public class Block : Entity {
         protected set; get;
     }
 
-    public Block(StationaryShape shape, string imagePath, char character) : base(shape, new Image(imagePath)) {
+    public Block(StationaryShape shape, string imagePath) : base(shape, new Image(imagePath)) {
         this.Health = 1;
-        this.Char = character;
         this.imagePath = imagePath;
         this.Value = 1;
     }
 
-    public Block(StationaryShape shape, IBaseImage image, char character) : base(shape, image) {
+    public Block(StationaryShape shape, IBaseImage image) : base(shape, image) {
         this.Health = 1;
-        this.Char = character;
         this.imagePath = "";
         this.Value = 1;
     }

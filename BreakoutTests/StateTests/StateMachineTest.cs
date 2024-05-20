@@ -10,6 +10,8 @@ public class StateMachineTest {
         stateMachine.AddState(GameStateType.MainMenu, MainMenu.GetInstance());
         stateMachine.AddState(GameStateType.GameRunning, GameRunning.GetInstance());
         stateMachine.AddState(GameStateType.GamePaused, GamePaused.GetInstance());
+        stateMachine.AddState(GameStateType.GameLost, GameLost.GetInstance());
+        stateMachine.AddState(GameStateType.GameWon, GameWon.GetInstance());
     }
 
     private static void SwitchState(StateMachine stateMachine, string state) {
@@ -33,6 +35,22 @@ public class StateMachineTest {
     public void TestSwitchToGameRunning() {
         SwitchState(stateMachine, "GAME_RUNNING");
         Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+    }
+
+    [Test]
+    public void TestSwitchToGameWon() {
+        SwitchState(stateMachine, "GAME_RUNNING");
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+        SwitchState(stateMachine, "GAME_WON");
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameWon>());
+    }
+
+    [Test]
+    public void TestSwitchToGameLost() {
+        SwitchState(stateMachine, "GAME_RUNNING");
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameRunning>());
+        SwitchState(stateMachine, "GAME_LOST");
+        Assert.That(stateMachine.ActiveState, Is.InstanceOf<GameLost>());
     }
 
     [Test]

@@ -13,7 +13,7 @@ public class LevelCreatorTests {
         string imagePath = "../../../Breakout/Assets/Images/";
         this.levelCreator = new LevelCreator();
         this.mapData = new List<string> { "-uhn" };
-        this.metaData = new Dictionary<string, string> { { "Hardened", "h" }, { "Unbreakable", "u" }, { "PowerUp", "h" } };
+        this.metaData = new Dictionary<string, string> { { "Hardened", "h" }, { "Unbreakable", "u" }, { "PowerUp", "n" } };
         this.legendData = new Dictionary<string, string> { { "u", imagePath + "green-block.png" }, { "h", imagePath + "green-block.png" }, { "n", imagePath + "green-block.png" } };
         this.validLevelData = new LevelData(mapData, metaData, legendData);
     }

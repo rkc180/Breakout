@@ -6,7 +6,7 @@ public class HazardBlockTests {
     [SetUp]
     public void Setup() {
         Window.CreateOpenGLContext();
-        this.hazardBlock = new HazardBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), 'p', HazardType.ClockDown, "ball");
+        this.hazardBlock = new HazardBlock(new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(0.0f, 0.0f)), new NoImage(), HazardType.ClockDown, "ball");
     }
 
     [Test]

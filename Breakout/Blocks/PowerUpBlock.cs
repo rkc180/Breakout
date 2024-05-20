@@ -13,12 +13,12 @@ public class PowerUpBlock : Block, ISpecialEffect<PowerUp> {
         get;
     }
 
-    public PowerUpBlock(StationaryShape shape, string imagePath, char value, PowerUpType powerUpType, string powerUpImagePath) : base(shape, imagePath, value) {
+    public PowerUpBlock(StationaryShape shape, string imagePath, PowerUpType powerUpType, string powerUpImagePath) : base(shape, imagePath) {
         this.PowerUpType = powerUpType;
         this.PowerUpImagePath = powerUpImagePath;
     }
 
-    public PowerUpBlock(StationaryShape shape, IBaseImage image, char value, PowerUpType powerUpType, string powerUpImagePath) : base(shape, image, value) {
+    public PowerUpBlock(StationaryShape shape, IBaseImage image, PowerUpType powerUpType, string powerUpImagePath) : base(shape, image) {
         this.PowerUpType = powerUpType;
         this.PowerUpImagePath = powerUpImagePath;
     }

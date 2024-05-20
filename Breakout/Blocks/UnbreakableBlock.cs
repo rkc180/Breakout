@@ -5,8 +5,8 @@ using DIKUArcade.Graphics;
 
 public class UnbreakableBlock : Block {
 
-    public UnbreakableBlock(StationaryShape shape, string imagePath, char value) : base(shape, imagePath, value) { }
-    public UnbreakableBlock(StationaryShape shape, IBaseImage image, char value) : base(shape, image, value) { }
+    public UnbreakableBlock(StationaryShape shape, string imagePath) : base(shape, imagePath) { }
+    public UnbreakableBlock(StationaryShape shape, IBaseImage image) : base(shape, image) { }
 
     public override void IsHit() {
     }
