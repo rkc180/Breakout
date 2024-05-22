@@ -36,8 +36,6 @@ public class LevelCreator : ILevelCreator<LevelData> {
                 map.AddEntity(blockFactory.CreateBlock(pos, extent, image, value, data.MetaData));
             }
         }
-        Console.WriteLine("Blocks in map: " + map.CountEntities());
-        Console.WriteLine("Level created");
         return map;
     }
 }

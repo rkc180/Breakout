@@ -10,4 +10,15 @@ public class PowerUp : Entity {
     public PowerUp(Vec2F position, PowerUpType powerUpType, string powerUpImage) : base(new DynamicShape(position, new Vec2F(0.05f, 0.05f), new Vec2F(0.0f, -0.01f)), new Image("Assets/Images/" + powerUpImage + ".png")) {
         this.powerUpType = powerUpType;
     }
+
+    public PowerUp(Vec2F position, PowerUpType powerUpType) : base(new DynamicShape(position, new Vec2F(0.05f, 0.05f), new Vec2F(0.0f, -0.01f)), new NoImage()) {
+        this.powerUpType = powerUpType;
+    }
+
+    public void Move() {
+        this.Shape.Move();
+        if (this.Shape.Position.Y < 0.0f) {
+            this.DeleteEntity();
+        }
+    }
 }

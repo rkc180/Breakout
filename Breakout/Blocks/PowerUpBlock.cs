@@ -5,7 +5,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
-public class PowerUpBlock : Block, ISpecialEffect<PowerUp> {
+public class PowerUpBlock : Block, ISpecialBlock<PowerUp> {
     public PowerUpType PowerUpType {
         get;
     }

@@ -5,7 +5,7 @@ public class GameLogicTests {
     private Player player = null!;
     private Ball ball = null!;
     private EntityContainer<Ball> balls = null!;
-    private ILevel level = null!;
+    private Level level = null!;
 
     [SetUp]
     public void Setup() {
@@ -149,5 +149,17 @@ public class GameLogicTests {
         this.balls.ClearContainer();
         this.gameLogic.Update(ref player, ref balls, level);
         Assert.That(this.balls.CountEntities(), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void TestTimeIsOverSwitchesToGameOver() {
+        while (level.TimeInLevel >= 10) {
+            level.RemoveTime();
+        }
+        Assert.That(level.IsTimeOver(), Is.True);
+
+        this.gameLogic.Update(ref player, ref balls, level);
+
+        Assert.That(this.gameLogic.IsGameOver, Is.True);
     }
 }

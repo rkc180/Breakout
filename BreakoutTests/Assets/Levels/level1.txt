@@ -19,6 +19,7 @@ Map/
 
 Meta:
 Name: LEVEL 1
+Time: 100
 Meta/
 
 Legend:

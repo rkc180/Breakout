@@ -39,9 +39,6 @@ public class GamePaused : State {
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 
-    public override void UpdateState() {
-    }
-
     public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
@@ -56,9 +53,6 @@ public class GamePaused : State {
         switch (action) {
             case KeyboardAction.KeyPress:
                 this.KeyPress(key);
-                break;
-            case KeyboardAction.KeyRelease:
-                KeyRelease(key);
                 break;
         }
     }
@@ -83,9 +77,6 @@ public class GamePaused : State {
                 ActivateButton(activeMenuButton);
                 break;
         }
-    }
-
-    private static void KeyRelease(KeyboardKey keyboardKey) {
     }
 
     private static void ActivateButton(int activeButton) {

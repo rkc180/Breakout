@@ -2,6 +2,6 @@ namespace Breakout.SpecialEffects;
 
 using DIKUArcade.Entities;
 
-public interface ISpecialEffect<TType> where TType : Entity {
+public interface ISpecialBlock<TType> where TType : Entity {
     TType SpawnSpecialEffect();
 }

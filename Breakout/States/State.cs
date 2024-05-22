@@ -13,5 +13,6 @@ public abstract class State : IGameState {
         return stateToSwtichTo;
     }
 
-    public abstract void UpdateState();
+    public virtual void UpdateState() {
+    }
 }

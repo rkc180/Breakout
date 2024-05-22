@@ -50,15 +50,19 @@ public class CollisionHandler {
     public void SpecialEffectCollision(EntityContainer<Entity> specialEffects, Player player, ILevel level, EntityContainer<Ball> balls) {
         specialEffects.Iterate(specialEffect => {
             DynamicShape specialEffectShape = specialEffect.Shape.AsDynamicShape();
-            specialEffectShape.Move();
+            if (specialEffect is PowerUp powerUp) {
+                powerUp.Move();
+            } else if (specialEffect is Hazard hazard) {
+                hazard.Move();
+            }
 
             if (CollisionDetection.Aabb(specialEffectShape, player.Shape).Collision) {
-                if (specialEffect is Hazard hazard) {
-                    effectHandler.HandleHazards(hazard, player, level);
+                if (specialEffect is Hazard hazard1) {
+                    effectHandler.HandleHazards(hazard1, player, level);
                 }
 
-                if (specialEffect is PowerUp powerUp) {
-                    effectHandler.HandlePowerUps(powerUp, player, balls, level);
+                if (specialEffect is PowerUp powerUp1) {
+                    effectHandler.HandlePowerUps(powerUp1, player, balls, level);
                 }
                 specialEffect.DeleteEntity();
             }

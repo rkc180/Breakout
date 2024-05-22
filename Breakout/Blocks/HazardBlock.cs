@@ -5,7 +5,7 @@ using DIKUArcade.Entities;
 using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
-public class HazardBlock : Block, ISpecialEffect<Hazard> {
+public class HazardBlock : Block, ISpecialBlock<Hazard> {
     public HazardType HazardType {
         get;
     }

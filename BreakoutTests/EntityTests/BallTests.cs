@@ -2,12 +2,10 @@ namespace Breakout.EntityTests;
 
 public class BallTests {
     private Ball ball1 = null!;
-    private Ball ball2 = null!;
 
     [SetUp]
     public void Setup() {
         this.ball1 = new Ball(new NoImage());
-        this.ball2 = new Ball(new NoImage());
     }
 
     [Test]

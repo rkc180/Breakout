@@ -37,18 +37,11 @@ public class EffectHandlerTests {
     public void HandleSlowness() {
         Hazard hazard = new(new Vec2F(0.0f, 0.0f), HazardType.Slowness, "ball");
 
-        float speedBefore = HandleSpeedHelper(player);
+        float speedBefore = Helper.HandleSpeedHelper(player.Shape.AsDynamicShape());
         this.effectHandler.HandleHazards(hazard, player, level);
         EventBus.GetBus().ProcessEventsSequentially();
-        float speedAfter = HandleSpeedHelper(player);
+        float speedAfter = Helper.HandleSpeedHelper(player.Shape.AsDynamicShape());
         Assert.That(speedAfter, Is.EqualTo(speedBefore / 2.0f));
-    }
-
-    public float HandleSpeedHelper(Player player) {
-        float positionBefore = player.Shape.Position.X;
-        player.Move();
-        float speed = player.Shape.Position.X - positionBefore;
-        return speed;
     }
 
     [Test]
@@ -88,10 +81,10 @@ public class EffectHandlerTests {
     [Test]
     public void HandleSpeedPickUp() {
         PowerUp powerup = new(new Vec2F(0.0f, 0.0f), PowerUpType.SpeedPickUp, "ball");
-        float speedBefore = HandleSpeedHelper(player);
+        float speedBefore = Helper.HandleSpeedHelper(player.Shape.AsDynamicShape());
         this.effectHandler.HandlePowerUps(powerup, player, balls, level);
         EventBus.GetBus().ProcessEventsSequentially();
-        float speedAfter = HandleSpeedHelper(player);
+        float speedAfter = Helper.HandleSpeedHelper(player.Shape.AsDynamicShape());
         Assert.That(speedAfter, Is.EqualTo(speedBefore * 2.0f));
     }
 
