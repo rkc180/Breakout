@@ -1,13 +1,15 @@
 namespace Breakout.States;
 using System.IO;
 using Breakout.Balls;
-using Breakout.LevelLoading;
+using Breakout.GameLogic;
+using Breakout.Level;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
+using DIKUArcade.Timers;
 
 public class GameRunning : State {
     private static GameRunning instance = null!;
@@ -40,7 +42,8 @@ public class GameRunning : State {
         );
         this.player = new Player(new Image(Path.Combine("Assets", "Images", "player.png")));
         this.balls = new EntityContainer<Ball>();
-        this.balls.AddEntity(new Ball(new Image("Assets/Images/ball.png")));
+        Ball ball = new(new Image("Assets/Images/ball.png"));
+        this.balls.AddEntity(ball);
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
         this.level = new Level();
         this.gameLogic = new GameLogic();
@@ -92,6 +95,14 @@ public class GameRunning : State {
         }
     }
 
+    public override State SwitchState(State stateToSwtichTo) {
+        if (stateToSwtichTo is GamePaused) {
+            StaticTimer.PauseTimer();
+        }
+        stateToSwtichTo.ResetState();
+        return stateToSwtichTo;
+    }
+
     private void KeyRelease(KeyboardKey key) {
         switch (key) {
             case KeyboardKey.Left:
@@ -108,4 +119,6 @@ public class GameRunning : State {
                 break;
         }
     }
+
+
 }

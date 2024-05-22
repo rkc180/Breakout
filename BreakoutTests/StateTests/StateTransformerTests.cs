@@ -17,6 +17,16 @@ public class StateTransformerTests {
     }
 
     [Test]
+    public void TestTransformToGameLost() {
+        Assert.That(StateTransformer.TransformStringToState("GAME_LOST"), Is.EqualTo(GameStateType.GameLost));
+    }
+
+    [Test]
+    public void TestTransformToGameWon() {
+        Assert.That(StateTransformer.TransformStringToState("GAME_WON"), Is.EqualTo(GameStateType.GameWon));
+    }
+
+    [Test]
     public void TestTransformToInvalidState() {
         Assert.Throws<ArgumentException>(() => StateTransformer.TransformStringToState("INVALID_STATE"));
     }
@@ -37,7 +47,17 @@ public class StateTransformerTests {
     }
 
     [Test]
+    public void TestTransformFromGameWon() {
+        Assert.That(StateTransformer.TransformStateToString(GameStateType.GameWon), Is.EqualTo("GAME_WON"));
+    }
+
+    [Test]
+    public void TestTransformFromGameLost() {
+        Assert.That(StateTransformer.TransformStateToString(GameStateType.GameLost), Is.EqualTo("GAME_LOST"));
+    }
+
+    [Test]
     public void TestTransformFromInvalidState() {
-        Assert.Throws<ArgumentException>(() => StateTransformer.TransformStateToString((GameStateType) 3));
+        Assert.Throws<ArgumentException>(() => StateTransformer.TransformStateToString((GameStateType) (-1)));
     }
 }

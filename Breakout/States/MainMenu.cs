@@ -34,9 +34,6 @@ public class MainMenu : State {
         activeMenuButton = 0;
     }
 
-    public override void UpdateState() {
-    }
-
     public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
@@ -50,9 +47,6 @@ public class MainMenu : State {
         switch (action) {
             case KeyboardAction.KeyPress:
                 KeyPress(key);
-                break;
-            case KeyboardAction.KeyRelease:
-                KeyRelease(key);
                 break;
         }
     }
@@ -77,9 +71,6 @@ public class MainMenu : State {
                 ActivateButton(activeMenuButton);
                 break;
         }
-    }
-
-    public static void KeyRelease(KeyboardKey key) {
     }
 
     public static void ActivateButton(int activeButton) {

@@ -9,3 +9,4 @@
 format-report.json
 TestResults/
 tools/
+GenerateCoverage.sh

@@ -7,14 +7,14 @@ public class HardenedBlock : Block {
     private readonly int maxHealth;
     private readonly IBaseImage damagedImage;
 
-    public HardenedBlock(StationaryShape shape, string imagePath, char value) : base(shape, imagePath, value) {
+    public HardenedBlock(StationaryShape shape, string imagePath) : base(shape, imagePath) {
         this.Health *= 2;
         base.Value *= 2;
         this.maxHealth = this.Health;
         this.damagedImage = new Image(imagePath.Replace(".png", "") + "-damaged.png");
     }
 
-    public HardenedBlock(StationaryShape shape, IBaseImage image, char value) : base(shape, image, value) {
+    public HardenedBlock(StationaryShape shape, IBaseImage image) : base(shape, image) {
         this.Health *= 2;
         this.maxHealth = this.Health;
         this.damagedImage = new NoImage();

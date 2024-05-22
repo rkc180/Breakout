@@ -221,31 +221,41 @@ var assemblies = [
   {
     "name": "Breakout",
     "classes": [
-      { "name": "Breakout.Balls.Ball", "rp": "Breakout_Ball.html", "cl": 32, "ucl": 0, "cal": 32, "tl": 47, "cb": 9, "tb": 10, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.Blocks.Block", "rp": "Breakout_Block.html", "cl": 27, "ucl": 0, "cal": 27, "tl": 48, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.Blocks.BlockFactory", "rp": "Breakout_BlockFactory.html", "cl": 8, "ucl": 0, "cal": 8, "tl": 16, "cb": 8, "tb": 8, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Balls.Ball", "rp": "Breakout_Ball.html", "cl": 38, "ucl": 0, "cal": 38, "tl": 55, "cb": 9, "tb": 10, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Blocks.Block", "rp": "Breakout_Block.html", "cl": 18, "ucl": 0, "cal": 18, "tl": 35, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Blocks.BlockFactory", "rp": "Breakout_BlockFactory.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 27, "cb": 14, "tb": 14, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "Breakout.Blocks.HardenedBlock", "rp": "Breakout_HardenedBlock.html", "cl": 20, "ucl": 0, "cal": 20, "tl": 32, "cb": 4, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Blocks.HazardBlock", "rp": "Breakout_HazardBlock.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 37, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Blocks.PowerUpBlock", "rp": "Breakout_PowerUpBlock.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 37, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "Breakout.Blocks.UnbreakableBlock", "rp": "Breakout_UnbreakableBlock.html", "cl": 4, "ucl": 0, "cal": 4, "tl": 13, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "Breakout.EventBus", "rp": "Breakout_EventBus.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 11, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.Game", "rp": "Breakout_Game.html", "cl": 0, "ucl": 26, "cal": 26, "tl": 47, "cb": 0, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.GameLogic", "rp": "Breakout_GameLogic.html", "cl": 63, "ucl": 0, "cal": 63, "tl": 85, "cb": 17, "tb": 18, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.Level", "rp": "Breakout_Level.html", "cl": 43, "ucl": 5, "cal": 48, "tl": 74, "cb": 13, "tb": 20, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelCreator.LevelCreator", "rp": "Breakout_LevelCreator.html", "cl": 30, "ucl": 0, "cal": 30, "tl": 48, "cb": 18, "tb": 18, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelData", "rp": "Breakout_LevelData.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 25, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelLoader.LevelLoader", "rp": "Breakout_LevelLoader.html", "cl": 14, "ucl": 0, "cal": 14, "tl": 30, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelParser.Filter", "rp": "Breakout_Filter.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 27, "cb": 10, "tb": 10, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelParser.LevelParser", "rp": "Breakout_LevelParser.html", "cl": 15, "ucl": 0, "cal": 15, "tl": 27, "cb": 4, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelParser.Mapper", "rp": "Breakout_Mapper.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 17, "cb": 6, "tb": 6, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelParser.Validator", "rp": "Breakout_Validator.html", "cl": 74, "ucl": 0, "cal": 74, "tl": 102, "cb": 53, "tb": 54, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.LevelLoading.LevelReader.LevelReader", "rp": "Breakout_LevelReader.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 20, "cb": 4, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.Player", "rp": "Breakout_Player.html", "cl": 48, "ucl": 17, "cal": 65, "tl": 96, "cb": 16, "tb": 20, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Game", "rp": "Breakout_Game.html", "cl": 0, "ucl": 28, "cal": 28, "tl": 50, "cb": 0, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.GameLogic.CollisionHandler", "rp": "Breakout_CollisionHandler.html", "cl": 56, "ucl": 0, "cal": 56, "tl": 71, "cb": 26, "tb": 26, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.GameLogic.EffectHandler", "rp": "Breakout_EffectHandler.html", "cl": 50, "ucl": 0, "cal": 50, "tl": 76, "cb": 12, "tb": 12, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.GameLogic.GameLogic", "rp": "Breakout_GameLogic.html", "cl": 40, "ucl": 0, "cal": 40, "tl": 57, "cb": 10, "tb": 10, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.Level", "rp": "Breakout_Level.html", "cl": 51, "ucl": 8, "cal": 59, "tl": 89, "cb": 13, "tb": 24, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelCreator.LevelCreator", "rp": "Breakout_LevelCreator.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 41, "cb": 12, "tb": 12, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelData", "rp": "Breakout_LevelData.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 25, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelLoader.LevelLoader", "rp": "Breakout_LevelLoader.html", "cl": 14, "ucl": 0, "cal": 14, "tl": 30, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelParser.Filter", "rp": "Breakout_Filter.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 27, "cb": 10, "tb": 10, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelParser.LevelParser", "rp": "Breakout_LevelParser.html", "cl": 15, "ucl": 0, "cal": 15, "tl": 27, "cb": 4, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelParser.Mapper", "rp": "Breakout_Mapper.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 17, "cb": 6, "tb": 6, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelParser.Validator", "rp": "Breakout_Validator.html", "cl": 74, "ucl": 0, "cal": 74, "tl": 102, "cb": 53, "tb": 54, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Level.LevelReader.LevelReader", "rp": "Breakout_LevelReader.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 20, "cb": 4, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.Player", "rp": "Breakout_Player.html", "cl": 73, "ucl": 17, "cal": 90, "tl": 129, "cb": 52, "tb": 56, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "Breakout.Program", "rp": "Breakout_Program.html", "cl": 0, "ucl": 5, "cal": 5, "tl": 11, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.States.GamePaused", "rp": "Breakout_GamePaused.html", "cl": 29, "ucl": 52, "cal": 81, "tl": 115, "cb": 4, "tb": 24, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.States.GameRunning", "rp": "Breakout_GameRunning.html", "cl": 32, "ucl": 48, "cal": 80, "tl": 111, "cb": 2, "tb": 16, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.States.MainMenu", "rp": "Breakout_MainMenu.html", "cl": 20, "ucl": 50, "cal": 70, "tl": 102, "cb": 2, "tb": 22, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.States.State", "rp": "Breakout_State.html", "cl": 4, "ucl": 0, "cal": 4, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.SpecialEffects.Hazard", "rp": "Breakout_Hazard.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 24, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.SpecialEffects.HazardFactory", "rp": "Breakout_HazardFactory.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 25, "cb": 6, "tb": 6, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.SpecialEffects.PowerUp", "rp": "Breakout_PowerUp.html", "cl": 12, "ucl": 0, "cal": 12, "tl": 24, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.SpecialEffects.PowerUpFactory", "rp": "Breakout_PowerUpFactory.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 29, "cb": 8, "tb": 8, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.GameLost", "rp": "Breakout_GameLost.html", "cl": 23, "ucl": 45, "cal": 68, "tl": 97, "cb": 2, "tb": 20, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.GamePaused", "rp": "Breakout_GamePaused.html", "cl": 30, "ucl": 46, "cal": 76, "tl": 108, "cb": 4, "tb": 22, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.GameRunning", "rp": "Breakout_GameRunning.html", "cl": 40, "ucl": 48, "cal": 88, "tl": 124, "cb": 4, "tb": 18, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.GameWon", "rp": "Breakout_GameWon.html", "cl": 23, "ucl": 45, "cal": 68, "tl": 97, "cb": 2, "tb": 20, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.MainMenu", "rp": "Breakout_MainMenu.html", "cl": 20, "ucl": 44, "cal": 64, "tl": 93, "cb": 2, "tb": 20, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.State", "rp": "Breakout_State.html", "cl": 4, "ucl": 2, "cal": 6, "tl": 18, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "Breakout.States.StateMachine", "rp": "Breakout_StateMachine.html", "cl": 17, "ucl": 0, "cal": 17, "tl": 33, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "Breakout.States.StateTransformer", "rp": "Breakout_StateTransformer.html", "cl": 16, "ucl": 0, "cal": 16, "tl": 21, "cb": 10, "tb": 10, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "Breakout.States.StateTransformer", "rp": "Breakout_StateTransformer.html", "cl": 20, "ucl": 0, "cal": 20, "tl": 25, "cb": 16, "tb": 16, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "DIKUArcade",
@@ -257,11 +267,11 @@ var assemblies = [
       { "name": "DIKUArcade.Entities.EntityContainer<T>", "rp": "DIKUArcade_EntityContainer_1.html", "cl": 43, "ucl": 8, "cal": 51, "tl": 113, "cb": 6, "tb": 8, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Entities.Shape", "rp": "DIKUArcade_Shape.html", "cl": 5, "ucl": 56, "cal": 61, "tl": 114, "cb": 1, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Entities.StationaryShape", "rp": "DIKUArcade_StationaryShape.html", "cl": 8, "ucl": 3, "cal": 11, "tl": 23, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "DIKUArcade.Events.GameEventBus", "rp": "DIKUArcade_GameEventBus.html", "cl": 15, "ucl": 159, "cal": 174, "tl": 285, "cb": 3, "tb": 60, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "DIKUArcade.Events.GameEventQueue<T>", "rp": "DIKUArcade_GameEventQueue_1.html", "cl": 0, "ucl": 30, "cal": 30, "tl": 97, "cb": 0, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "DIKUArcade.Events.GameEventBus", "rp": "DIKUArcade_GameEventBus.html", "cl": 72, "ucl": 102, "cal": 174, "tl": 285, "cb": 27, "tb": 60, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "DIKUArcade.Events.GameEventQueue<T>", "rp": "DIKUArcade_GameEventQueue_1.html", "cl": 11, "ucl": 19, "cal": 30, "tl": 97, "cb": 0, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Events.Generic.GameEventBus<T>", "rp": "DIKUArcade_GameEventBus_1.html", "cl": 0, "ucl": 174, "cal": 174, "tl": 287, "cb": 0, "tb": 60, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Events.Generic.TimedGameEvent<T>", "rp": "DIKUArcade_TimedGameEvent_1.html", "cl": 0, "ucl": 13, "cal": 13, "tl": 46, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "DIKUArcade.Events.TimedGameEvent", "rp": "DIKUArcade_TimedGameEvent.html", "cl": 0, "ucl": 13, "cal": 13, "tl": 43, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "DIKUArcade.Events.TimedGameEvent", "rp": "DIKUArcade_TimedGameEvent.html", "cl": 9, "ucl": 4, "cal": 13, "tl": 43, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Graphics.Animation", "rp": "DIKUArcade_Animation.html", "cl": 0, "ucl": 15, "cal": 15, "tl": 44, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Graphics.AnimationContainer", "rp": "DIKUArcade_AnimationContainer.html", "cl": 0, "ucl": 40, "cal": 40, "tl": 72, "cb": 0, "tb": 14, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Graphics.Camera", "rp": "DIKUArcade_Camera.html", "cl": 0, "ucl": 12, "cal": 12, "tl": 26, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
@@ -289,8 +299,8 @@ var assemblies = [
       { "name": "DIKUArcade.Physics.CollisionData", "rp": "DIKUArcade_CollisionData.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 23, "cb": 0, "tb": 0, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Physics.CollisionDetection", "rp": "DIKUArcade_CollisionDetection.html", "cl": 84, "ucl": 27, "cal": 111, "tl": 184, "cb": 36, "tb": 48, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Timers.GameTimer", "rp": "DIKUArcade_GameTimer.html", "cl": 0, "ucl": 57, "cal": 57, "tl": 100, "cb": 0, "tb": 12, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "DIKUArcade.Timers.StaticTimer", "rp": "DIKUArcade_StaticTimer.html", "cl": 11, "ucl": 18, "cal": 29, "tl": 59, "cb": 0, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
-      { "name": "DIKUArcade.Timers.TimePeriod", "rp": "DIKUArcade_TimePeriod.html", "cl": 0, "ucl": 16, "cal": 16, "tl": 30, "cb": 0, "tb": 6, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "DIKUArcade.Timers.StaticTimer", "rp": "DIKUArcade_StaticTimer.html", "cl": 26, "ucl": 3, "cal": 29, "tl": 59, "cb": 4, "tb": 4, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
+      { "name": "DIKUArcade.Timers.TimePeriod", "rp": "DIKUArcade_TimePeriod.html", "cl": 8, "ucl": 8, "cal": 16, "tl": 30, "cb": 1, "tb": 6, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Utilities.FileIO", "rp": "DIKUArcade_FileIO.html", "cl": 9, "ucl": 0, "cal": 9, "tl": 23, "cb": 2, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
       { "name": "DIKUArcade.Utilities.RandomGenerator", "rp": "DIKUArcade_RandomGenerator.html", "cl": 0, "ucl": 6, "cal": 6, "tl": 13, "cb": 0, "tb": 2, "cm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "hc": [], "metrics": { } },
     ]},
@@ -317,12 +327,6 @@ var riskHotspots = [
     "metrics": [
       { "value": 420, "exceeded": true },
       { "value": 20, "exceeded": false },
-    ]},
-  {
-    "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "ProcessEventsSequentially(System.Collections.Generic.IEnumerable`1<DIKUArcade.Events.GameEventType>)", "methodShortName": "ProcessEventsSequentially(...)", "fileIndex": 0, "line": 228,
-    "metrics": [
-      { "value": 272, "exceeded": true },
-      { "value": 16, "exceeded": false },
     ]},
   {
     "assembly": "DIKUArcade", "class": "DIKUArcade.Events.Generic.GameEventBus<T>", "reportPath": "DIKUArcade_GameEventBus_1.html", "methodName": "ProcessEventsSequentially(System.Collections.Generic.IEnumerable`1<EventT>)", "methodShortName": "ProcessEventsSequentially(...)", "fileIndex": 0, "line": 230,
@@ -379,13 +383,25 @@ var riskHotspots = [
       { "value": 12, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.GamePaused", "reportPath": "Breakout_GamePaused.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 65,
+    "assembly": "Breakout", "class": "Breakout.States.GameLost", "reportPath": "Breakout_GameLost.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 58,
     "metrics": [
       { "value": 110, "exceeded": true },
       { "value": 10, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.MainMenu", "reportPath": "Breakout_MainMenu.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 60,
+    "assembly": "Breakout", "class": "Breakout.States.GamePaused", "reportPath": "Breakout_GamePaused.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 60,
+    "metrics": [
+      { "value": 110, "exceeded": true },
+      { "value": 10, "exceeded": false },
+    ]},
+  {
+    "assembly": "Breakout", "class": "Breakout.States.GameWon", "reportPath": "Breakout_GameWon.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 58,
+    "metrics": [
+      { "value": 110, "exceeded": true },
+      { "value": 10, "exceeded": false },
+    ]},
+  {
+    "assembly": "Breakout", "class": "Breakout.States.MainMenu", "reportPath": "Breakout_MainMenu.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 54,
     "metrics": [
       { "value": 110, "exceeded": true },
       { "value": 10, "exceeded": false },
@@ -433,25 +449,25 @@ var riskHotspots = [
       { "value": 8, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.LevelLoading.Level", "reportPath": "Breakout_Level.html", "methodName": "Render()", "methodShortName": "Render()", "fileIndex": 0, "line": 26,
+    "assembly": "Breakout", "class": "Breakout.Player", "reportPath": "Breakout_Player.html", "methodName": "ProcessEvent(DIKUArcade.Events.GameEvent)", "methodShortName": "ProcessEvent(...)", "fileIndex": 0, "line": 85,
+    "metrics": [
+      { "value": 44, "exceeded": true },
+      { "value": 44, "exceeded": true },
+    ]},
+  {
+    "assembly": "Breakout", "class": "Breakout.Level.Level", "reportPath": "Breakout_Level.html", "methodName": "Render()", "methodShortName": "Render()", "fileIndex": 0, "line": 40,
     "metrics": [
       { "value": 42, "exceeded": true },
       { "value": 6, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.GameRunning", "reportPath": "Breakout_GameRunning.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 71,
+    "assembly": "Breakout", "class": "Breakout.States.GameRunning", "reportPath": "Breakout_GameRunning.html", "methodName": "KeyPress(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyPress(...)", "fileIndex": 0, "line": 74,
     "metrics": [
       { "value": 42, "exceeded": true },
       { "value": 6, "exceeded": false },
     ]},
   {
     "assembly": "DIKUArcade", "class": "DIKUArcade.Entities.EntityContainer", "reportPath": "DIKUArcade_EntityContainer.html", "methodName": "Iterate(DIKUArcade.Entities.EntityContainer/IteratorMethod)", "methodShortName": "Iterate(...)", "fileIndex": 0, "line": 37,
-    "metrics": [
-      { "value": 42, "exceeded": true },
-      { "value": 6, "exceeded": false },
-    ]},
-  {
-    "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "InitializeEventBus(System.Collections.Generic.ICollection`1<DIKUArcade.Events.GameEventType>)", "methodShortName": "InitializeEventBus(...)", "fileIndex": 0, "line": 53,
     "metrics": [
       { "value": 42, "exceeded": true },
       { "value": 6, "exceeded": false },
@@ -493,67 +509,61 @@ var riskHotspots = [
       { "value": 6, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.LevelLoading.LevelParser.Validator", "reportPath": "Breakout_Validator.html", "methodName": "ValidateLevelData(Breakout.LevelLoading.LevelData)", "methodShortName": "ValidateLevelData(...)", "fileIndex": 0, "line": 70,
+    "assembly": "Breakout", "class": "Breakout.Level.LevelParser.Validator", "reportPath": "Breakout_Validator.html", "methodName": "ValidateLevelData(Breakout.Level.LevelData)", "methodShortName": "ValidateLevelData(...)", "fileIndex": 0, "line": 70,
     "metrics": [
       { "value": 24, "exceeded": true },
       { "value": 24, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.Game", "reportPath": "Breakout_Game.html", "methodName": "ProcessEvent(DIKUArcade.Events.GameEvent)", "methodShortName": "ProcessEvent(...)", "fileIndex": 0, "line": 36,
+    "assembly": "Breakout", "class": "Breakout.Game", "reportPath": "Breakout_Game.html", "methodName": "ProcessEvent(DIKUArcade.Events.GameEvent)", "methodShortName": "ProcessEvent(...)", "fileIndex": 0, "line": 39,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.Player", "reportPath": "Breakout_Player.html", "methodName": "Render()", "methodShortName": "Render()", "fileIndex": 0, "line": 31,
+    "assembly": "Breakout", "class": "Breakout.Player", "reportPath": "Breakout_Player.html", "methodName": "Render()", "methodShortName": "Render()", "fileIndex": 0, "line": 40,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.GamePaused", "reportPath": "Breakout_GamePaused.html", "methodName": "HandleKeyEvent(DIKUArcade.Input.KeyboardAction,DIKUArcade.Input.KeyboardKey)", "methodShortName": "HandleKeyEvent(...)", "fileIndex": 0, "line": 54,
+    "assembly": "Breakout", "class": "Breakout.States.GameLost", "reportPath": "Breakout_GameLost.html", "methodName": "ActivateButton(System.Int32)", "methodShortName": "ActivateButton(...)", "fileIndex": 0, "line": 80,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.GamePaused", "reportPath": "Breakout_GamePaused.html", "methodName": "ActivateButton(System.Int32)", "methodShortName": "ActivateButton(...)", "fileIndex": 0, "line": 90,
+    "assembly": "Breakout", "class": "Breakout.States.GamePaused", "reportPath": "Breakout_GamePaused.html", "methodName": "ActivateButton(System.Int32)", "methodShortName": "ActivateButton(...)", "fileIndex": 0, "line": 82,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.GameRunning", "reportPath": "Breakout_GameRunning.html", "methodName": "HandleKeyEvent(DIKUArcade.Input.KeyboardAction,DIKUArcade.Input.KeyboardKey)", "methodShortName": "HandleKeyEvent(...)", "fileIndex": 0, "line": 60,
+    "assembly": "Breakout", "class": "Breakout.States.GameRunning", "reportPath": "Breakout_GameRunning.html", "methodName": "HandleKeyEvent(DIKUArcade.Input.KeyboardAction,DIKUArcade.Input.KeyboardKey)", "methodShortName": "HandleKeyEvent(...)", "fileIndex": 0, "line": 63,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.GameRunning", "reportPath": "Breakout_GameRunning.html", "methodName": "KeyRelease(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyRelease(...)", "fileIndex": 0, "line": 95,
+    "assembly": "Breakout", "class": "Breakout.States.GameRunning", "reportPath": "Breakout_GameRunning.html", "methodName": "KeyRelease(DIKUArcade.Input.KeyboardKey)", "methodShortName": "KeyRelease(...)", "fileIndex": 0, "line": 106,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.MainMenu", "reportPath": "Breakout_MainMenu.html", "methodName": "HandleKeyEvent(DIKUArcade.Input.KeyboardAction,DIKUArcade.Input.KeyboardKey)", "methodShortName": "HandleKeyEvent(...)", "fileIndex": 0, "line": 49,
+    "assembly": "Breakout", "class": "Breakout.States.GameWon", "reportPath": "Breakout_GameWon.html", "methodName": "ActivateButton(System.Int32)", "methodShortName": "ActivateButton(...)", "fileIndex": 0, "line": 80,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.States.MainMenu", "reportPath": "Breakout_MainMenu.html", "methodName": "ActivateButton(System.Int32)", "methodShortName": "ActivateButton(...)", "fileIndex": 0, "line": 85,
+    "assembly": "Breakout", "class": "Breakout.States.MainMenu", "reportPath": "Breakout_MainMenu.html", "methodName": "ActivateButton(System.Int32)", "methodShortName": "ActivateButton(...)", "fileIndex": 0, "line": 76,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
     ]},
   {
     "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "Unsubscribe(DIKUArcade.Events.GameEventType,DIKUArcade.Events.IGameEventProcessor)", "methodShortName": "Unsubscribe(...)", "fileIndex": 0, "line": 93,
-    "metrics": [
-      { "value": 20, "exceeded": true },
-      { "value": 4, "exceeded": false },
-    ]},
-  {
-    "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "RegisterTimedEvent(DIKUArcade.Events.GameEvent,DIKUArcade.Timers.TimePeriod)", "methodShortName": "RegisterTimedEvent(...)", "fileIndex": 0, "line": 111,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
@@ -566,12 +576,6 @@ var riskHotspots = [
     ]},
   {
     "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "CancelTimedEvent(System.UInt32)", "methodShortName": "CancelTimedEvent(...)", "fileIndex": 0, "line": 138,
-    "metrics": [
-      { "value": 20, "exceeded": true },
-      { "value": 4, "exceeded": false },
-    ]},
-  {
-    "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "ProcessTimedEvents()", "methodShortName": "ProcessTimedEvents()", "fileIndex": 0, "line": 183,
     "metrics": [
       { "value": 20, "exceeded": true },
       { "value": 4, "exceeded": false },
@@ -655,10 +659,10 @@ var riskHotspots = [
       { "value": 4, "exceeded": false },
     ]},
   {
-    "assembly": "Breakout", "class": "Breakout.LevelLoading.LevelCreator.LevelCreator", "reportPath": "Breakout_LevelCreator.html", "methodName": "CreateLevel(Breakout.LevelLoading.LevelData)", "methodShortName": "CreateLevel(...)", "fileIndex": 0, "line": 15,
+    "assembly": "DIKUArcade", "class": "DIKUArcade.Events.GameEventBus", "reportPath": "DIKUArcade_GameEventBus.html", "methodName": "ProcessEventsSequentially(System.Collections.Generic.IEnumerable`1<DIKUArcade.Events.GameEventType>)", "methodShortName": "ProcessEventsSequentially(...)", "fileIndex": 0, "line": 228,
     "metrics": [
-      { "value": 18, "exceeded": true },
-      { "value": 18, "exceeded": false },
+      { "value": 17.54, "exceeded": true },
+      { "value": 16, "exceeded": false },
     ]},
 ];
 

@@ -1,13 +1,19 @@
 namespace Breakout.Balls;
 
 using DIKUArcade.Entities;
+using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
 public class Ball : Entity {
-    private static readonly float ballSpeed = 0.03f;
+    public static float ballSpeed = 0.02f;
 
-    public Ball(IBaseImage image) : base(new DynamicShape(new Vec2F(0.48f, 0.15f), new Vec2F(0.04f, 0.04f), new Vec2F(0.0f, ballSpeed)), image) { }
+    public Ball(IBaseImage image) : base(new DynamicShape(new Vec2F(0.5f, 0.15f), new Vec2F(0.04f, 0.04f), new Vec2F(0.0f, ballSpeed)), image) { }
+
+    public Ball(IBaseImage image, Vec2F pos, Vec2F dir) : base(new DynamicShape(pos, new Vec2F(0.04f, 0.04f)), image) {
+        Vec2F direction = ballSpeed / VecLength(dir) * dir;
+        base.Shape.AsDynamicShape().Direction = direction;
+    }
 
     public void CollideX() {
         DynamicShape shape = this.Shape.AsDynamicShape();
@@ -31,12 +37,14 @@ public class Ball : Entity {
 
     public void Move() {
         DynamicShape shape = this.Shape.AsDynamicShape();
+        if (shape.Position.Y + shape.Extent.Y <= 0.0f) {
+            this.DeleteEntity();
+        }
         if (shape.Position.X <= 0.0f || shape.Position.X + shape.Extent.X >= 1.0f) {
             this.CollideX();
-        } else if (shape.Position.Y + shape.Extent.Y >= 1.0f) {
+        }
+        if (shape.Position.Y + shape.Extent.Y >= 1.0f) {
             this.CollideY();
-        } else if (shape.Position.Y + shape.Extent.Y <= 0.0f) {
-            this.DeleteEntity();
         }
         shape.Move();
     }

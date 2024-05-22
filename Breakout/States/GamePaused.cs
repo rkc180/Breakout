@@ -6,6 +6,7 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
+using DIKUArcade.Timers;
 
 public class GamePaused : State {
     private static GamePaused instance = null!;
@@ -38,9 +39,6 @@ public class GamePaused : State {
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 
-    public override void UpdateState() {
-    }
-
     public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
@@ -55,9 +53,6 @@ public class GamePaused : State {
         switch (action) {
             case KeyboardAction.KeyPress:
                 this.KeyPress(key);
-                break;
-            case KeyboardAction.KeyRelease:
-                KeyRelease(key);
                 break;
         }
     }
@@ -84,9 +79,6 @@ public class GamePaused : State {
         }
     }
 
-    private static void KeyRelease(KeyboardKey keyboardKey) {
-    }
-
     private static void ActivateButton(int activeButton) {
         switch (activeButton) {
             case 0: // Continue Game
@@ -110,6 +102,7 @@ public class GamePaused : State {
         if (stateToSwtichTo is not GameRunning) {
             stateToSwtichTo.ResetState();
         }
+        StaticTimer.ResumeTimer();
         return stateToSwtichTo;
     }
 }

@@ -1,0 +1,37 @@
+namespace Breakout.Blocks;
+
+using Breakout.SpecialEffects;
+using DIKUArcade.Entities;
+using DIKUArcade.Graphics;
+using DIKUArcade.Math;
+
+public class PowerUpBlock : Block, ISpecialBlock<PowerUp> {
+    public PowerUpType PowerUpType {
+        get;
+    }
+    public string PowerUpImagePath {
+        get;
+    }
+
+    public PowerUpBlock(StationaryShape shape, string imagePath, PowerUpType powerUpType, string powerUpImagePath) : base(shape, imagePath) {
+        this.PowerUpType = powerUpType;
+        this.PowerUpImagePath = powerUpImagePath;
+    }
+
+    public PowerUpBlock(StationaryShape shape, IBaseImage image, PowerUpType powerUpType, string powerUpImagePath) : base(shape, image) {
+        this.PowerUpType = powerUpType;
+        this.PowerUpImagePath = powerUpImagePath;
+    }
+
+    public override void IsHit() {
+        this.Health--;
+
+        if (Health <= 0) {
+            base.DeleteEntity();
+        }
+    }
+
+    public PowerUp SpawnSpecialEffect() {
+        return new PowerUp(this.Shape.Position, PowerUpType, PowerUpImagePath);
+    }
+}

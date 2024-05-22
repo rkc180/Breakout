@@ -1,0 +1,20 @@
+namespace Breakout.Level.LevelReader;
+
+using DIKUArcade.Utilities;
+
+public class LevelReader : ILevelReader {
+    public IEnumerable<string> ReadLevel(string fileName) {
+        List<string> data = new();
+        string filePath = Path.Combine(FileIO.GetProjectPath(), "Assets/Levels", fileName);
+        if (!File.Exists(filePath)) {
+            return data;
+        }
+        using (StreamReader reader = new(filePath)) {
+            string? line;
+            while ((line = reader.ReadLine()) != null) {
+                data.Add(line);
+            }
+        }
+        return data;
+    }
+}
