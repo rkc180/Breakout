@@ -1,6 +1,6 @@
 namespace Breakout.SpecialEffects;
 
-public class HazardFactory : ISpecialBlockFactory<HazardType> {
+public class HazardFactory : ISpecialEffectFactory<HazardType> {
     public HazardType CreateSpecialEffect(bool hasTimeInLevel) {
         List<HazardType> hazards = new() {
             HazardType.LoseLife,

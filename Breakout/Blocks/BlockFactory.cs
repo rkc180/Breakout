@@ -5,8 +5,8 @@ using DIKUArcade.Entities;
 using DIKUArcade.Math;
 
 public class BlockFactory : IBlockFactory {
-    private readonly ISpecialBlockFactory<PowerUpType> powerUpFactory = new PowerUpFactory();
-    private readonly ISpecialBlockFactory<HazardType> hazardFactory = new HazardFactory();
+    private readonly ISpecialEffectFactory<PowerUpType> powerUpFactory = new PowerUpFactory();
+    private readonly ISpecialEffectFactory<HazardType> hazardFactory = new HazardFactory();
     public Block CreateBlock(Vec2F pos, Vec2F extent, string imagePath, char value, Dictionary<string, string> metaData) {
         if (metaData.ContainsKey("Hardened") && metaData["Hardened"].Equals(value.ToString())) {
             return new HardenedBlock(new StationaryShape(pos, extent), imagePath);

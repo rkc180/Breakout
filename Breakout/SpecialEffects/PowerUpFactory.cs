@@ -1,6 +1,6 @@
 namespace Breakout.SpecialEffects;
 
-public class PowerUpFactory : ISpecialBlockFactory<PowerUpType> {
+public class PowerUpFactory : ISpecialEffectFactory<PowerUpType> {
     public PowerUpType CreateSpecialEffect(bool hasTimeInLevel) {
         List<PowerUpType> powerUps = new() {
             PowerUpType.Wide,

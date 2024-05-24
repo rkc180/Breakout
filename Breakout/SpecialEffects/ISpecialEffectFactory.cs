@@ -1,6 +1,6 @@
 namespace Breakout.SpecialEffects;
 
-public interface ISpecialBlockFactory<T> {
+public interface ISpecialEffectFactory<T> {
     T CreateSpecialEffect(bool hasTimeInLevel);
     string CreateSpecialEffectImage(T specialEffectType);
 }
