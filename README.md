@@ -1,5 +1,30 @@
 # DIKUGames
 Repo for solving assignments with DIKUArcade for DIKU course Software Development
 
-To start working on the assignments, create a **fork** of this repository
-and follow the instructions in the assignment description.
+## Usage
+Clone the project
+
+```bash
+  git clone https://github.com/rkc180/DIKUGames
+```
+
+Go to the project directory
+
+```bash
+  cd DIKUGames
+```
+
+To run the game
+```bash
+  dotnet run --project Breakout
+```
+
+To run the tests
+```bash
+  dotnet test
+```
+
+To generate Code Coverage Report
+```bash
+  ./GenerateCoverage.sh
+```
