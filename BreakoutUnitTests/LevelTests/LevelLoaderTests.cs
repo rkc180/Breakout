@@ -1,0 +1,18 @@
+namespace BreakoutTests.LevelLoadingTests;
+
+public class LevelLoaderTests {
+    private LevelLoader levelLoader = null!;
+    private string filePath = null!;
+
+    [SetUp]
+    public void Setup() {
+        this.levelLoader = new LevelLoader();
+        this.filePath = "../../../BreakoutUnitTests/LevelTests/completeLvl.txt";
+    }
+
+    [Test]
+    public void TestLoadingFile() {
+        EntityContainer<Entity> entities = this.levelLoader.LoadLevel(filePath);
+        Assert.That(entities.CountEntities(), Is.EqualTo(3));
+    }
+}

@@ -11,7 +11,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Galaga", "Galaga\Galaga.csp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Breakout", "Breakout\Breakout.csproj", "{0745220E-6D3C-4962-B26C-8963975975B3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BreakoutTests", "BreakoutTests\BreakoutTests.csproj", "{8BCD2156-7E99-4CCF-BD43-F91F67D31D27}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BreakoutIntegrationTests", "BreakoutIntegrationTests\BreakoutIntegrationTests.csproj", "{8BCD2156-7E99-4CCF-BD43-F91F67D31D27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BreakoutUnitTests", "BreakoutUnitTests\BreakoutUnitTests.csproj", "{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -74,6 +76,18 @@ Global
 		{8BCD2156-7E99-4CCF-BD43-F91F67D31D27}.Release|x64.Build.0 = Release|Any CPU
 		{8BCD2156-7E99-4CCF-BD43-F91F67D31D27}.Release|x86.ActiveCfg = Release|Any CPU
 		{8BCD2156-7E99-4CCF-BD43-F91F67D31D27}.Release|x86.Build.0 = Release|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Debug|x64.Build.0 = Debug|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Debug|x86.Build.0 = Debug|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Release|x64.ActiveCfg = Release|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Release|x64.Build.0 = Release|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Release|x86.ActiveCfg = Release|Any CPU
+		{054EF6DF-412B-4B10-A19E-175E4C1D3B7A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{19AD68B8-B1AB-408E-A22A-01C436AF9A9E} = {14D28CBA-806A-40A9-90F2-0D9D5A764576}

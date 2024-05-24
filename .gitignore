@@ -6,7 +6,7 @@
 .DS_Store
 
 # Formatting and code coverage reports
-format-report.json
-TestResults/
+**/TestResults/
 tools/
-GenerateCoverage.sh
+Report/
+**/format-report.json
