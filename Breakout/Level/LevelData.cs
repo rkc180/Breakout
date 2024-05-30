@@ -1,13 +1,26 @@
 namespace Breakout.Level;
 
+/// <summary>
+/// A class representing level data.
+/// </summary>
 public class LevelData {
-
+    /// <summary>
+    /// The levels map data.
+    /// </summary>
     public IEnumerable<string> MapData {
         get; private set;
     }
+
+    /// <summary>
+    /// The levels meta data.
+    /// </summary>
     public Dictionary<string, string> MetaData {
         get; private set;
     }
+
+    /// <summary>
+    /// The levels legend data.
+    /// </summary>
     public Dictionary<string, string> LegendData {
         get; private set;
     }

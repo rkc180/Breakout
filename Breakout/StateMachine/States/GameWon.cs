@@ -7,6 +7,9 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
 
+/// <summary>
+/// A class representing the state of the game when the player has won.
+/// </summary>
 public class GameWon : State {
     private static GameWon instance = null!;
     private Entity backGroundImage = null!;
@@ -15,7 +18,10 @@ public class GameWon : State {
     private const int MAXMENUBUTTONS = 2;
     private Text showState = null!;
 
-
+    /// <summary>
+    /// A singleton instance of GameWon.
+    /// </summary>
+    /// <returns>The instance of GameWon</returns>
     public static GameWon GetInstance() {
         if (GameWon.instance == null) {
             GameWon.instance = new GameWon();
@@ -24,6 +30,9 @@ public class GameWon : State {
         return GameWon.instance;
     }
 
+    /// <summary>
+    /// Reset the state.
+    /// </summary>
     public override void ResetState() {
         backGroundImage = new Entity(
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
@@ -38,6 +47,9 @@ public class GameWon : State {
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 
+    /// <summary>
+    /// Render the state.
+    /// </summary>
     public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
@@ -48,6 +60,11 @@ public class GameWon : State {
         menuButtons[activeMenuButton].SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
     }
 
+    /// <summary>
+    /// Handles all key inputs by the player.
+    /// </summary>
+    /// <param name="action">The input action of the player. Either press or release.</param>
+    /// <param name="key">The key input</param>
     public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
@@ -56,6 +73,10 @@ public class GameWon : State {
         }
     }
 
+    /// <summary>
+    /// Handles all key presses by the player.
+    /// </summary>
+    /// <param name="KeyboardKey">The key input.</param>
     private void KeyPress(KeyboardKey keyboardKey) {
         switch (keyboardKey) {
             case KeyboardKey.Down:
@@ -78,6 +99,10 @@ public class GameWon : State {
         }
     }
 
+    /// <summary>
+    /// Press the active button.
+    /// </summary>
+    /// <param name="activeButton">The button to activate</param>
     private static void ActivateButton(int activeButton) {
         switch (activeButton) {
             case 0: // Back to Main Menu

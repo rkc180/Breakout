@@ -17,7 +17,7 @@ public class PowerUpBlockTests {
     [Test]
     public void TestHealthDecrement() {
         Assert.That(this.powerUpBlock.Health, Is.EqualTo(1));
-        powerUpBlock.IsHit();
+        powerUpBlock.Hit();
         Assert.That(this.powerUpBlock.Health, Is.EqualTo(0));
     }
 

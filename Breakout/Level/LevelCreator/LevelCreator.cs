@@ -6,13 +6,24 @@ using DIKUArcade.Entities;
 using DIKUArcade.Math;
 using DIKUArcade.Utilities;
 
-public class LevelCreator : ILevelCreator<LevelData> {
+/// <summary>
+/// A class for creating levels.
+/// </summary>
+public class LevelCreator : ILevelCreator {
+    /// <summary>
+    /// A block factory for creating the specific blocks.
+    /// </summary>
     private readonly IBlockFactory blockFactory;
 
     public LevelCreator() {
         this.blockFactory = new BlockFactory();
     }
 
+    /// <summary>
+    /// Creates a level based on the provided level data.
+    /// </summary>
+    /// <param name="levelData">The data used to create the level.</param>
+    /// <returns>The entity container containing the entities of the created level.</returns>
     public EntityContainer<Entity> CreateLevel(LevelData data) {
         EntityContainer<Entity> map = new();
         if (!data.MapData.Any() || !data.MetaData.Any() || !data.LegendData.Any()) {

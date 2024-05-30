@@ -8,6 +8,9 @@ using DIKUArcade.Input;
 using DIKUArcade.Math;
 using DIKUArcade.State;
 
+/// <summary>
+/// A class representing the state of the game when the player is in the main menu.
+/// </summary>
 public class MainMenu : State {
     private static MainMenu instance = null!;
     private Entity backGroundImage = null!;
@@ -15,6 +18,10 @@ public class MainMenu : State {
     private int activeMenuButton;
     private const int MAXMENUBUTTONS = 2;
 
+    /// <summary>
+    /// A singleton instance of MainMenu.
+    /// </summary>
+    /// <returns>The instance of MainMenu</returns>
     public static MainMenu GetInstance() {
         if (MainMenu.instance == null) {
             MainMenu.instance = new MainMenu();
@@ -23,6 +30,9 @@ public class MainMenu : State {
         return MainMenu.instance;
     }
 
+    /// <summary>
+    /// Reset the state.
+    /// </summary>
     public override void ResetState() {
         backGroundImage = new Entity( // Add background
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
@@ -35,6 +45,9 @@ public class MainMenu : State {
         activeMenuButton = 0;
     }
 
+    /// <summary>
+    /// Render the state.
+    /// </summary>
     public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
@@ -44,6 +57,11 @@ public class MainMenu : State {
         menuButtons[activeMenuButton].SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
     }
 
+    /// <summary>
+    /// Handles all key inputs by the player.
+    /// </summary>
+    /// <param name="action">The input action of the player. Either press or release.</param>
+    /// <param name="key">The key input</param>
     public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
@@ -52,6 +70,10 @@ public class MainMenu : State {
         }
     }
 
+    /// <summary>
+    /// Handles all key presses by the player.
+    /// </summary>
+    /// <param name="KeyboardKey">The key input.</param>
     public void KeyPress(KeyboardKey key) {
         switch (key) {
             case KeyboardKey.Down:
@@ -74,6 +96,10 @@ public class MainMenu : State {
         }
     }
 
+    /// <summary>
+    /// Press the active button.
+    /// </summary>
+    /// <param name="activeButton">The button to activate</param>
     public static void ActivateButton(int activeButton) {
         switch (activeButton) {
             case 0: // New Game

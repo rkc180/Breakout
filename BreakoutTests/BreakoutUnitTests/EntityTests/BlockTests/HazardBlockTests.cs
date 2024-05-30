@@ -17,7 +17,7 @@ public class HazardBlockTests {
     [Test]
     public void TestHealthDecrement() {
         Assert.That(this.hazardBlock.Health, Is.EqualTo(1));
-        hazardBlock.IsHit();
+        hazardBlock.Hit();
         Assert.That(this.hazardBlock.Health, Is.EqualTo(0));
         Assert.That(this.hazardBlock.IsDeleted(), Is.True);
     }

@@ -26,7 +26,7 @@ public class BlockTests {
     [Test]
     public void TestHealthDecrement() {
         Assert.That(this.block.Health, Is.EqualTo(1));
-        block.IsHit();
+        block.Hit();
         Assert.That(this.block.Health, Is.EqualTo(0));
         Assert.That(this.block.IsDeleted(), Is.EqualTo(true));
     }
@@ -34,7 +34,7 @@ public class BlockTests {
     [Test]
     public void TestHealthDecrementHardened() {
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(2));
-        hardenedBlock.IsHit();
+        hardenedBlock.Hit();
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(1));
     }
 
@@ -42,7 +42,7 @@ public class BlockTests {
     public void TestHardenedSwitchesImage() {
         IBaseImage image = hardenedBlock.Image;
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(2));
-        hardenedBlock.IsHit();
+        hardenedBlock.Hit();
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(1));
         Assert.That(hardenedBlock.Image, Is.Not.EqualTo(image));
     }
@@ -50,14 +50,14 @@ public class BlockTests {
     [Test]
     public void TestHealthDecrementUnbreakable() {
         Assert.That(this.unbreakBlock.Health, Is.EqualTo(1));
-        unbreakBlock.IsHit();
+        unbreakBlock.Hit();
         Assert.That(this.unbreakBlock.Health, Is.EqualTo(1));
     }
 
     [Test]
     public void TestBlockIsDestroyed() {
         Assert.That(this.block.Health, Is.EqualTo(1));
-        block.IsHit();
+        block.Hit();
         Assert.That(this.block.Health, Is.EqualTo(0));
         Assert.That(this.block.IsDeleted(), Is.EqualTo(true));
     }
@@ -66,7 +66,7 @@ public class BlockTests {
     public void TestHardenedBlockIsDestroyed() {
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(2));
         for (int i = 0; i < 2; i++) {
-            hardenedBlock.IsHit();
+            hardenedBlock.Hit();
 
         }
         Assert.That(this.hardenedBlock.Health, Is.EqualTo(0));

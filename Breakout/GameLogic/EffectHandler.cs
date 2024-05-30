@@ -9,12 +9,21 @@ using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 using DIKUArcade.Timers;
 
-public class EffectHandler {
 
+/// <summary>
+/// Handles the effects of hazards and powerups in the game.
+/// </summary>
+public class EffectHandler {
+    /// <summary>
+    /// Handles the effects of hazards in the game.
+    /// </summary>
+    /// <param name="hazard">The hazard to handle.</param>
+    /// <param name="player">The player affected by the hazard.</param>
+    /// <param name="level">The level.</param>
     public void HandleHazards(Hazard hazard, Player player, ILevel level) {
         switch (hazard.hazardType) {
             case HazardType.ClockDown:
-                level.RemoveTime();
+                level.DecrementTime();
                 break;
             case HazardType.Slowness:
                 EventBus.GetBus().RegisterEvent(new GameEvent {
@@ -32,10 +41,17 @@ public class EffectHandler {
         }
     }
 
+    /// <summary>
+    /// Handles the effects of powerups in the game.
+    /// </summary>
+    /// <param name="powerUp">The powerup to handle.</param>
+    /// <param name="player">The player affected by the powerup.</param>
+    /// <param name="balls">The ball container.</param>
+    /// <param name="level">The lcurrent evel.</param>
     public void HandlePowerUps(PowerUp powerUp, Player player, EntityContainer<Ball> balls, ILevel level) {
         switch (powerUp.powerUpType) {
             case PowerUpType.ClockUp:
-                level.AddTime();
+                level.IncrementTime();
                 break;
             case PowerUpType.Wide:
                 EventBus.GetBus().RegisterEvent(new GameEvent {
@@ -72,5 +88,4 @@ public class EffectHandler {
                 break;
         }
     }
-
 }

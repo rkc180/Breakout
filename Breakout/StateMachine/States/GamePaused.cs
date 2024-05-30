@@ -9,6 +9,10 @@ using DIKUArcade.Math;
 using DIKUArcade.State;
 using DIKUArcade.Timers;
 
+/// <summary>
+/// A class representing the state of the game when
+/// the game is paused by the player
+/// </summary>
 public class GamePaused : State {
     private static GamePaused instance = null!;
     private Entity backGroundImage = null!;
@@ -17,7 +21,10 @@ public class GamePaused : State {
     private const int MAXMENUBUTTONS = 2;
     private Text showState = null!;
 
-
+    /// <summary>
+    /// A singleton instance of GamePaused.
+    /// </summary>
+    /// <returns>The instance of GamePaused</returns>
     public static GamePaused GetInstance() {
         if (GamePaused.instance == null) {
             GamePaused.instance = new GamePaused();
@@ -26,6 +33,9 @@ public class GamePaused : State {
         return GamePaused.instance;
     }
 
+    /// <summary>
+    /// Reset the state.
+    /// </summary>
     public override void ResetState() {
         backGroundImage = new Entity(
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
@@ -40,6 +50,9 @@ public class GamePaused : State {
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 
+    /// <summary>
+    /// Render the state.
+    /// </summary>
     public override void RenderState() {
         backGroundImage.RenderEntity();
         foreach (Text button in menuButtons) {
@@ -50,6 +63,11 @@ public class GamePaused : State {
         menuButtons[activeMenuButton].SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
     }
 
+    /// <summary>
+    /// Handles all key inputs by the player.
+    /// </summary>
+    /// <param name="action">The input action of the player. Either press or release.</param>
+    /// <param name="key">The key input</param>
     public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
@@ -58,6 +76,10 @@ public class GamePaused : State {
         }
     }
 
+    /// <summary>
+    /// Handles all key presses by the player.
+    /// </summary>
+    /// <param name="KeyboardKey">The key input.</param>
     private void KeyPress(KeyboardKey keyboardKey) {
         switch (keyboardKey) {
             case KeyboardKey.Down:
@@ -80,6 +102,10 @@ public class GamePaused : State {
         }
     }
 
+    /// <summary>
+    /// Press the active button.
+    /// </summary>
+    /// <param name="activeButton">The button to activate</param>
     private static void ActivateButton(int activeButton) {
         switch (activeButton) {
             case 0: // Continue Game
@@ -99,11 +125,16 @@ public class GamePaused : State {
         }
     }
 
-    public override State SwitchState(State stateToSwtichTo) {
-        if (stateToSwtichTo is not GameRunning) {
-            stateToSwtichTo.ResetState();
+    /// <summary>
+    /// Overrides the SwitchState method in State, because we don't want to reset the state if we switch to GameRunning.
+    /// </summary>
+    /// <param name="stateToSwitchTo">The state to switch to.</param>
+    /// <returns>The new state</returns>
+    public override State SwitchState(State stateToSwitchTo) {
+        if (stateToSwitchTo is not GameRunning) {
+            stateToSwitchTo.ResetState();
         }
         StaticTimer.ResumeTimer();
-        return stateToSwtichTo;
+        return stateToSwitchTo;
     }
 }

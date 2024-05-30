@@ -7,6 +7,9 @@ using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Math;
 
+/// <summary>
+/// A class representing the player.
+/// </summary>  
 public class Player : Entity, IGameEventProcessor {
     private float moveLeft;
     private float moveRight;
@@ -25,18 +28,27 @@ public class Player : Entity, IGameEventProcessor {
         this.Health = MAX_HEALTH;
     }
 
+    /// <summary>
+    /// Decrements the players health if player is alive.
+    /// </summary>
     public void DecrementHealth() {
         if (this.Health > 0) {
             this.Health--;
         }
     }
 
+    /// <summary>
+    /// Increments the players health if the players health is less than maximum health.
+    /// </summary>
     public void IncrementHealth() {
         if (this.Health < MAX_HEALTH) {
             this.Health++;
         }
     }
 
+    /// <summary>
+    /// Renders the player and its health.
+    /// </summary>
     public void Render() {
         this.RenderEntity();
         Image filledHeart = new(Path.Combine("Assets", "Images", "heart_filled.png"));
@@ -55,11 +67,17 @@ public class Player : Entity, IGameEventProcessor {
         }
     }
 
+    /// <summary>
+    /// Moves the player. Bounds the player to be inside the game window.
+    /// </summary>
     public void Move() {
         this.Shape.Move();
         this.Shape.Position.X = Math.Clamp(this.Shape.Position.X, 0.0f, 1.0f - this.Shape.Extent.X);
     }
 
+    /// <summary>
+    /// Sets the players movement in the left direction.
+    /// </summary>
     private void SetMoveLeft(bool val) {
         if (val) {
             this.moveLeft = -movementSpeed;
@@ -69,6 +87,9 @@ public class Player : Entity, IGameEventProcessor {
         this.UpdateDirection();
     }
 
+    /// <summary>
+    /// Sets the players movement in the right direction.
+    /// </summary>
     private void SetMoveRight(bool val) {
         if (val) {
             this.moveRight = movementSpeed;
@@ -78,16 +99,26 @@ public class Player : Entity, IGameEventProcessor {
         this.UpdateDirection();
     }
 
+    /// <summary>
+    /// Updates the direction of the players DynamicShape.
+    /// </summary>
     private void UpdateDirection() {
         this.Shape.AsDynamicShape().ChangeDirection(new Vec2F(this.moveLeft + this.moveRight, 0.0f));
     }
 
+    /// <summary>
+    /// Adjusts the movement speed of the player.
+    /// </summary>
+    /// <param name="speed">The speed to adjust the movement speed by.</param>
     private void AdjustMovementSpeed(float speed) {
         if (movementSpeed == MOVEMENT_SPEED) {
             movementSpeed = MOVEMENT_SPEED + speed;
         }
     }
 
+    /// <summary>
+    /// Processes the player events.
+    /// </summary>
     public void ProcessEvent(GameEvent gameEvent) {
         switch (gameEvent.EventType) {
             case GameEventType.PlayerEvent:

@@ -1,5 +1,8 @@
 namespace Breakout.Level.LevelParser;
 
+/// <summary>
+///  A class for parsing level data.
+/// </summary>
 public class LevelParser : ILevelParser {
     private readonly IMapper mapper;
     private readonly IFilter filter;
@@ -11,6 +14,12 @@ public class LevelParser : ILevelParser {
         this.filter = new Filter();
     }
 
+
+    /// <summary>
+    /// Parses the data into LevelData.
+    /// </summary>
+    /// <param name="data">The data to parse.</param>
+    /// <returns>The level data in a LevelData object.</returns>
     public LevelData ParseLevel(IEnumerable<string> data) {
         IEnumerable<string> mapData = filter.GetDataByKey(data, "map");
         IEnumerable<string> metaData = filter.GetDataByKey(data, "meta");

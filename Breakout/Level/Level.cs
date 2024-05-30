@@ -9,6 +9,9 @@ using DIKUArcade.Math;
 using DIKUArcade.Timers;
 using DIKUArcade.Utilities;
 
+/// <summary>
+/// A class represting a game level.
+/// </summary>
 public class Level : ILevel {
     public EntityContainer<Entity> MapEntities { get; private set; } = null!;
     public EntityContainer<Entity> SpecialEffectEntities { get; private set; } = null!;
@@ -29,14 +32,23 @@ public class Level : ILevel {
         NextLevel();
     }
 
-    public void AddTime() {
+    /// <summary>
+    /// Increments the time in the level if it has a timer.
+    /// </summary>
+    public void IncrementTime() {
         TimeInLevel += 10;
     }
 
-    public void RemoveTime() {
+    /// <summary>
+    /// Decrements the time in the level if it has a timer.
+    /// </summary>
+    public void DecrementTime() {
         TimeInLevel -= 10;
     }
 
+    /// <summary>
+    /// Renders the level and the time left in the level.
+    /// </summary>
     public void Render() {
         MapEntities.RenderEntities();
         SpecialEffectEntities.RenderEntities();
@@ -44,6 +56,10 @@ public class Level : ILevel {
         textLevel?.RenderText();
     }
 
+    /// <summary>
+    /// Checks if the level is completed.
+    /// </summary>
+    /// <returns>True if the level is completed, false otherwise.</returns>
     public bool IsLevelDone() {
         int unbreakableBlockCount = 0;
         foreach (var entity in MapEntities) {
@@ -55,6 +71,10 @@ public class Level : ILevel {
         return unbreakableBlockCount == MapEntities.CountEntities();
     }
 
+    /// <summary>
+    /// Checks if the time is over in the level.
+    /// </summary>
+    /// <returns>True if the time is over, false otherwise.</returns>
     public bool IsTimeOver() {
         if (TimeInLevel != null) {
             return StaticTimer.GetElapsedSeconds() >= TimeInLevel;
@@ -63,6 +83,9 @@ public class Level : ILevel {
         }
     }
 
+    /// <summary>
+    /// Load the next level if there is a next level. Otherwise change to the winning state.
+    /// </summary>
     public void NextLevel() {
         string file = "level" + $"{currentLvl + 1}" + ".txt";
         if (File.Exists(Path.Combine(FileIO.GetProjectPath(), "Assets/Levels", file))) {

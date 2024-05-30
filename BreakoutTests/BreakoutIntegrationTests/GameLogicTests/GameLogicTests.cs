@@ -107,7 +107,7 @@ public class GameLogicTests {
             if (block is UnbreakableBlock)
                 continue;
             while (block.Health > 0) {
-                block.IsHit();
+                block.Hit();
             }
         }
         this.gameLogic.Update(ref player, ref balls, level);
@@ -119,7 +119,7 @@ public class GameLogicTests {
         foreach (Block block in this.level.MapEntities) {
             if (block is not UnbreakableBlock) {
                 while (block.Health > 0) {
-                    block.IsHit();
+                    block.Hit();
                 }
             }
         }
@@ -127,7 +127,7 @@ public class GameLogicTests {
         foreach (Block block in this.level.MapEntities) {
             if (block is not UnbreakableBlock) {
                 while (block.Health > 0) {
-                    block.IsHit();
+                    block.Hit();
                 }
             }
         }
@@ -154,7 +154,7 @@ public class GameLogicTests {
     [Test]
     public void TestTimeIsOverSwitchesToGameOver() {
         while (level.TimeInLevel >= 10) {
-            level.RemoveTime();
+            level.DecrementTime();
         }
         Assert.That(level.IsTimeOver(), Is.True);
 
