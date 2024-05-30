@@ -1,4 +1,4 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine.States;
 using System.IO;
 using Breakout.Balls;
 using Breakout.GameLogic;

@@ -2,20 +2,21 @@ namespace Breakout;
 
 using System.Collections.Generic;
 using Breakout.GameLogic;
-using Breakout.States;
+using Breakout.StateMachine;
+using Breakout.StateMachine.States;
 using DIKUArcade;
 using DIKUArcade.Events;
 using DIKUArcade.GUI;
 using DIKUArcade.Input;
 
 public class Game : DIKUGame, IGameEventProcessor {
-    private readonly StateMachine stateMachine;
+    private readonly StateMachine.StateMachine stateMachine;
 
     public Game(WindowArgs windowArgs) : base(windowArgs) {
         this.window.SetKeyEventHandler(KeyHandler);
         EventBus.GetBus().InitializeEventBus(new List<GameEventType> { GameEventType.WindowEvent, GameEventType.PlayerEvent, GameEventType.GameStateEvent });
         EventBus.GetBus().Subscribe(GameEventType.WindowEvent, this);
-        this.stateMachine = new StateMachine();
+        this.stateMachine = new StateMachine.StateMachine();
         this.stateMachine.AddState(GameStateType.MainMenu, MainMenu.GetInstance());
         this.stateMachine.AddState(GameStateType.GameRunning, GameRunning.GetInstance());
         this.stateMachine.AddState(GameStateType.GamePaused, GamePaused.GetInstance());

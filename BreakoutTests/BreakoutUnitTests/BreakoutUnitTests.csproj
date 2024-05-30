@@ -17,8 +17,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <ProjectReference Include="..\DIKUArcade\DIKUArcade\DIKUArcade.csproj" />
-    <ProjectReference Include="..\Breakout\Breakout.csproj" />
+    <ProjectReference Include="..\..\DIKUArcade\DIKUArcade\DIKUArcade.csproj" />
+    <ProjectReference Include="..\..\Breakout\Breakout.csproj" />
   </ItemGroup>
 
 </Project>

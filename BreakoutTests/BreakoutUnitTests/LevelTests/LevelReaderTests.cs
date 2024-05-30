@@ -12,24 +12,24 @@ public class LevelReaderTests {
 
     [Test]
     public void TestReadingValidFile() {
-        string filePath = Path.Combine(FileIO.GetProjectPath(), "LevelTests/valid.txt");
+        string filePath = Path.Combine(FileIO.GetProjectPath(), "Assets/Levels/valid.txt");
         Assert.That(File.Exists(filePath), Is.True);
 
-        IEnumerable<string> data = levelReader.ReadLevel("../../../BreakoutUnitTests/LevelTests/valid.txt");
+        IEnumerable<string> data = levelReader.ReadLevel("valid.txt");
         Assert.That(data, Is.EqualTo(validData));
     }
 
     [Test]
     public void TestEmptyFile() {
-        string filePath = Path.Combine(FileIO.GetProjectPath(), "LevelTests/empty.txt");
+        string filePath = Path.Combine(FileIO.GetProjectPath(), "Assets/Levels/empty.txt");
         Assert.That(File.Exists(filePath), Is.True);
-        Assert.That(levelReader.ReadLevel("../../../BreakoutUnitTests/LevelTests/empty.txt"), Is.Empty);
+        Assert.That(levelReader.ReadLevel("empty.txt"), Is.Empty);
     }
 
     [Test]
     public void TestFileDoesNotExist() {
-        string filePath = Path.Combine(FileIO.GetProjectPath(), "../Breakout/Assets/Levels", "hej.txt");
+        string filePath = "hej.txt";
         Assert.That(File.Exists(filePath), Is.False);
-        Assert.That(levelReader.ReadLevel("hej.txt"), Is.Empty);
+        Assert.That(levelReader.ReadLevel(filePath), Is.Empty);
     }
 }

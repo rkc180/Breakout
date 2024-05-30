@@ -82,6 +82,12 @@ public class Player : Entity, IGameEventProcessor {
         this.Shape.AsDynamicShape().ChangeDirection(new Vec2F(this.moveLeft + this.moveRight, 0.0f));
     }
 
+    private void AdjustMovementSpeed(float speed) {
+        if (movementSpeed == MOVEMENT_SPEED) {
+            movementSpeed = MOVEMENT_SPEED + speed;
+        }
+    }
+
     public void ProcessEvent(GameEvent gameEvent) {
         switch (gameEvent.EventType) {
             case GameEventType.PlayerEvent:
@@ -99,14 +105,10 @@ public class Player : Entity, IGameEventProcessor {
                         this.SetMoveRight(false);
                         break;
                     case "DOUBLE_PLAYER_SPEED":
-                        if (movementSpeed == MOVEMENT_SPEED) {
-                            movementSpeed += 0.02f;
-                        }
+                        AdjustMovementSpeed(0.02f);
                         break;
                     case "HALF_PLAYER_SPEED":
-                        if (movementSpeed == MOVEMENT_SPEED) {
-                            movementSpeed -= 0.02f;
-                        }
+                        AdjustMovementSpeed(-0.02f);
                         break;
                     case "RESET_PLAYER_SPEED":
                         movementSpeed = MOVEMENT_SPEED;

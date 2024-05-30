@@ -1,4 +1,4 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine;
 
 public enum GameStateType {
     GameRunning,

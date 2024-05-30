@@ -1,37 +1,41 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine.States;
 
+using Breakout.StateMachine;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
-using DIKUArcade.State;
 
-public class MainMenu : State {
-    private static MainMenu instance = null!;
+public class GameWon : State {
+    private static GameWon instance = null!;
     private Entity backGroundImage = null!;
     private Text[] menuButtons = null!;
     private int activeMenuButton;
     private const int MAXMENUBUTTONS = 2;
+    private Text showState = null!;
 
-    public static MainMenu GetInstance() {
-        if (MainMenu.instance == null) {
-            MainMenu.instance = new MainMenu();
-            MainMenu.instance.ResetState();
+
+    public static GameWon GetInstance() {
+        if (GameWon.instance == null) {
+            GameWon.instance = new GameWon();
+            GameWon.instance.ResetState();
         }
-        return MainMenu.instance;
+        return GameWon.instance;
     }
 
     public override void ResetState() {
-        backGroundImage = new Entity( // Add background
+        backGroundImage = new Entity(
             new StationaryShape(new Vec2F(0.0f, 0.0f), new Vec2F(1.0f, 1.0f)),
-            new Image("Assets/Images/BreakoutTitleScreen.png")
+            new Image("Assets/Images/SpaceBackground.png")
         );
-        menuButtons = new Text[MAXMENUBUTTONS] { // Add menubuttons
-            new("New Game", new Vec2F(0.36f, 0.1f), new Vec2F(0.4f, 0.5f)),
-            new("Quit", new Vec2F(0.43f, 0.0f), new Vec2F(0.4f, 0.5f))
+        menuButtons = new Text[MAXMENUBUTTONS] {
+            new("Main Menu", new Vec2F(0.38f, 0.1f), new Vec2F(0.4f, 0.5f)),
+            new("Quit", new Vec2F(0.36f, 0.0f), new Vec2F(0.4f, 0.5f))
         };
-        activeMenuButton = 0;
+        this.activeMenuButton = 0;
+        this.showState = new Text("GAME WON!", new Vec2F((500 - 200) / (2.0f * 500.0f), 0.43f), new Vec2F(0.4f, 0.5f));
+        this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 
     public override void RenderState() {
@@ -40,19 +44,20 @@ public class MainMenu : State {
             button.RenderText();
             button.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
         }
+        showState.RenderText();
         menuButtons[activeMenuButton].SetColor(new Vec3F(1.0f, 1.0f, 1.0f));
     }
 
     public override void HandleKeyEvent(KeyboardAction action, KeyboardKey key) {
         switch (action) {
             case KeyboardAction.KeyPress:
-                KeyPress(key);
+                this.KeyPress(key);
                 break;
         }
     }
 
-    public void KeyPress(KeyboardKey key) {
-        switch (key) {
+    private void KeyPress(KeyboardKey keyboardKey) {
+        switch (keyboardKey) {
             case KeyboardKey.Down:
                 if (activeMenuButton == 1) {
                     break;
@@ -73,13 +78,13 @@ public class MainMenu : State {
         }
     }
 
-    public static void ActivateButton(int activeButton) {
+    private static void ActivateButton(int activeButton) {
         switch (activeButton) {
-            case 0: // New Game
+            case 0: // Back to Main Menu
                 EventBus.GetBus().RegisterEvent(new GameEvent {
                     EventType = GameEventType.GameStateEvent,
                     Message = "CHANGE_STATE",
-                    StringArg1 = "GAME_RUNNING"
+                    StringArg1 = "MAIN_MENU"
                 });
                 break;
             case 1: // Quit Game

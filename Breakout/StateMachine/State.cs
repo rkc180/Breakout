@@ -1,4 +1,4 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine;
 
 using DIKUArcade.Input;
 using DIKUArcade.State;

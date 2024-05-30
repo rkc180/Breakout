@@ -10,11 +10,10 @@ public class LevelCreatorTests {
     [SetUp]
     public void Setup() {
         Window.CreateOpenGLContext();
-        string imagePath = "../../../Breakout/Assets/Images/";
         this.levelCreator = new LevelCreator();
         this.mapData = new List<string> { "-uhn" };
         this.metaData = new Dictionary<string, string> { { "Hardened", "h" }, { "Unbreakable", "u" }, { "PowerUp", "n" } };
-        this.legendData = new Dictionary<string, string> { { "u", imagePath + "green-block.png" }, { "h", imagePath + "green-block.png" }, { "n", imagePath + "green-block.png" } };
+        this.legendData = new Dictionary<string, string> { { "u", "blue-block.png" }, { "h", "blue-block.png" }, { "n", "blue-block.png" } };
         this.validLevelData = new LevelData(mapData, metaData, legendData);
     }
 

@@ -1,4 +1,4 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine;
 
 public class StateTransformer {
     public static GameStateType TransformStringToState(string state) {

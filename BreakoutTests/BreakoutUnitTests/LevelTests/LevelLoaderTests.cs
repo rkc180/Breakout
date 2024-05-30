@@ -7,7 +7,7 @@ public class LevelLoaderTests {
     [SetUp]
     public void Setup() {
         this.levelLoader = new LevelLoader();
-        this.filePath = "../../../BreakoutUnitTests/LevelTests/completeLvl.txt";
+        this.filePath = "completeLvl.txt";
     }
 
     [Test]

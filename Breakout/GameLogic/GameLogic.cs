@@ -5,6 +5,7 @@ using Breakout.Level;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
+using DIKUArcade.Utilities;
 
 public class GameLogic : IGameLogic {
     public bool IsGameOver {
@@ -15,7 +16,7 @@ public class GameLogic : IGameLogic {
     public void Update(ref Player player, ref EntityContainer<Ball> balls, ILevel level) {
         UpdateEntities(player, balls, level);
         if (balls.CountEntities() == 0 && player.Health > 0) {
-            Ball ball = new(new Image("Assets/Images/ball.png"));
+            Ball ball = new(new Image(FileIO.GetProjectPath() + "/Assets/Images/ball.png"));
             balls.AddEntity(ball);
             player.DecrementHealth();
         }
@@ -31,7 +32,7 @@ public class GameLogic : IGameLogic {
 
     private static void ResetLevel(ref Player player, ref EntityContainer<Ball> balls) {
         balls = new EntityContainer<Ball>();
-        Ball ball = new(new Image("Assets/Images/ball.png"));
+        Ball ball = new(new Image(FileIO.GetProjectPath() + "/Assets/Images/ball.png"));
         balls.AddEntity(ball);
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, player);
     }

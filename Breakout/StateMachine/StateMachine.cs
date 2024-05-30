@@ -1,5 +1,6 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine;
 
+using Breakout.StateMachine.States;
 using DIKUArcade.Events;
 using DIKUArcade.State;
 

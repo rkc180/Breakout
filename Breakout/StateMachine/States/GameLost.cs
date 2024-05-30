@@ -1,13 +1,14 @@
-namespace Breakout.States;
+namespace Breakout.StateMachine.States;
 
+using Breakout.StateMachine;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
 
-public class GameWon : State {
-    private static GameWon instance = null!;
+public class GameLost : State {
+    private static GameLost instance = null!;
     private Entity backGroundImage = null!;
     private Text[] menuButtons = null!;
     private int activeMenuButton;
@@ -15,12 +16,12 @@ public class GameWon : State {
     private Text showState = null!;
 
 
-    public static GameWon GetInstance() {
-        if (GameWon.instance == null) {
-            GameWon.instance = new GameWon();
-            GameWon.instance.ResetState();
+    public static GameLost GetInstance() {
+        if (GameLost.instance == null) {
+            GameLost.instance = new GameLost();
+            GameLost.instance.ResetState();
         }
-        return GameWon.instance;
+        return GameLost.instance;
     }
 
     public override void ResetState() {
@@ -33,7 +34,7 @@ public class GameWon : State {
             new("Quit", new Vec2F(0.36f, 0.0f), new Vec2F(0.4f, 0.5f))
         };
         this.activeMenuButton = 0;
-        this.showState = new Text("GAME WON!", new Vec2F((500 - 200) / (2.0f * 500.0f), 0.43f), new Vec2F(0.4f, 0.5f));
+        this.showState = new Text("GAME LOST!", new Vec2F((500 - 200) / (2.0f * 500.0f), 0.43f), new Vec2F(0.4f, 0.5f));
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 

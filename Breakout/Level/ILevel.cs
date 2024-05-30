@@ -1,11 +1,6 @@
 namespace Breakout.Level;
 
-using Breakout.Blocks;
-using Breakout.SpecialEffects;
-using Breakout.States;
 using DIKUArcade.Entities;
-using DIKUArcade.Events;
-using DIKUArcade.Utilities;
 
 public interface ILevel {
     EntityContainer<Entity> MapEntities {

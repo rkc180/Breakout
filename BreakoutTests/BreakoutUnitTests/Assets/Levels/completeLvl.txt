@@ -1,0 +1,15 @@
+map:
+-uhn
+map/
+
+meta:
+Hardened: h
+Unbreakable: u
+PowerUp: n
+meta/
+
+legend:
+u) blue-block.png
+h) blue-block.png
+n) blue-block.png
+legend/
