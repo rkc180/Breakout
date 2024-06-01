@@ -2,13 +2,12 @@ namespace Breakout.StateMachine.States;
 using System.IO;
 using Breakout.Balls;
 using Breakout.GameLogic;
-using Breakout.Level;
+using Breakout.Level.LevelManager;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
 using DIKUArcade.Input;
 using DIKUArcade.Math;
-using DIKUArcade.State;
 using DIKUArcade.Timers;
 
 /// <summary>
@@ -18,7 +17,7 @@ public class GameRunning : State {
     private static GameRunning instance = null!;
     private Entity backGroundImage = null!;
     private Player player = null!;
-    private ILevel level = null!;
+    private ILevelManager levelManager = null!;
     private EntityContainer<Ball> balls = null!;
     private IGameLogic gameLogic = null!;
 
@@ -57,7 +56,7 @@ public class GameRunning : State {
         Ball ball = new(new Image("Assets/Images/ball.png"));
         this.balls.AddEntity(ball);
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
-        this.level = new Level();
+        this.levelManager = new LevelManager();
         this.gameLogic = new GameLogic();
     }
 
@@ -65,7 +64,7 @@ public class GameRunning : State {
     /// Update the state.
     /// </summary>
     public override void UpdateState() {
-        gameLogic.Update(ref this.player, ref this.balls, this.level);
+        gameLogic.Update(ref this.player, ref this.balls, levelManager);
     }
 
     /// <summary>
@@ -74,7 +73,7 @@ public class GameRunning : State {
     public override void RenderState() {
         this.backGroundImage.RenderEntity();
         this.player.Render();
-        this.level.Render();
+        this.levelManager.Render();
         this.balls.RenderEntities();
     }
 

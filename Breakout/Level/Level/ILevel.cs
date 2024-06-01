@@ -1,4 +1,4 @@
-namespace Breakout.Level;
+namespace Breakout.Level.Level;
 
 using DIKUArcade.Entities;
 
@@ -20,6 +20,14 @@ public interface ILevel {
     }
 
     /// <summary>
+    /// An integer representing the time in the level. 
+    /// If the level does not have time then it is null.
+    /// </summary>
+    int? TimeInLevel {
+        get;
+    }
+
+    /// <summary>
     /// Increments the time in the level if it has a timer.
     /// </summary>
     void IncrementTime();
@@ -33,11 +41,6 @@ public interface ILevel {
     /// Renders the level.
     /// </summary>
     void Render();
-
-    /// <summary>
-    /// Load the next level.
-    /// </summary>
-    void NextLevel();
 
     /// <summary>
     /// Checks if the level is completed.

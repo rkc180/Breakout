@@ -1,12 +1,10 @@
 namespace BreakoutTests.GameLogicTests;
 
-using DIKUArcade.Physics;
-
 public class CollisionHandlerTests {
     private Player player = null!;
     private CollisionHandler collisionHandler = null!;
     private EntityContainer<Ball> balls = null!;
-    private ILevel level = null!;
+    private ILevelManager levelManager = null!;
     private EntityContainer<Entity> specialEffects = null!;
 
 
@@ -17,7 +15,7 @@ public class CollisionHandlerTests {
         collisionHandler = new CollisionHandler();
         balls = new EntityContainer<Ball>();
         balls.AddEntity(new Ball(new NoImage()));
-        level = new Level();
+        levelManager = new LevelManager();
         specialEffects = new EntityContainer<Entity>();
     }
 
@@ -28,7 +26,7 @@ public class CollisionHandlerTests {
         PowerUp powerUp = new(new Vec2F(0.5f, 0.15f), PowerUpType.LifePickUp);
 
         specialEffects.AddEntity(powerUp);
-        collisionHandler.SpecialEffectCollision(specialEffects, player, level, balls);
+        collisionHandler.SpecialEffectCollision(specialEffects, player, levelManager.ActiveLevel, balls);
 
         Assert.That(powerUp.IsDeleted, Is.True);
         Assert.That(player.Health, Is.EqualTo(oldHealth));
@@ -40,7 +38,7 @@ public class CollisionHandlerTests {
         Hazard hazard = new(new Vec2F(0.5f, 0.15f), HazardType.LoseLife);
 
         specialEffects.AddEntity(hazard);
-        collisionHandler.SpecialEffectCollision(specialEffects, player, level, balls);
+        collisionHandler.SpecialEffectCollision(specialEffects, player, levelManager.ActiveLevel, balls);
 
         Assert.That(hazard.IsDeleted, Is.True);
         Assert.That(player.Health, Is.EqualTo(oldHealth - 1));
@@ -49,21 +47,21 @@ public class CollisionHandlerTests {
     [Test]
     public void TestBlockCollisionHazard() {
         HazardBlock hazardBlock = new(new StationaryShape(new Vec2F(0.4f, 0.3f), new Vec2F(0.1f, 0.1f)), new NoImage(), HazardType.LoseLife, "ball");
-        level.MapEntities.AddEntity(hazardBlock);
-        int oldAmount = level.SpecialEffectEntities.CountEntities();
-        collisionHandler.BlockCollisions(new Ball(new NoImage(), new Vec2F(0.4f, 0.26f), new Vec2F(0.0f, 0.01f)), level);
+        levelManager.ActiveLevel.MapEntities.AddEntity(hazardBlock);
+        int oldAmount = levelManager.ActiveLevel.SpecialEffectEntities.CountEntities();
+        collisionHandler.BlockCollisions(new Ball(new NoImage(), new Vec2F(0.4f, 0.26f), new Vec2F(0.0f, 0.01f)), levelManager.ActiveLevel);
 
-        Assert.That(level.SpecialEffectEntities.CountEntities(), Is.EqualTo(oldAmount + 1));
+        Assert.That(levelManager.ActiveLevel.SpecialEffectEntities.CountEntities(), Is.EqualTo(oldAmount + 1));
     }
 
     [Test]
     public void TestBlockCollisionPowerUp() {
         PowerUpBlock powerUpBlock = new(new StationaryShape(new Vec2F(0.4f, 0.3f), new Vec2F(0.1f, 0.1f)), new NoImage(), PowerUpType.LifePickUp, "ball");
-        level.MapEntities.AddEntity(powerUpBlock);
-        int oldAmount = level.SpecialEffectEntities.CountEntities();
-        collisionHandler.BlockCollisions(new Ball(new NoImage(), new Vec2F(0.4f, 0.26f), new Vec2F(0.0f, 0.01f)), level);
+        levelManager.ActiveLevel.MapEntities.AddEntity(powerUpBlock);
+        int oldAmount = levelManager.ActiveLevel.SpecialEffectEntities.CountEntities();
+        collisionHandler.BlockCollisions(new Ball(new NoImage(), new Vec2F(0.4f, 0.26f), new Vec2F(0.0f, 0.01f)), levelManager.ActiveLevel);
 
-        Assert.That(level.SpecialEffectEntities.CountEntities(), Is.EqualTo(oldAmount + 1));
+        Assert.That(levelManager.ActiveLevel.SpecialEffectEntities.CountEntities(), Is.EqualTo(oldAmount + 1));
     }
 
 }

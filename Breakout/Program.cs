@@ -1,4 +1,6 @@
 ﻿namespace Breakout;
+
+using Breakout.Level;
 using DIKUArcade.GUI;
 
 /// <summary>

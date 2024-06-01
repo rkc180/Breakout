@@ -1,9 +1,4 @@
 #!/bin/bash
-if [ ! -d "tools" ]; then
-    echo "ReportGenerator not installed, trying to install..."
-    dotnet tool install dotnet-reportgenerator-globaltool --tool-path tools/ 
-fi
-
 # Remove previous test results if they exist
 if [ -d "BreakoutTests/BreakoutIntegrationTests/TestResults" ]; then
   rm -r BreakoutTests/BreakoutIntegrationTests/TestResults
@@ -16,4 +11,4 @@ fi
 dotnet test --settings runsettings.xml
 
 # Generate report as html
-tools/reportgenerator -reports:"../**/coverage.cobertura.xml" -targetdir:"Report" -reporttypes:Html
+reportgenerator -reports:"BreakoutTests/**/coverage.cobertura.xml" -targetdir:"Report" -reporttypes:Html

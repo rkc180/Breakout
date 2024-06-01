@@ -1,7 +1,7 @@
 namespace Breakout.GameLogic;
 
 using Breakout.Balls;
-using Breakout.Level;
+using Breakout.Level.LevelManager;
 using DIKUArcade.Entities;
 
 /// <summary>
@@ -14,5 +14,5 @@ interface IGameLogic {
     /// <param name="player">The player entity.</param>
     /// <param name="balls">The ball container.</param>
     /// <param name="level">The current level.</param>
-    void Update(ref Player player, ref EntityContainer<Ball> ball, ILevel level);
+    void Update(ref Player player, ref EntityContainer<Ball> ball, ILevelManager level);
 }

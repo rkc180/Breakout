@@ -1,7 +1,8 @@
 namespace Breakout.GameLogic;
 
 using Breakout.Balls;
-using Breakout.Level;
+using Breakout.Level.Level;
+using Breakout.Level.LevelManager;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
 using DIKUArcade.Graphics;
@@ -23,21 +24,21 @@ public class GameLogic : IGameLogic {
     /// </summary>
     /// <param name="player">The player entity.</param>
     /// <param name="balls">The ball container.</param>
-    /// <param name="level">The current level.</param>
-    public void Update(ref Player player, ref EntityContainer<Ball> balls, ILevel level) {
-        UpdateEntities(player, balls, level);
+    /// <param name="levelManager">The level manager.</param>
+    public void Update(ref Player player, ref EntityContainer<Ball> balls, ILevelManager levelManager) {
+        UpdateEntities(player, balls, levelManager.ActiveLevel);
         if (balls.CountEntities() == 0 && player.Health > 0) {
             Ball ball = new(new Image(FileIO.GetProjectPath() + "/Assets/Images/ball.png"));
             balls.AddEntity(ball);
             player.DecrementHealth();
         }
-        if (level.IsTimeOver() || player.Health == 0) {
+        if (levelManager.ActiveLevel.IsTimeOver() || player.Health == 0) {
             GameOver();
             return;
         }
-        if (level.IsLevelDone()) {
+        if (levelManager.ActiveLevel.IsLevelDone()) {
             ResetLevel(ref balls);
-            level.NextLevel();
+            levelManager.NextLevel();
         }
     }
 

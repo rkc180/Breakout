@@ -1,7 +1,7 @@
 namespace Breakout.GameLogic;
 
 using Breakout.Balls;
-using Breakout.Level;
+using Breakout.Level.Level;
 using Breakout.SpecialEffects;
 using DIKUArcade.Entities;
 using DIKUArcade.Events;
