@@ -39,11 +39,11 @@ public class GameLost : State {
             new Image("Assets/Images/SpaceBackground.png")
         );
         menuButtons = new Text[MAXMENUBUTTONS] {
-            new("Main Menu", new Vec2F(0.38f, 0.1f), new Vec2F(0.4f, 0.5f)),
-            new("Quit", new Vec2F(0.36f, 0.0f), new Vec2F(0.4f, 0.5f))
+            new("Main Menu", new Vec2F(0.36f, 0.1f), new Vec2F(0.4f, 0.5f)),
+            new("Quit", new Vec2F(0.43f, 0.0f), new Vec2F(0.4f, 0.5f))
         };
         this.activeMenuButton = 0;
-        this.showState = new Text("GAME LOST!", new Vec2F((500 - 200) / (2.0f * 500.0f), 0.43f), new Vec2F(0.4f, 0.5f));
+        this.showState = new Text("GAME LOST!", new Vec2F(0.33f, 0.43f), new Vec2F(0.4f, 0.5f));
         this.showState.SetColor(new Vec3F(0.66f, 0.66f, 0.66f));
     }
 

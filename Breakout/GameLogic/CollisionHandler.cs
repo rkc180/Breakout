@@ -10,9 +10,23 @@ using DIKUArcade.Physics;
 /// <summary> 
 /// A class for handling collisions in the game Breakout.
 /// </summary>
-public class CollisionHandler {
-    private readonly EffectHandler effectHandler = new();
+public class CollisionHandler : ICollisionHandler {
+    private readonly IEffectHandler effectHandler = new EffectHandler();
 
+    /// <summary>
+    /// Handles all collisions in the game.
+    /// </summary>
+    /// <param name="level">The current game level.</param>
+    /// <param name="player">The player entity.</param>
+    /// <param name="balls">The container of balls.</param>
+    /// <param name="specialEffects">The container of special effects.</param>
+    public void HandleCollision(ILevel level, Player player, EntityContainer<Ball> balls, EntityContainer<Entity> specialEffects) {
+        balls.Iterate(ball => {
+            BlockCollisions(ball, level);
+            PlayerCollision(ball, player);
+        });
+        SpecialEffectCollision(specialEffects, player, level, balls);
+    }
 
     /// <summary>
     /// Handles collision between balls and block.
@@ -78,13 +92,7 @@ public class CollisionHandler {
             }
 
             if (CollisionDetection.Aabb(specialEffectShape, player.Shape).Collision) {
-                if (specialEffect is Hazard hazard1) {
-                    effectHandler.HandleHazards(hazard1, player, level);
-                }
-
-                if (specialEffect is PowerUp powerUp1) {
-                    effectHandler.HandlePowerUps(powerUp1, player, balls, level);
-                }
+                effectHandler.HandleSpecialEffects(specialEffect, player, balls, level);
                 specialEffect.DeleteEntity();
             }
         });

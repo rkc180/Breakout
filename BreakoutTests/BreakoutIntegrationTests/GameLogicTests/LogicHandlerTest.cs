@@ -1,7 +1,7 @@
-namespace BreakoutTests.GameLogicTests;
+namespace BreakoutTests.LogicHandlerTests;
 
-public class GameLogicTests {
-    private GameLogic gameLogic = null!;
+public class LogicHandlerTests {
+    private LogicHandler logicHandler = null!;
     private Player player = null!;
     private Ball ball = null!;
     private EntityContainer<Ball> balls = null!;
@@ -15,7 +15,7 @@ public class GameLogicTests {
         this.ball = new Ball(new NoImage());
         this.balls.AddEntity(ball);
         this.levelManager = new LevelManager();
-        this.gameLogic = new GameLogic();
+        this.logicHandler = new LogicHandler();
     }
 
     [Test]
@@ -23,7 +23,7 @@ public class GameLogicTests {
         // Pre conditions
         Assert.That(ball.Shape.AsDynamicShape().Direction.Y, Is.GreaterThan(0));
         for (int i = 0; i < 50; i++) {
-            this.gameLogic.Update(ref this.player, ref this.balls, levelManager);
+            this.logicHandler.Update(ref this.player, ref this.balls, levelManager);
         }
         // Post conditions
         Assert.That(ball.Shape.AsDynamicShape().Direction.Y, Is.LessThan(0));
@@ -42,7 +42,7 @@ public class GameLogicTests {
         levelManager.ActiveLevel.MapEntities.AddEntity(block);
 
         for (int i = 0; i < 4; i++) {
-            this.gameLogic.Update(ref this.player, ref this.balls, levelManager);
+            this.logicHandler.Update(ref this.player, ref this.balls, levelManager);
         }
 
         // Post conditions
@@ -60,7 +60,7 @@ public class GameLogicTests {
 
 
         for (int i = 0; i < 20; i++) {
-            this.gameLogic.Update(ref this.player, ref this.balls, levelManager);
+            this.logicHandler.Update(ref this.player, ref this.balls, levelManager);
         }
 
         // Actual Assert
@@ -75,7 +75,7 @@ public class GameLogicTests {
         this.player.Shape.Position = new Vec2F(0.4f, 0.1f);
 
         for (int i = 0; i < 20; i++) {
-            this.gameLogic.Update(ref this.player, ref this.balls, levelManager);
+            this.logicHandler.Update(ref this.player, ref this.balls, levelManager);
         }
 
         // Actual Assert
@@ -89,7 +89,7 @@ public class GameLogicTests {
         this.ball.Shape.AsDynamicShape().Direction = new Vec2F(0.0f, -1.0f);
 
         for (int i = 0; i < 20; i++) {
-            this.gameLogic.Update(ref this.player, ref this.balls, levelManager);
+            this.logicHandler.Update(ref this.player, ref this.balls, levelManager);
         }
         Assert.That(this.ball.IsDeleted(), Is.True);
         Assert.That(this.player.Health, Is.EqualTo(2));
@@ -110,7 +110,7 @@ public class GameLogicTests {
                 block.Hit();
             }
         }
-        this.gameLogic.Update(ref player, ref balls, levelManager);
+        this.logicHandler.Update(ref player, ref balls, levelManager);
         Assert.That(this.levelManager.ActiveLevel.MapEntities.CountEntities(), Is.GreaterThan(1));
     }
 
@@ -123,7 +123,7 @@ public class GameLogicTests {
                 }
             }
         }
-        this.gameLogic.Update(ref player, ref balls, levelManager);
+        this.logicHandler.Update(ref player, ref balls, levelManager);
         foreach (Block block in this.levelManager.ActiveLevel.MapEntities) {
             if (block is not UnbreakableBlock) {
                 while (block.Health > 0) {
@@ -131,7 +131,7 @@ public class GameLogicTests {
                 }
             }
         }
-        this.gameLogic.Update(ref player, ref balls, levelManager);
+        this.logicHandler.Update(ref player, ref balls, levelManager);
         Assert.That(this.levelManager.ActiveLevel.MapEntities.CountEntities(), Is.EqualTo(0));
     }
 
@@ -140,14 +140,14 @@ public class GameLogicTests {
         while (player.Health > 0) {
             this.player.DecrementHealth();
         }
-        this.gameLogic.Update(ref player, ref balls, levelManager);
-        Assert.That(this.gameLogic.IsGameOver, Is.True);
+        this.logicHandler.Update(ref player, ref balls, levelManager);
+        Assert.That(this.logicHandler.IsGameOver, Is.True);
     }
 
     [Test]
     public void TestBallIsSpawnedWhenNoneLeft() {
         this.balls.ClearContainer();
-        this.gameLogic.Update(ref player, ref balls, levelManager);
+        this.logicHandler.Update(ref player, ref balls, levelManager);
         Assert.That(this.balls.CountEntities(), Is.EqualTo(1));
     }
 
@@ -158,8 +158,8 @@ public class GameLogicTests {
         }
         Assert.That(levelManager.ActiveLevel.IsTimeOver(), Is.True);
 
-        this.gameLogic.Update(ref player, ref balls, levelManager);
+        this.logicHandler.Update(ref player, ref balls, levelManager);
 
-        Assert.That(this.gameLogic.IsGameOver, Is.True);
+        Assert.That(this.logicHandler.IsGameOver, Is.True);
     }
 }

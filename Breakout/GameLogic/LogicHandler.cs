@@ -11,12 +11,12 @@ using DIKUArcade.Utilities;
 /// <summary>
 /// The game logic for the Breakout game.
 /// </summary>
-public class GameLogic : IGameLogic {
+public class LogicHandler : ILogicHandler {
     /// <summary> A boolean indicating whether the game is over. </summary>
     public bool IsGameOver {
         get; private set;
     }
-    private readonly CollisionHandler collisionHandler = new();
+    private readonly ICollisionHandler collisionHandler = new CollisionHandler();
 
     /// <summary>
     /// Updates game and checks for win and lose conditions. It also delegates loading 
@@ -72,11 +72,9 @@ public class GameLogic : IGameLogic {
     /// <param name="level">The current level</param>
     private void UpdateEntities(Player player, EntityContainer<Ball> balls, ILevel level) {
         player.Move();
-        collisionHandler.SpecialEffectCollision(level.SpecialEffectEntities, player, level, balls);
         balls.Iterate(ball => {
             ball.Move();
-            collisionHandler.PlayerCollision(ball, player);
-            collisionHandler.BlockCollisions(ball, level);
         });
+        collisionHandler.HandleCollision(level, player, balls, level.SpecialEffectEntities);
     }
 }

@@ -7,7 +7,7 @@ using DIKUArcade.Entities;
 /// <summary>
 /// An interface for game logic.
 /// </summary>
-interface IGameLogic {
+interface ILogicHandler {
     /// <summary>
     /// Updates game and checks for win and lose conditions.
     /// </summary>

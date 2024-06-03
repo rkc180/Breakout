@@ -1,5 +1,6 @@
 namespace Breakout.GameLogic;
 
+using System.Reflection.Metadata;
 using Breakout.Balls;
 using Breakout.Level.Level;
 using Breakout.SpecialEffects;
@@ -13,7 +14,22 @@ using DIKUArcade.Timers;
 /// <summary>
 /// Handles the effects of hazards and powerups in the game.
 /// </summary>
-public class EffectHandler {
+public class EffectHandler : IEffectHandler {
+    /// <summary>
+    /// Handles the special effects in the game.
+    /// </summary>
+    /// <param name="effect">The effect to handle.</param>
+    /// <param name="player">The player affected by the hazard.</param>
+    /// <param name="balls">The container of balls.</param>
+    /// <param name="level">The level.</param>
+    public void HandleSpecialEffects(Entity effect, Player player, EntityContainer<Ball> balls, ILevel level) {
+        if (effect is Hazard hazard) {
+            HandleHazards(hazard, player, level);
+        } else if (effect is PowerUp powerUp) {
+            HandlePowerUps(powerUp, player, balls, level);
+        }
+    }
+
     /// <summary>
     /// Handles the effects of hazards in the game.
     /// </summary>

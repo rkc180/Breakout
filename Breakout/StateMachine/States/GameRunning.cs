@@ -19,7 +19,7 @@ public class GameRunning : State {
     private Player player = null!;
     private ILevelManager levelManager = null!;
     private EntityContainer<Ball> balls = null!;
-    private IGameLogic gameLogic = null!;
+    private ILogicHandler logicHandler = null!;
 
     /// <summary>
     /// A singleton instance of GameRunning.
@@ -57,14 +57,14 @@ public class GameRunning : State {
         this.balls.AddEntity(ball);
         EventBus.GetBus().Subscribe(GameEventType.PlayerEvent, this.player);
         this.levelManager = new LevelManager();
-        this.gameLogic = new GameLogic();
+        this.logicHandler = new LogicHandler();
     }
 
     /// <summary>
     /// Update the state.
     /// </summary>
     public override void UpdateState() {
-        gameLogic.Update(ref this.player, ref this.balls, levelManager);
+        logicHandler.Update(ref this.player, ref this.balls, levelManager);
     }
 
     /// <summary>
