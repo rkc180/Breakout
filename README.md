@@ -110,21 +110,30 @@ Breakout/
 
 ### Installation
 
-Clone the repository, including its DIKUArcade submodule, and restore the solution dependencies:
+#### 1. Clone the Repository
+
+Clone the repository together with the DIKUArcade submodule:
 
 ```bash
 git clone --recurse-submodules git@github.com:rkc180/Breakout.git
 cd Breakout
-dotnet restore DIKUGames.sln
 ```
 
-If the repository has already been cloned without its submodule, initialize it from the project root:
+If you have already cloned the repository without its submodule, initialize it using:
 
 ```bash
 git submodule update --init --recursive
+```
+
+#### 2. Install Dependencies
+
+Restore the .NET dependencies from the project root:
+
+```bash
 dotnet restore DIKUGames.sln
 ```
-#### Code Coverage Tools (Optional)
+
+#### 3. Install Code Coverage Tools (Optional)
 
 To generate HTML code coverage reports, install ReportGenerator as a global .NET tool:
 
@@ -132,13 +141,9 @@ To generate HTML code coverage reports, install ReportGenerator as a global .NET
 dotnet tool install --global dotnet-reportgenerator-globaltool
 ```
 
-Verify that ReportGenerator is installed and available on your `PATH`:
+Ensure that ReportGenerator is available on your `PATH`.
 
-```bash
-reportgenerator --version
-```
-
-ReportGenerator is only required for generating HTML coverage reports, not for running the game or executing the tests.
+ReportGenerator is only required for generating HTML code coverage reports, not for running the game or executing the tests.
 
 ## Usage
 
