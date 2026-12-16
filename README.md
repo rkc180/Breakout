@@ -39,13 +39,14 @@ The implementation uses object-oriented programming, a state machine, factory-ba
 
 | Category | Technologies |
 | --- | --- |
-| Programming language | C# |
-| Target framework | .NET 6 |
-| Game framework | DIKUArcade |
-| Level definitions | Plain text |
+| Language | C# |
+| Framework | .NET 6 |
+| Game Framework | DIKUArcade |
+| Level Definitions | Plain text files |
 | Testing | NUnit, Microsoft.NET.Test.Sdk |
-| Code coverage | Coverlet, Cobertura, ReportGenerator |
-| Version control | Git, Git submodules |
+| Code Coverage | Coverlet, Cobertura, ReportGenerator |
+| Automation | Bash |
+| Version Control | Git, Git submodules |
 
 ## Architecture
 
