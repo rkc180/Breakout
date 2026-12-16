@@ -141,7 +141,11 @@ To generate HTML code coverage reports, install ReportGenerator as a global .NET
 dotnet tool install --global dotnet-reportgenerator-globaltool
 ```
 
-Ensure that ReportGenerator is available on your `PATH`.
+Verify that ReportGenerator is installed and available on your `PATH`:
+
+```bash
+reportgenerator --help
+```
 
 ReportGenerator is only required for generating HTML code coverage reports, not for running the game or executing the tests.
 
