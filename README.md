@@ -123,6 +123,21 @@ If the repository has already been cloned without its submodule, initialize it f
 git submodule update --init --recursive
 dotnet restore DIKUGames.sln
 ```
+#### Code Coverage Tools (Optional)
+
+To generate HTML code coverage reports, install ReportGenerator as a global .NET tool:
+
+```bash
+dotnet tool install --global dotnet-reportgenerator-globaltool
+```
+
+Verify that ReportGenerator is installed and available on your `PATH`:
+
+```bash
+reportgenerator --version
+```
+
+ReportGenerator is only required for generating HTML coverage reports, not for running the game or executing the tests.
 
 ## Usage
 
