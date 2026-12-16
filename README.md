@@ -47,7 +47,6 @@ The implementation uses object-oriented programming, a state machine, factory-ba
 | Code Coverage | Coverlet, ReportGenerator |
 | Coverage Format | Cobertura (XML) |
 | Automation | Bash (automated coverage reporting) |
-| Version Control | Git, Git submodules |
 
 ## Architecture
 
