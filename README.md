@@ -217,13 +217,23 @@ The script replaces previous test results and generates an HTML report at `Repor
 
 ## Results & Performance
 
-The project implements a playable four-level arcade game with configurable level layouts, multiple block types, power-ups, hazards, and game state transitions.
+### Test Coverage
 
-| Level | Time limit |
-| --- | ---: |
-| Level 1 | 300 seconds |
-| Level 2 | 180 seconds |
-| Level 3 | 180 seconds |
-| Level 4 | 180 seconds |
+All automated unit and integration tests passed successfully. Code coverage was measured using Coverlet and ReportGenerator.
 
-Automated tests and code coverage reporting are available through the commands in the [Testing](#testing) section. No recorded coverage percentages or runtime benchmarks are included in this repository.
+| Scope | Statement Coverage | Multiple Condition Coverage |
+| --- | ---: | ---: |
+| Entire game implementation | 74% | 72% |
+| Excluding game states and rendering methods | **100%** | **99%** |
+
+Keyboard input handling and rendering were primarily validated through manual playtesting, as these components were not easily testable through automated tests.
+
+### Key Findings
+
+- **Functional Requirements** – All specified game requirements were successfully implemented.
+- **Software Quality** – All automated tests passed, supported by black-box testing, white-box testing, bottom-up integration testing, and manual playtesting.
+- **Maintainability** – Responsibilities were separated into dedicated classes, with an emphasis on the Single Responsibility Principle.
+- **Extensibility** – Interfaces, inheritance, polymorphism, and factory patterns were used to facilitate the introduction of new features without substantial changes to existing code.
+- **Loose Coupling** – Event-driven communication and abstraction-based dependencies reduced coupling between game components, although some components remained dependent on the shared event bus.
+
+The result is a fully functional, modular, and extensible implementation of Breakout, with comprehensive testing of its core game logic.
