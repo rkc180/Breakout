@@ -24,8 +24,6 @@ The implementation uses object-oriented programming, a state machine, factory-ba
 
 ## Features
 
-## Features
-
 - **Level Progression** – Four timed levels with unique layouts loaded from text-based level definitions.
 - **Block Variety** – Standard, hardened, unbreakable, power-up, and hazard blocks.
 - **Power-Ups** – Paddle enlargement, increased movement speed, extra lives, additional time, and multiple balls.
