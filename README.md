@@ -91,8 +91,8 @@ Breakout/
 │   ├── Player.cs                     # Paddle movement and lives
 │   └── Program.cs                    # Application entry point
 ├── BreakoutTests/                    # Automated tests
-│   ├── BreakoutUnitTests/             # Unit tests
-│   └── BreakoutIntegrationTests/      # Integration tests
+│   ├── BreakoutUnitTests/            # Unit tests
+│   └── BreakoutIntegrationTests/     # Integration tests
 ├── DIKUArcade/                       # Game framework submodule
 ├── DIKUGames.sln                     # .NET solution
 ├── GenerateCoverage.sh               # HTML coverage report script
