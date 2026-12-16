@@ -103,9 +103,9 @@ Breakout/
 
 ### Prerequisites
 
-- Git and GitHub SSH access for cloning the repository and its DIKUArcade submodule.
+- Git and GitHub SSH access for the DIKUArcade submodule.
 - .NET 6 SDK.
-- Bash and ReportGenerator (only required for generating HTML coverage reports).
+- Bash (only required for generating code coverage reports).
 
 ### Installation
 
