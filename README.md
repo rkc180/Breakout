@@ -44,8 +44,9 @@ The implementation uses object-oriented programming, a state machine, factory-ba
 | Game Framework | DIKUArcade |
 | Level Definitions | Plain text files |
 | Testing | NUnit, Microsoft.NET.Test.Sdk |
-| Code Coverage | Coverlet, Cobertura, ReportGenerator |
-| Automation | Bash |
+| Code Coverage | Coverlet, ReportGenerator |
+| Coverage Format | Cobertura (XML) |
+| Automation | Bash (automated coverage reporting) |
 | Version Control | Git, Git submodules |
 
 ## Architecture
