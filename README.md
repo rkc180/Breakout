@@ -1,30 +1,209 @@
-# DIKUGames
-Repo for solving assignments with DIKUArcade for DIKU course Software Development
+# Breakout
+
+A brick-breaking arcade game developed in C# using DIKUArcade, featuring timed levels, power-ups, hazards, and an event-driven game architecture.
+
+## Overview
+
+Breakout is a group exam project developed for the Software Development course at the Department of Computer Science, University of Copenhagen (DIKU).
+
+The player controls a paddle to keep the ball in play and destroy all breakable blocks before the level timer expires. The game features four levels with different layouts and block types. Power-ups and hazards introduce additional gameplay mechanics by affecting the paddle, balls, remaining lives, and level timer.
+
+The implementation uses object-oriented programming, a state machine, factory-based object creation, and event-driven communication to separate gameplay logic, entity behavior, and state transitions.
+
+## Table of Contents
+
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Implementation](#implementation)
+- [Testing](#testing)
+- [Results & Performance](#results--performance)
+
+## Features
+
+- Four timed levels with layouts and configurations loaded from text files.
+- Standard, hardened, unbreakable, power-up, and hazard blocks.
+- Power-ups that increase paddle width or speed, grant additional lives or time, and split the ball.
+- Hazards that decrease paddle speed, remove lives, or reduce the remaining time.
+- Menu navigation and game state management, including pausing and resuming gameplay.
+- Automated unit and integration tests with HTML code coverage reporting.
+
+## Tech Stack
+
+| Category | Technologies |
+| --- | --- |
+| Programming language | C# |
+| Target framework | .NET 6 |
+| Game framework | DIKUArcade |
+| Level definitions | Plain text |
+| Testing | NUnit, Microsoft.NET.Test.Sdk |
+| Code coverage | Coverlet, Cobertura, ReportGenerator |
+| Version control | Git, Git submodules |
+
+## Architecture
+
+The game is organized around a state machine and an event bus. The `Game` class delegates keyboard input, updates, and rendering to the active state. During gameplay, `GameRunning` coordinates the level manager and logic handler, which manage entity updates, collision detection, pickup effects, and game progression.
+
+The event bus facilitates communication between components and handles game state transitions without requiring direct dependencies between the event producers and consumers.
+
+```mermaid
+flowchart TD
+    A[DIKUArcade game loop] --> B[Game]
+    B --> C[State machine]
+    C --> D[GameRunning]
+    D --> E[LogicHandler]
+    E --> F[CollisionHandler]
+    F --> G[EffectHandler]
+    D --> H[LevelManager]
+    H --> I[LevelLoader]
+    J[Level text files] --> I
+    E -->|Advance level| H
+    E -->|Game over event| K[Event bus]
+    H -->|Game won event| K
+    K --> C
+```
+
+## Project Structure
+
+```text
+Breakout/
+├── Breakout/                         # Game project
+│   ├── Assets/                       # Game resources
+│   │   ├── Images/                   # Sprites and backgrounds
+│   │   └── Levels/                   # Text-based level definitions
+│   ├── Balls/                        # Ball movement and bounce behavior
+│   ├── Blocks/                       # Block types and factory
+│   ├── GameLogic/                    # Game updates, collisions, and effects
+│   ├── Level/                        # Level loading, parsing, and progression
+│   ├── SpecialEffects/               # Power-ups, hazards, and their factories
+│   ├── StateMachine/                 # Menus, gameplay, and state transitions
+│   ├── EventBus.cs                   # Shared game event bus
+│   ├── Game.cs                       # Input, update, and render dispatch
+│   ├── Player.cs                     # Paddle movement and lives
+│   └── Program.cs                    # Application entry point
+├── BreakoutTests/                    # Automated tests
+│   ├── BreakoutUnitTests/             # Unit tests
+│   └── BreakoutIntegrationTests/      # Integration tests
+├── DIKUArcade/                       # Game framework submodule
+├── DIKUGames.sln                     # .NET solution
+├── GenerateCoverage.sh               # HTML coverage report script
+├── runsettings.xml                   # Coverlet configuration
+└── README.md                         # Project documentation
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Git and GitHub SSH access for cloning the repository and its DIKUArcade submodule.
+- .NET 6 SDK.
+- Bash and ReportGenerator (only required for generating HTML coverage reports).
+
+### Installation
+
+Clone the repository, including its DIKUArcade submodule, and restore the solution dependencies:
+
+```bash
+git clone --recurse-submodules git@github.com:rkc180/Breakout.git
+cd Breakout
+dotnet restore DIKUGames.sln
+```
+
+If the repository has already been cloned without its submodule, initialize it from the project root:
+
+```bash
+git submodule update --init --recursive
+dotnet restore DIKUGames.sln
+```
 
 ## Usage
-Clone the project
+
+### Running the Game
+
+From the project root, run:
 
 ```bash
-  git clone https://github.com/rkc180/DIKUGames
+dotnet run --project Breakout
 ```
 
-Go to the project directory
+Select **New Game** from the main menu to start playing.
+
+### Controls
+
+| Key | Action |
+| --- | --- |
+| Left / Right arrow keys | Move the paddle |
+| Up / Down arrow keys | Navigate menus |
+| Enter | Confirm the selected menu option |
+| Esc | Pause the game |
+
+Select **Continue** from the pause menu to resume gameplay.
+
+### Gameplay
+
+The player starts with three lives. The objective is to destroy all breakable blocks before the timer expires. A life is lost when the last active ball falls below the playfield. Power-ups and hazards are activated by catching falling pickups with the paddle.
+
+Clearing all breakable blocks advances the player to the next level. The game is won by completing all four levels and lost if the player runs out of lives or time.
+
+## Implementation
+
+### Game State Management
+
+A state machine manages menus, active gameplay, and transitions between game states. The active state handles its own input, update, and rendering behavior. The event bus communicates player actions and game state changes between components.
+
+### Level Loading
+
+Levels are defined in text files containing a map, metadata, and a legend that maps block symbols to image files. The level loader parses these definitions and uses a block factory to instantiate the corresponding block types. The level manager handles progression through consecutively numbered level files.
+
+### Collision and Pickup Handling
+
+The collision handler detects interactions between balls, blocks, and the paddle. The ball's bounce angle depends on the position of its impact on the paddle.
+
+Destroying a power-up or hazard block releases a falling pickup. The effect handler applies the corresponding effect when the pickup is collected by the paddle.
+
+### Level Progression
+
+The logic handler checks the remaining breakable blocks, active balls, lives, and level timer to determine whether gameplay should continue, advance to the next level, or transition to a win or loss state. The level manager coordinates the transition between levels.
+
+## Testing
+
+The project includes NUnit unit and integration test suites to verify individual components and their interactions.
+
+### Running Tests
+
+From the project root, execute:
 
 ```bash
-  cd DIKUGames
+dotnet test DIKUGames.sln
 ```
 
-To run the game
+| Test suite | Scope |
+| --- | --- |
+| Unit tests | Ball and paddle behavior, block types, level validation, and state transitions |
+| Integration tests | Level loading and progression, collisions, and pickup effects |
+
+### Code Coverage
+
+With ReportGenerator available on your `PATH`, run the coverage script from the project root:
+
 ```bash
-  dotnet run --project Breakout
+./GenerateCoverage.sh
 ```
 
-To run the tests
-```bash
-  dotnet test
-```
+The script replaces previous test results and generates an HTML report at `Report/index.html`. The report includes line and branch coverage for the game code, excluding the external DIKUArcade framework.
 
-To generate Code Coverage Report
-```bash
-  ./GenerateCoverage.sh
-```
+## Results & Performance
+
+The project implements a playable four-level arcade game with configurable level layouts, multiple block types, power-ups, hazards, and game state transitions.
+
+| Level | Time limit |
+| --- | ---: |
+| Level 1 | 300 seconds |
+| Level 2 | 180 seconds |
+| Level 3 | 180 seconds |
+| Level 4 | 180 seconds |
+
+Automated tests and code coverage reporting are available through the commands in the [Testing](#testing) section. No recorded coverage percentages or runtime benchmarks are included in this repository.
