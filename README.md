@@ -24,12 +24,18 @@ The implementation uses object-oriented programming, a state machine, factory-ba
 
 ## Features
 
-- Four timed levels with layouts and configurations loaded from text files.
-- Standard, hardened, unbreakable, power-up, and hazard blocks.
-- Power-ups that increase paddle width or speed, grant additional lives or time, and split the ball.
-- Hazards that decrease paddle speed, remove lives, or reduce the remaining time.
-- Menu navigation and game state management, including pausing and resuming gameplay.
-- Automated unit and integration tests with HTML code coverage reporting.
+## Features
+
+- **Level Progression** – Four timed levels with unique layouts loaded from text-based level definitions.
+- **Block Variety** – Standard, hardened, unbreakable, power-up, and hazard blocks.
+- **Power-Ups** – Paddle enlargement, increased movement speed, extra lives, additional time, and multiple balls.
+- **Hazards** – Reduced paddle speed, loss of lives, and reduced remaining time.
+- **Collision Detection** – Ball, paddle, and block interactions with dynamic bounce angles.
+- **State Management** – State machine handling menus, gameplay, pausing, and win/loss screens.
+- **Event-Driven Architecture** – Event bus facilitating communication between game components.
+- **Level Loading** – Dynamic construction of levels using text-file parsing and factory patterns.
+- **Automated Testing** – Unit and integration tests using NUnit.
+- **Code Coverage** – Automated HTML coverage reporting using Coverlet and ReportGenerator.
 
 ## Tech Stack
 
